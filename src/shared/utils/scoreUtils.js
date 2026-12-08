@@ -1,9 +1,11 @@
+import { tokens } from '../theme.js'
+
 export function calculateGrade(percentage) {
-  if (percentage >= 85) return { label: 'High Distinction', code: 'HD', color: '#27AE60' }
-  if (percentage >= 75) return { label: 'Distinction',      code: 'D',  color: '#2980B9' }
-  if (percentage >= 65) return { label: 'Credit',           code: 'C',  color: '#8E44AD' }
-  if (percentage >= 50) return { label: 'Pass',             code: 'P',  color: '#E67E22' }
-  return                       { label: 'Fail',             code: 'F',  color: '#E74C3C' }
+  if (percentage >= 85) return { label: 'High Distinction', code: 'HD', color: tokens.darkBlue }
+  if (percentage >= 75) return { label: 'Distinction',      code: 'D',  color: tokens.brightBlue }
+  if (percentage >= 65) return { label: 'Credit',           code: 'C',  color: tokens.purple }
+  if (percentage >= 50) return { label: 'Pass',             code: 'P',  color: tokens.limestone, outline: true }
+  return                       { label: 'Fail',             code: 'F',  color: tokens.incorrect }
 }
 
 export function formatScore(score, maxScore) {
