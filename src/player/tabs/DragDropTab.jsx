@@ -57,7 +57,7 @@ export function DragDropTab({ onRestartFromStart }) {
 
   return (
     <div>
-      <ProgressBar current={currentIndex} total={questions.length} height={6} />
+      <ProgressBar current={currentIndex} total={questions.length} height={6} label="Drag and drop progress" />
       <p style={{ fontSize: 13, color: tokens.textMuted, margin: '6px 0 16px', textAlign: 'right' }}>
         Question {currentIndex + 1} of {questions.length}
       </p>

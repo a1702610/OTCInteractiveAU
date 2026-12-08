@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import { ScoreFloat } from './ScoreFloat.jsx'
 import { tokens } from '../theme.js'
+import '../ui.css'
 
 export function QuizEngine({ question, onAnswer, answered }) {
   const [floatKey, setFloatKey] = React.useState(0)
@@ -69,7 +70,10 @@ export function QuizEngine({ question, onAnswer, answered }) {
           return (
             <motion.button
               key={opt}
-              whileHover={answered ? {} : { scale: 1.01, borderColor: tokens.purple }}
+              // Hover border lives in CSS (.otc-option) so it never overwrites the answered border
+              type="button"
+              className="otc-option"
+              whileHover={answered ? {} : { scale: 1.01 }}
               whileTap={answered ? {} : { scale: 0.99 }}
               onClick={() => handleAnswer(i)}
               disabled={!!answered}
@@ -89,6 +93,8 @@ export function QuizEngine({ question, onAnswer, answered }) {
         })}
       </div>
 
+      {/* Always-present live region so the feedback is announced when it appears */}
+      <div role="status">
       <AnimatePresence>
         {answered && (
           <motion.div
@@ -109,6 +115,7 @@ export function QuizEngine({ question, onAnswer, answered }) {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   )
 }

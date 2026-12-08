@@ -6,6 +6,7 @@ import { PillTabSwitcher } from '../shared/components/PillTabSwitcher.jsx'
 import { AppHeader } from '../shared/components/AppHeader.jsx'
 import { AppFooter } from '../shared/components/AppFooter.jsx'
 import { tokens } from '../shared/theme.js'
+import '../shared/ui.css'
 import { ScoreFloat } from '../shared/components/ScoreFloat.jsx'
 import { ShelfBrowse } from './tabs/ShelfBrowse.jsx'
 import { Scenarios } from './tabs/Scenarios.jsx'
@@ -24,6 +25,7 @@ function PlayerInner({ isPreviewMode }) {
   const [activeTab, setActiveTab] = React.useState(null)
   const [quizKey, setQuizKey] = React.useState(0)
   const [scenariosKey, setScenariosKey] = React.useState(0)
+  const idBase = React.useId()
 
   const visibleTabs = React.useMemo(() => {
     if (!moduleData) return []
@@ -42,6 +44,16 @@ function PlayerInner({ isPreviewMode }) {
       setActiveTab(visibleTabs[0].id)
     }
   }, [visibleTabs, activeTab])
+
+  const tabId = (id) => `${idBase}-tab-${id}`
+  const panelId = (id) => `${idBase}-panel-${id}`
+  // Tab wiring only applies when the tab bar is shown
+  const showTabs = visibleTabs.length > 1
+  const panelProps = (id) => (showTabs && visibleTabs.some((t) => t.id === id)
+    ? { id: panelId(id), role: 'tabpanel', 'aria-labelledby': tabId(id) }
+    : {})
+  // Inside the builder preview the host page already owns the h1
+  const Heading = isPreviewMode ? 'h2' : 'h1'
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>
@@ -81,27 +93,36 @@ function PlayerInner({ isPreviewMode }) {
         {lastDelta ? `+${lastDelta} point${lastDelta !== 1 ? 's' : ''}` : ''}
       </div>
 
+      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <Heading className="otc-sr-only">{moduleData?.module?.name || 'OTC Training'}</Heading>
+
       {/* Tab switcher — hidden when only one tab (e.g. browse-only export) */}
       {visibleTabs.length > 1 && (
         <div style={{ padding: '16px 20px 8px' }}>
-          <PillTabSwitcher tabs={visibleTabs} activeTab={activeTab} onTabChange={setActiveTab} />
+          <PillTabSwitcher
+            tabs={visibleTabs}
+            activeTab={activeTab}
+            onTabChange={setActiveTab}
+            getTabId={tabId}
+            getPanelId={panelId}
+          />
         </div>
       )}
 
       {/* Tab content — all mounted simultaneously; only active shown to preserve state */}
       <div style={{ flex: 1, padding: '8px 20px 20px', overflowY: 'auto' }}>
-        <div style={{ display: activeTab === 'shelf' ? 'block' : 'none' }}>
+        <div {...panelProps('shelf')} style={{ display: activeTab === 'shelf' ? 'block' : 'none' }}>
           <ShelfBrowse />
         </div>
-        <div key={scenariosKey} style={{ display: activeTab === 'scenarios' ? 'block' : 'none' }}>
+        <div key={`scenarios-${scenariosKey}`} {...panelProps('scenarios')} style={{ display: activeTab === 'scenarios' ? 'block' : 'none' }}>
           <Scenarios onNavigateToQuiz={() => setActiveTab('quiz')} />
         </div>
-        <div key={quizKey} style={{ display: activeTab === 'quiz' ? 'block' : 'none' }}>
+        <div key={`quiz-${quizKey}`} {...panelProps('quiz')} style={{ display: activeTab === 'quiz' ? 'block' : 'none' }}>
           <Quiz
             onMoveToDragDrop={visibleTabs.find((t) => t.id === 'dragdrop') ? () => setActiveTab('dragdrop') : null}
           />
         </div>
-        <div style={{ display: activeTab === 'dragdrop' ? 'block' : 'none' }}>
+        <div {...panelProps('dragdrop')} style={{ display: activeTab === 'dragdrop' ? 'block' : 'none' }}>
           <DragDropTab
             onRestartFromStart={() => {
               setScenariosKey((k) => k + 1)
@@ -111,6 +132,7 @@ function PlayerInner({ isPreviewMode }) {
           />
         </div>
       </div>
+      </main>
 
       <AppFooter />
     </div>

@@ -3,8 +3,16 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ImageWithFallback, getImageUrl } from '../utils/imageUtils.jsx'
 import { tokens } from '../theme.js'
+import { useDialog, useMediaQuery } from '../hooks.js'
+import '../ui.css'
 
 const SIDES_ALL = ['front', 'back', 'side']
+
+// Accessible label for an image-side dot: "Show back of pack", or "Show image 2 of 3"
+function sideLabel(file, index, count) {
+  const name = String(file).replace(/\.[a-z0-9]+$/i, '').toLowerCase()
+  return SIDES_ALL.includes(name) ? `Show ${name} of pack` : `Show image ${index + 1} of ${count}`
+}
 const ZOOM = 2
 const PANEL = 400   // px — zoom panel size
 
@@ -28,12 +36,11 @@ export function ProductModal({ product, onClose }) {
 
   const availableSides = product?.sides?.length > 0 ? product.sides : SIDES_ALL
 
-  React.useEffect(() => {
-    if (!product) return
-    function onKey(e) { if (e.key === 'Escape') onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [product, onClose])
+  // Escape, initial focus, focus trap and focus return
+  const dialogRef = useDialog(!!product, onClose)
+  const titleId = React.useId()
+  // Touch screens have no hover, so the hover loupe never appears there.
+  const noHover = useMediaQuery('(hover: none)')
 
   const side = availableSides[sideIndex]
   const imageUrl = product ? getImageUrl(product.id, side) : null
@@ -132,12 +139,13 @@ export function ProductModal({ product, onClose }) {
             zIndex: 200,
             padding: 20,
           }}
-          role="dialog"
-          aria-modal="true"
-          aria-label={product.name}
         >
           <motion.div
-            ref={modalCardRef}
+            ref={(el) => { modalCardRef.current = el; dialogRef.current = el }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
             initial={{ scale: 0.92, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.92, opacity: 0 }}
@@ -157,6 +165,8 @@ export function ProductModal({ product, onClose }) {
           >
             {/* Close button */}
             <button
+              type="button"
+              className="otc-focus"
               onClick={onClose}
               aria-label="Close"
               style={{
@@ -187,6 +197,8 @@ export function ProductModal({ product, onClose }) {
                 productId={product.id}
                 side={side}
                 alt={`${product.name} ${side}`}
+                loading="eager"
+                sizes="(max-width: 600px) 100vw, 504px"
                 style={{ width: '100%', height: '60vh', borderRadius: 0, mixBlendMode: 'normal' }}
                 onLoad={(e) => setNaturalSize({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
               />
@@ -214,13 +226,15 @@ export function ProductModal({ product, onClose }) {
               fontWeight: hover ? 600 : 400,
               transition: 'color 0.2s',
             }}>
-              {hover ? 'Zoom active — move slowly to read' : imageUrl ? 'Hover over the image to zoom' : ''}
+              {hover ? 'Zoom active — move slowly to read' : imageUrl ? (noHover ? 'Pinch to zoom' : 'Hover over the image to zoom') : ''}
             </p>
 
             {/* Side navigation */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, marginTop: 12 }}>
               {availableSides.length > 1 && (
                 <button
+                  type="button"
+                  className="otc-focus"
                   onClick={() => setSideIndex((i) => (i - 1 + availableSides.length) % availableSides.length)}
                   aria-label="Previous image"
                   style={{ background: tokens.darkBlue, border: 'none', borderRadius: '50%', width: 36, height: 36, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: tokens.white }}
@@ -229,20 +243,35 @@ export function ProductModal({ product, onClose }) {
                 </button>
               )}
               {availableSides.map((s, i) => (
+                // 24px hit area around a 10px dot (WCAG 2.5.8)
                 <button
                   key={s}
+                  type="button"
+                  className="otc-focus"
                   onClick={() => setSideIndex(i)}
-                  aria-label={s}
+                  aria-label={sideLabel(s, i, availableSides.length)}
+                  aria-pressed={i === sideIndex}
                   style={{
-                    width: 10, height: 10, borderRadius: 5,
-                    background: i === sideIndex ? tokens.purple : tokens.border,
-                    border: 'none', cursor: availableSides.length > 1 ? 'pointer' : 'default', padding: 0,
-                    transition: 'background 0.2s',
+                    width: 24, height: 24, padding: 0, margin: '0 -7px',
+                    background: 'transparent', border: 'none', borderRadius: '50%',
+                    cursor: availableSides.length > 1 ? 'pointer' : 'default',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center',
                   }}
-                />
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 10, height: 10, borderRadius: 5,
+                      background: i === sideIndex ? tokens.purple : tokens.border,
+                      transition: 'background 0.2s',
+                    }}
+                  />
+                </button>
               ))}
               {availableSides.length > 1 && (
                 <button
+                  type="button"
+                  className="otc-focus"
                   onClick={() => setSideIndex((i) => (i + 1) % availableSides.length)}
                   aria-label="Next image"
                   style={{ background: tokens.darkBlue, border: 'none', borderRadius: '50%', width: 36, height: 36, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: tokens.white }}
@@ -254,7 +283,7 @@ export function ProductModal({ product, onClose }) {
 
             {/* Product info */}
             <div style={{ marginTop: 14, textAlign: 'center' }}>
-              <h2 style={{ margin: 0, fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>{product.name}</h2>
+              <h2 id={titleId} style={{ margin: 0, fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>{product.name}</h2>
               <p style={{ margin: '4px 0 0', fontFamily: tokens.fontBody, fontSize: 14, color: tokens.textMuted, fontWeight: 600 }}>{product.brand}</p>
             </div>
           </motion.div>

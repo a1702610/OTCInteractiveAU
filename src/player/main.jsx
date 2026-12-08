@@ -1,5 +1,6 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
+import { MotionConfig } from 'framer-motion'
 import { PlayerApp } from './PlayerApp.jsx'
 import { demoModule } from '../data/demoModule.js'
 import { setImageBase } from '../shared/utils/imageUtils.jsx'
@@ -27,7 +28,9 @@ async function startup() {
   }
 
   createRoot(document.getElementById('root')).render(
-    <PlayerApp moduleData={moduleData} isDemoMode={isDemoMode} />
+    <MotionConfig reducedMotion="user">
+      <PlayerApp moduleData={moduleData} isDemoMode={isDemoMode} />
+    </MotionConfig>
   )
 }
 

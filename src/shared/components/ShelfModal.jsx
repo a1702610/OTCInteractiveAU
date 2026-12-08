@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { ShelfDisplay } from './ShelfDisplay.jsx'
 import { tokens } from '../theme.js'
+import { useDialog } from '../hooks.js'
+import '../ui.css'
 
 // Supports two modes:
 // Single-shelf: pass `shelf` + `products`
@@ -10,6 +12,8 @@ import { tokens } from '../theme.js'
 export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'browse', onClose, onSelect, selectedProductId, onConfirm }) {
   const isMulti = !shelf && Array.isArray(shelves) && shelves.length > 0
   const isOpen = isMulti || !!shelf
+  const dialogRef = useDialog(isOpen, onClose)
+  const titleId = React.useId()
 
   return (
     <AnimatePresence>
@@ -29,6 +33,11 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
           }}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            tabIndex={-1}
             initial={{ scale: 0.94, y: 20 }}
             animate={{ scale: 1, y: 0 }}
             exit={{ scale: 0.94, opacity: 0 }}
@@ -43,6 +52,8 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
             }}
           >
             <button
+              type="button"
+              className="otc-focus"
               onClick={onClose}
               aria-label="Close"
               style={{
@@ -53,12 +64,12 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
                 color: tokens.white,
               }}
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
 
             {isMulti ? (
               <>
-                <h2 style={{ margin: '0 0 4px', fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>
+                <h2 id={titleId} style={{ margin: '0 0 4px', fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>
                   All Products
                 </h2>
                 <p style={{ margin: '0 0 20px', fontFamily: tokens.fontBody, fontSize: 12, color: tokens.textMuted }}>
@@ -82,7 +93,7 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
               </>
             ) : (
               <>
-                <h2 style={{ margin: '0 0 4px', fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>
+                <h2 id={titleId} style={{ margin: '0 0 4px', fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>
                   {shelf.label}
                 </h2>
                 <p style={{ margin: '0 0 20px', fontFamily: tokens.fontBody, fontSize: 12, color: tokens.textMuted }}>
@@ -102,6 +113,8 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
             {mode === 'select' && (
               <div style={{ textAlign: 'center', marginTop: 24 }}>
                 <button
+                  type="button"
+                  className="otc-focus"
                   onClick={onConfirm}
                   disabled={!selectedProductId}
                   style={{

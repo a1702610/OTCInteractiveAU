@@ -114,7 +114,7 @@ export function Scenarios({ onNavigateToQuiz }) {
 
   return (
     <div>
-      <ProgressBar current={currentIndex} total={scenarios.length} height={6} />
+      <ProgressBar current={currentIndex} total={scenarios.length} height={6} label="Scenario progress" />
       <p style={{ fontSize: 13, color: tokens.textMuted, margin: '6px 0 16px', textAlign: 'right' }}>
         Scenario {currentIndex + 1} of {scenarios.length}
       </p>

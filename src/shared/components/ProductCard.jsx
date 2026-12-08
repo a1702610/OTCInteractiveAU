@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ZoomIn } from 'lucide-react'
 import { ImageWithFallback } from '../utils/imageUtils.jsx'
 import { tokens } from '../theme.js'
+import '../ui.css'
 
 export function ProductCard({ product, onClick, isSelected, isDisabled, size = 'md', onZoom }) {
   const dim = size === 'xl' ? 180 : size === 'sm' ? 80 : size === 'lg' ? 140 : 110
@@ -12,6 +13,8 @@ export function ProductCard({ product, onClick, isSelected, isDisabled, size = '
       <motion.button
         whileHover={isDisabled ? {} : { y: -4 }}
         whileTap={isDisabled ? {} : { scale: 0.97 }}
+        type="button"
+        className="otc-product"
         onClick={isDisabled ? undefined : onClick}
         aria-pressed={isSelected}
         aria-label={product.name}
@@ -28,8 +31,6 @@ export function ProductCard({ product, onClick, isSelected, isDisabled, size = '
           gap: 6,
           opacity: isDisabled ? 0.45 : 1,
           transition: 'opacity 0.2s',
-          outline: isSelected ? `2px solid ${tokens.brightBlue}` : 'none',
-          outlineOffset: 2,
         }}
       >
         {/* Multiply drops the photo's white background so it sits on the Limestone shelf */}
@@ -62,6 +63,8 @@ export function ProductCard({ product, onClick, isSelected, isDisabled, size = '
       {onZoom && (
         <button
           onClick={(e) => { e.stopPropagation(); onZoom(product) }}
+          type="button"
+          className="otc-icon-btn otc-hit"
           aria-label={`View ${product.name} details`}
           title="View details"
           style={{

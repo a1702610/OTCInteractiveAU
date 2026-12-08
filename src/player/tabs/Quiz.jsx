@@ -70,7 +70,7 @@ export function Quiz({ onMoveToDragDrop }) {
 
   return (
     <div>
-      <ProgressBar current={currentIndex} total={questions.length} height={6} />
+      <ProgressBar current={currentIndex} total={questions.length} height={6} label="Quiz progress" />
       <p style={{ fontSize: 13, color: tokens.textMuted, margin: '6px 0 16px', textAlign: 'right' }}>
         Question {currentIndex + 1} of {questions.length}
       </p>
@@ -141,7 +141,7 @@ export function Quiz({ onMoveToDragDrop }) {
           <p style={{ fontSize: 12, fontWeight: 700, color: tokens.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 12px' }}>
             Reference shelves
           </p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: 10 }}>
             {moduleData.shelves.map((s) => {
               const count = moduleData.products.filter((p) => p.category === s.id).length
               return (
@@ -153,14 +153,17 @@ export function Quiz({ onMoveToDragDrop }) {
                     borderBottom: `3px solid ${shelfAccent(s)}`,
                     borderRadius: tokens.radius,
                     padding: '12px 14px',
-                    display: 'flex', alignItems: 'center', gap: 10,
+                    display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', minWidth: 0,
                   }}
                 >
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ flex: '1 1 120px', minWidth: 0 }}>
                     <div style={{ fontWeight: 700, color: tokens.darkBlue, fontSize: 14, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.label}</div>
                     <div style={{ fontSize: 12, color: tokens.textMuted }}>{count} products</div>
                   </div>
                   <button
+                    type="button"
+                    className="otc-focus"
+                    aria-label={`View ${s.label}`}
                     onClick={() => setActiveRefShelf(s)}
                     style={{
                       padding: '6px 12px',

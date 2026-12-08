@@ -52,6 +52,7 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
                 }}
                 disabled={!!answered}
                 placeholder="…"
+                aria-label={`Blank ${i + 1} of ${blankCount}`}
                 style={{
                   display: 'inline-block',
                   width: 140,
@@ -77,6 +78,8 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
       {/* Submit button */}
       {!answered && (
         <button
+          type="button"
+          className="otc-focus"
           onClick={handleSubmit}
           disabled={inputs.some((v) => !v.trim())}
           style={{
@@ -95,7 +98,8 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
         </button>
       )}
 
-      {/* Result feedback */}
+      {/* Result feedback (always-present live region) */}
+      <div role="status">
       <AnimatePresence>
         {answered && (
           <motion.div
@@ -127,6 +131,7 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   )
 }

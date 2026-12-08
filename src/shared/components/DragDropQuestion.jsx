@@ -6,6 +6,7 @@ import { ProductModal } from './ProductModal.jsx'
 import { Check, X, ZoomIn } from 'lucide-react'
 import { tokens } from '../theme.js'
 import { contrastRatio } from '../brand.js'
+import '../ui.css'
 
 // Category colours are author-chosen data: pick whichever of white or Dark Blue reads better.
 function readableOn(bg) {
@@ -16,6 +17,8 @@ function readableOn(bg) {
   }
 }
 
+const TRAY = 'unplaced'
+
 export function DragDropQuestion({ question, products, onSubmit, submitted }) {
   const draggableProducts = question.productAssignments
     .map((a) => products.find((p) => p.id === a.productId))
@@ -23,7 +26,7 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
 
   const [placements, setPlacements] = React.useState(() => {
     const init = {}
-    question.productAssignments.forEach((a) => { init[a.productId] = 'unplaced' })
+    question.productAssignments.forEach((a) => { init[a.productId] = TRAY })
     return init
   })
 
@@ -32,12 +35,40 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
   const [floatKey, setFloatKey] = React.useState(0)
   const [floatDelta, setFloatDelta] = React.useState(null)
   const [zoomProduct, setZoomProduct] = React.useState(null)
+  // Tap / keyboard path: select a card, then choose a zone
+  const [selectedId, setSelectedId] = React.useState(null)
+  const [announcement, setAnnouncement] = React.useState('')
+
+  function zoneName(zoneId) {
+    if (zoneId === TRAY) return 'the products tray'
+    return question.categories.find((c) => c.id === zoneId)?.label || 'the group'
+  }
+
+  // Single write path for mouse drag and tap/keyboard placement
+  function place(productId, zoneId) {
+    if (!productId || submitted) return
+    setPlacements((prev) => ({ ...prev, [productId]: zoneId }))
+    const name = draggableProducts.find((p) => p.id === productId)?.name || 'Product'
+    setAnnouncement(zoneId === TRAY ? `${name} returned to the products tray` : `${name} placed in ${zoneName(zoneId)}`)
+  }
 
   function handleDrop(zoneId) {
     if (!draggingId || submitted) return
-    setPlacements((prev) => ({ ...prev, [draggingId]: zoneId }))
+    place(draggingId, zoneId)
     setDraggingId(null)
     setDragOverZone(null)
+    setSelectedId(null)
+  }
+
+  function handleZoneActivate(zoneId) {
+    if (!selectedId || submitted) return
+    place(selectedId, zoneId)
+    setSelectedId(null)
+  }
+
+  function toggleSelect(productId) {
+    if (submitted) return
+    setSelectedId((prev) => (prev === productId ? null : productId))
   }
 
   function handleSubmit() {
@@ -46,34 +77,61 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
     let allCorrect = true
     question.productAssignments.forEach((a) => {
       const placed = placements[a.productId]
-      const correct = a.categoryId === null ? placed === 'unplaced' : placed === a.categoryId
+      const correct = a.categoryId === null ? placed === TRAY : placed === a.categoryId
       if (!correct) allCorrect = false
       result[a.productId] = { correct, placed }
     })
     const delta = allCorrect ? 1 : 0
+    setSelectedId(null)
     setFloatDelta(delta > 0 ? delta : null)
     setFloatKey((k) => k + 1)
     onSubmit?.({ placements: result, isAllCorrect: allCorrect, delta })
   }
 
-  const unplacedProducts = draggableProducts.filter((p) => placements[p.id] === 'unplaced')
+  const unplacedProducts = draggableProducts.filter((p) => placements[p.id] === TRAY)
+  const selectedName = selectedId ? draggableProducts.find((p) => p.id === selectedId)?.name : null
+  const selectedIsPlaced = selectedId && placements[selectedId] !== TRAY
+
+  function renderCard(p) {
+    return (
+      <DragCard
+        key={p.id}
+        product={p}
+        dragging={draggingId === p.id}
+        selected={selectedId === p.id}
+        submitted={submitted}
+        result={submitted?.placements?.[p.id]}
+        onSelect={() => toggleSelect(p.id)}
+        onDeselect={() => setSelectedId(null)}
+        onDragStart={() => { if (!submitted) { setDraggingId(p.id); setSelectedId(null) } }}
+        onDragEnd={() => setDraggingId(null)}
+        onZoom={() => setZoomProduct(p)}
+      />
+    )
+  }
 
   return (
     <div style={{ position: 'relative', background: tokens.white, border: `1px solid ${tokens.border}`, borderRadius: tokens.radius, minHeight: 480, padding: 24 }}>
       {floatDelta !== null && <ScoreFloat delta={floatDelta} id={`dd-score-${floatKey}`} />}
 
-      <p style={{ fontWeight: 600, fontSize: 17, color: tokens.darkBlue, marginBottom: 18, marginTop: 4 }}>
+      <p style={{ fontWeight: 600, fontSize: 17, color: tokens.darkBlue, marginBottom: 6, marginTop: 4 }}>
         {question.instruction || 'Drag each product to the correct shelf'}
       </p>
+      <p style={{ fontSize: 14, color: tokens.textMuted, margin: '0 0 18px' }}>
+        Drag products, or select one then choose a group.
+      </p>
+
+      {/* Placement announcements for screen readers */}
+      <p aria-live="polite" className="otc-sr-only">{announcement}</p>
 
       {/* Unplaced tray */}
       <div
-        onDragOver={(e) => { e.preventDefault(); setDragOverZone('unplaced') }}
-        onDrop={() => handleDrop('unplaced')}
+        onDragOver={(e) => { e.preventDefault(); setDragOverZone(TRAY) }}
+        onDrop={() => handleDrop(TRAY)}
         onDragLeave={() => setDragOverZone(null)}
         style={{
-          background: dragOverZone === 'unplaced' ? tokens.limestone : tokens.pageBg,
-          border: `2px dashed ${dragOverZone === 'unplaced' ? tokens.purple : tokens.border}`,
+          background: dragOverZone === TRAY ? tokens.limestone : tokens.pageBg,
+          border: `2px dashed ${dragOverZone === TRAY ? tokens.purple : tokens.border}`,
           borderRadius: tokens.radius,
           padding: '14px 16px',
           marginBottom: 24,
@@ -81,22 +139,35 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
           transition: 'background 0.15s, border 0.15s',
         }}
       >
-        <p style={{ fontSize: 12, color: tokens.textMuted, margin: '0 0 12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-          Products: drag to a shelf below
-        </p>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap', margin: '0 0 12px' }}>
+          <p style={{ fontFamily: tokens.fontHeadline, fontSize: 16, fontWeight: 500, color: tokens.darkBlue, margin: 0 }}>
+            Products
+          </p>
+          {!submitted && selectedIsPlaced && (
+            <button
+              type="button"
+              className="otc-dd-zone"
+              onClick={() => handleZoneActivate(TRAY)}
+              aria-label={`Return ${selectedName} to the products tray`}
+              style={{
+                background: tokens.white,
+                border: `2px solid ${tokens.darkBlue}`,
+                borderRadius: tokens.radius,
+                color: tokens.darkBlue,
+                fontFamily: tokens.fontBody,
+                fontSize: 13,
+                fontWeight: 600,
+                padding: '6px 12px',
+                minHeight: 32,
+                cursor: 'pointer',
+              }}
+            >
+              Return to tray
+            </button>
+          )}
+        </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
-          {unplacedProducts.map((p) => (
-            <DragCard
-              key={p.id}
-              product={p}
-              dragging={draggingId === p.id}
-              submitted={submitted}
-              result={submitted?.placements?.[p.id]}
-              onDragStart={() => !submitted && setDraggingId(p.id)}
-              onDragEnd={() => setDraggingId(null)}
-              onZoom={() => setZoomProduct(p)}
-            />
-          ))}
+          {unplacedProducts.map(renderCard)}
           {unplacedProducts.length === 0 && (
             <p style={{ color: tokens.textMuted, fontSize: 13, margin: 0 }}>All products placed</p>
           )}
@@ -108,6 +179,8 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
         {question.categories.map((cat) => {
           const placedHere = draggableProducts.filter((p) => placements[p.id] === cat.id)
           const isOver = dragOverZone === cat.id
+          const catColor = cat.color || tokens.darkBlue
+          const label = cat.label || '(unnamed)'
           return (
             <div
               key={cat.id}
@@ -116,37 +189,46 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
               onDrop={() => handleDrop(cat.id)}
               onDragLeave={() => setDragOverZone(null)}
             >
-              <div style={{
-                background: cat.color || tokens.darkBlue,
-                borderRadius: `${tokens.radius}px ${tokens.radius}px 0 0`,
-                padding: '10px 16px',
-                fontFamily: tokens.fontHeadline,
-                fontWeight: 700, fontSize: 18, color: readableOn(cat.color || tokens.darkBlue),
-              }}>
-                {cat.label || '(unnamed)'}
-              </div>
+              {/* Group header doubles as the tap/keyboard drop target */}
+              <button
+                type="button"
+                className="otc-dd-zone"
+                onClick={() => handleZoneActivate(cat.id)}
+                disabled={!!submitted}
+                aria-label={selectedName ? `Place ${selectedName} in ${label}` : label}
+                style={{
+                  display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8,
+                  width: '100%',
+                  textAlign: 'left',
+                  background: catColor,
+                  border: `2px solid ${catColor}`,
+                  borderRadius: `${tokens.radius}px ${tokens.radius}px 0 0`,
+                  padding: '8px 14px',
+                  fontFamily: tokens.fontHeadline,
+                  fontWeight: 700, fontSize: 18, color: readableOn(catColor),
+                  cursor: submitted ? 'default' : (selectedId ? 'pointer' : 'default'),
+                }}
+              >
+                <span>{label}</span>
+                {selectedId && !submitted && (
+                  <span aria-hidden="true" style={{ fontFamily: tokens.fontBody, fontWeight: 600, fontSize: 12 }}>
+                    Place here
+                  </span>
+                )}
+              </button>
               <div style={{
                 background: isOver ? tokens.limestone : tokens.white,
-                border: `2px solid ${isOver ? tokens.purple : (cat.color || tokens.darkBlue)}`,
-                borderTop: 'none',
+                // Longhands only: mixing `border` with `borderTop` warns when isOver re-renders
+                borderLeft: `2px solid ${isOver ? tokens.purple : catColor}`,
+                borderRight: `2px solid ${isOver ? tokens.purple : catColor}`,
+                borderBottom: `2px solid ${isOver ? tokens.purple : catColor}`,
                 borderRadius: `0 0 ${tokens.radius}px ${tokens.radius}px`,
                 padding: '14px 12px 4px',
                 minHeight: 140,
                 transition: 'background 0.15s',
               }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginBottom: 10 }}>
-                  {placedHere.map((p) => (
-                    <DragCard
-                      key={p.id}
-                      product={p}
-                      dragging={draggingId === p.id}
-                      submitted={submitted}
-                      result={submitted?.placements?.[p.id]}
-                      onDragStart={() => !submitted && setDraggingId(p.id)}
-                      onDragEnd={() => setDraggingId(null)}
-                      onZoom={() => setZoomProduct(p)}
-                    />
-                  ))}
+                  {placedHere.map(renderCard)}
                 </div>
                 {/* Limestone shelf plank */}
                 <div style={{
@@ -166,6 +248,8 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
       <div style={{ marginTop: 22 }}>
         {!submitted && (
           <button
+            type="button"
+            className="otc-focus"
             onClick={handleSubmit}
             style={{
               padding: '12px 36px',
@@ -179,23 +263,26 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
           </button>
         )}
 
-        {submitted && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            style={{
-              padding: '14px 18px', background: tokens.limestone,
-              borderRadius: tokens.radius, fontSize: 14, color: tokens.darkBlue, lineHeight: 1.6,
-              border: `2px solid ${submitted.isAllCorrect ? tokens.correct : tokens.incorrect}`,
-            }}
-          >
-            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: submitted.isAllCorrect ? tokens.correct : tokens.incorrect }}>
-              {submitted.isAllCorrect ? <Check size={16} /> : <X size={16} />}
-              {submitted.isAllCorrect ? 'All correct.' : 'Some incorrect.'}
-            </strong>
-            {question.explanation ? ` ${question.explanation}` : ''}
-          </motion.div>
-        )}
+        {/* Always-present live region so the result is announced when it appears */}
+        <div role="status">
+          {submitted && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              style={{
+                padding: '14px 18px', background: tokens.limestone,
+                borderRadius: tokens.radius, fontSize: 14, color: tokens.darkBlue, lineHeight: 1.6,
+                border: `2px solid ${submitted.isAllCorrect ? tokens.correct : tokens.incorrect}`,
+              }}
+            >
+              <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: submitted.isAllCorrect ? tokens.correct : tokens.incorrect }}>
+                {submitted.isAllCorrect ? <Check size={16} aria-hidden="true" /> : <X size={16} aria-hidden="true" />}
+                {submitted.isAllCorrect ? 'All correct.' : 'Some incorrect.'}
+              </strong>
+              {question.explanation ? ` ${question.explanation}` : ''}
+            </motion.div>
+          )}
+        </div>
       </div>
 
       {/* Zoom modal */}
@@ -204,19 +291,27 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
   )
 }
 
-function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd, onZoom }) {
+function DragCard({ product, dragging, selected, submitted, result, onSelect, onDeselect, onDragStart, onDragEnd, onZoom }) {
   let borderColor = tokens.border
+  let resultLabel = ''
   if (submitted) {
-    if (result?.correct === true) borderColor = tokens.correct
-    else if (result?.correct === false) borderColor = tokens.incorrect
+    if (result?.correct === true) { borderColor = tokens.correct; resultLabel = ', correct' }
+    else if (result?.correct === false) { borderColor = tokens.incorrect; resultLabel = ', incorrect' }
   }
 
   return (
     <div style={{ position: 'relative', display: 'inline-block' }}>
-      <div
+      <button
+        type="button"
+        className="otc-dd-card"
         draggable={!submitted}
         onDragStart={onDragStart}
         onDragEnd={onDragEnd}
+        onClick={onSelect}
+        onKeyDown={(e) => { if (e.key === 'Escape' && selected) { e.stopPropagation(); onDeselect() } }}
+        aria-pressed={submitted ? undefined : selected}
+        aria-disabled={submitted ? true : undefined}
+        aria-label={`${product.name}${resultLabel}`}
         style={{
           width: 100,
           background: tokens.white,
@@ -227,14 +322,17 @@ function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd
           opacity: dragging ? 0.4 : 1,
           userSelect: 'none',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
-          boxShadow: tokens.plankShadow,
+          // Selected: Bright Blue ring, set inline so it replaces the plank shadow
+          boxShadow: selected ? `0 0 0 3px ${tokens.brightBlue}` : tokens.plankShadow,
           transition: 'opacity 0.15s',
+          fontFamily: tokens.fontBody,
         }}
       >
         <ImageWithFallback
           productId={product.id}
           side="front"
-          alt={product.name}
+          alt=""
+          sizes="76px"
           style={{ width: 76, height: 76, borderRadius: tokens.radius }}
         />
         <span style={{
@@ -246,22 +344,24 @@ function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd
         }}>
           {product.name}
         </span>
-      </div>
+      </button>
 
-      {/* Zoom button */}
+      {/* Zoom button: 24px visual, 44px hit area */}
       <button
+        type="button"
+        className="otc-icon-btn otc-hit"
         onClick={(e) => { e.stopPropagation(); onZoom() }}
         aria-label={`View ${product.name}`}
         style={{
           position: 'absolute', top: 4, right: 4,
-          width: 22, height: 22, borderRadius: '50%',
+          width: 24, height: 24, borderRadius: '50%',
           border: 'none', background: tokens.darkBlue,
           color: tokens.white, cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
           padding: 0,
         }}
       >
-        <ZoomIn size={12} />
+        <ZoomIn size={14} aria-hidden="true" />
       </button>
     </div>
   )
