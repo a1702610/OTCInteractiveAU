@@ -16,8 +16,21 @@
       ::-webkit-scrollbar-track { background: transparent; }
       ::-webkit-scrollbar-thumb { background: #D9D6E6; border-radius: 99px; }
       ::-webkit-scrollbar-thumb:hover { background: #5A5780; }
-      input, textarea, select { font-family: inherit; }
-      input::placeholder, textarea::placeholder { color: #5A5780; }
+      input, textarea, select, button { font-family: inherit; }
+      /* Visible keyboard focus for buttons and role=button (inputs keep their own ring below).
+         Inset variant for controls that sit on a Dark Blue background. */
+      button:focus-visible, [role="button"]:focus-visible {
+        outline: 3px solid #836BFF;
+        outline-offset: 2px;
+      }
+      .otc-focus-inset:focus-visible { outline-offset: -3px; }
+      input[type="radio"]:focus-visible, input[type="checkbox"]:focus-visible {
+        outline: 3px solid #836BFF;
+        outline-offset: 2px;
+      }
+      /* Menu items: hover and keyboard focus look the same */
+      .otc-menu-item:hover, .otc-menu-item:focus-visible { background: #F8EFE0; }
+      .otc-menu-item:focus-visible { outline-offset: -3px; }      input::placeholder, textarea::placeholder { color: #5A5780; }
       input[type="text"], input[type="email"], textarea, select {
         background: #FFFFFF;
         border: 1px solid #5A5780;

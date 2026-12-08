@@ -2,7 +2,7 @@
 import { Trash2, ToggleLeft } from 'lucide-react'
 import { tokens } from '../../../shared/theme.js'
 import { IconButton, TypeChip } from '../../ui.jsx'
-import { card, field } from '../../uiStyles.js'
+import { card, field, label as labelStyle } from '../../uiStyles.js'
 
 export function TrueFalseEditor({ question, onUpdate, onDelete }) {
   return (
@@ -14,8 +14,9 @@ export function TrueFalseEditor({ question, onUpdate, onDelete }) {
         </IconButton>
       </div>
 
+      <label htmlFor={`st-${question.id}`} style={labelStyle}>Statement</label>
       <textarea
-        aria-label="Statement"
+        id={`st-${question.id}`}
         value={question.statement}
         onChange={(e) => onUpdate({ statement: e.target.value })}
         placeholder="Enter the statement…"
@@ -48,8 +49,11 @@ export function TrueFalseEditor({ question, onUpdate, onDelete }) {
         })}
       </div>
 
+      <label htmlFor={`ex-${question.id}`} style={labelStyle}>
+        Explanation <span style={{ fontWeight: 500, color: tokens.textMuted }}>(optional)</span>
+      </label>
       <textarea
-        aria-label="Explanation"
+        id={`ex-${question.id}`}
         value={question.explanation}
         onChange={(e) => onUpdate({ explanation: e.target.value })}
         placeholder="Explanation…"

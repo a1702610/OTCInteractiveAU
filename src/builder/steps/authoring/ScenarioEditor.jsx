@@ -69,9 +69,13 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
         style={{ padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: tokens.darkBlue, cursor: 'pointer' }}
         onClick={() => setExpanded(!expanded)}
         role="button"
+        className="otc-focus-inset"
         tabIndex={0}
         aria-expanded={expanded}
-        onKeyDown={(e) => e.key === 'Enter' && setExpanded(!expanded)}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setExpanded(!expanded) }
+        }}
       >
         <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 19, color: tokens.white }}>
           <User size={17} aria-hidden="true" />
@@ -249,7 +253,7 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
 
           {/* Follow-up MCQ toggle */}
           <div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 14, color: tokens.text, fontWeight: 600 }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 32, cursor: 'pointer', fontSize: 14, color: tokens.text, fontWeight: 600 }}>
               <input type="checkbox" checked={showFollowUp} onChange={toggleFollowUp} style={{ accentColor: tokens.darkBlue }} />
               Add follow-up MCQ question
             </label>
@@ -266,14 +270,16 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                 />
                 {(scenario.followUpQuestion.options || ['','','','']).map((opt, i) => (
                   <div key={i} style={{ display: 'flex', gap: 6, marginBottom: 6, alignItems: 'center' }}>
-                    <input
-                      type="radio"
-                      name={`fu-correct-${scenario.id}`}
-                      checked={scenario.followUpQuestion.correctIndex === i}
-                      onChange={() => updateFollowUp('correctIndex', i)}
-                      aria-label={`Mark option ${i + 1} as correct`}
-                      style={{ accentColor: tokens.darkBlue }}
-                    />
+                    <label style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, flexShrink: 0, cursor: 'pointer' }}>
+                      <input
+                        type="radio"
+                        name={`fu-correct-${scenario.id}`}
+                        checked={scenario.followUpQuestion.correctIndex === i}
+                        onChange={() => updateFollowUp('correctIndex', i)}
+                        aria-label={`Mark option ${i + 1} as correct`}
+                        style={{ width: 18, height: 18, margin: 0, accentColor: tokens.darkBlue }}
+                      />
+                    </label>
                     <input
                       type="text"
                       value={opt}
@@ -282,6 +288,7 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                         opts[i] = e.target.value
                         updateFollowUp('options', opts)
                       }}
+                      aria-label={`Option ${i + 1}`}
                       placeholder={`Option ${i + 1}`}
                       style={{ ...fieldSm, flex: 1, width: 'auto' }}
                     />

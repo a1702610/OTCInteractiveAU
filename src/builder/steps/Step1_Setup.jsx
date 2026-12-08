@@ -79,15 +79,16 @@ export function Step1_Setup() {
         {/* Shelf selection */}
         <div style={{ marginBottom: 32 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-            <span style={{ ...labelStyle, marginBottom: 0 }}>
-              Select shelves <span style={{ color: tokens.incorrect }}>*</span>
+            <span id="shelf-group-label" style={{ ...labelStyle, marginBottom: 0 }}>
+              Select shelves <span style={{ color: tokens.incorrect }} aria-hidden="true">*</span>
+              <span className="otc-sr-only"> (required, choose at least one)</span>
             </span>
-            <span style={{ fontSize: 14, color: tokens.textMuted, fontWeight: 600 }}>
+            <span aria-live="polite" style={{ fontSize: 14, color: tokens.textMuted, fontWeight: 600 }}>
               {selectedShelfIds.length} selected
             </span>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div role="group" aria-labelledby="shelf-group-label" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {Object.entries(shelfGroups).map(([groupLabel, groupShelves]) => (
               <div key={groupLabel}>
                 <p style={{ margin: '0 0 8px', fontFamily: tokens.fontHeadline, fontSize: 16, color: tokens.textMuted, fontWeight: 700 }}>
@@ -144,10 +145,16 @@ export function Step1_Setup() {
           variant="primary"
           onClick={handleNext}
           disabled={nextDisabled}
+          aria-describedby={nextDisabled ? 'next-hint' : undefined}
           style={{ width: '100%' }}
         >
           Next: question authoring →
         </Button>
+        {nextDisabled && (
+          <p id="next-hint" style={{ margin: '8px 0 0', fontSize: 14, color: tokens.textMuted }}>
+            Add a module name and choose at least one shelf to continue
+          </p>
+        )}
       </div>
     </div>
   )

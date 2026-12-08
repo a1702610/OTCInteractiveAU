@@ -4,14 +4,15 @@ import { tokens } from '../../../shared/theme.js'
 import { IconButton, TypeChip } from '../../ui.jsx'
 import { card, field, label as labelStyle, hint } from '../../uiStyles.js'
 
-function BlankAnswerInput({ initialAnswers, onCommit, label }) {
+function BlankAnswerInput({ id, initialAnswers, onCommit, label }) {
   const [text, setText] = React.useState(() => (initialAnswers || []).join(', '))
   return (
     <div style={{ marginBottom: 12 }}>
-      <label style={labelStyle}>
+      <label htmlFor={id} style={labelStyle}>
         {label} <span style={{ fontWeight: 500, color: tokens.textMuted }}>(comma-separated, case-insensitive)</span>
       </label>
       <input
+        id={id}
         type="text"
         value={text}
         onChange={(e) => setText(e.target.value)}
@@ -47,10 +48,11 @@ export function FillInBlanksEditor({ question, onUpdate, onDelete }) {
         </IconButton>
       </div>
 
-      <label style={labelStyle}>
+      <label htmlFor={`fb-${question.id}`} style={labelStyle}>
         Sentence <span style={{ fontWeight: 500, color: tokens.textMuted }}>(use _ for each blank)</span>
       </label>
       <textarea
+        id={`fb-${question.id}`}
         value={question.sentence || ''}
         onChange={(e) => handleSentenceChange(e.target.value)}
         placeholder="e.g. Aspirin belongs to the _ drug class and is used for _."
@@ -64,14 +66,16 @@ export function FillInBlanksEditor({ question, onUpdate, onDelete }) {
       {blanks.map((blank, i) => (
         <BlankAnswerInput
           key={i}
+          id={`fb-${question.id}-blank-${i}`}
           initialAnswers={blank.answers}
           label={`Blank ${i + 1} — accepted answers`}
           onCommit={(answers) => updateBlankAnswers(i, answers)}
         />
       ))}
 
-      <label style={{ ...labelStyle, marginTop: blankCount > 0 ? 4 : 0 }}>Explanation</label>
+      <label htmlFor={`ex-${question.id}`} style={{ ...labelStyle, marginTop: blankCount > 0 ? 4 : 0 }}>Explanation</label>
       <textarea
+        id={`ex-${question.id}`}
         value={question.explanation || ''}
         onChange={(e) => onUpdate({ explanation: e.target.value })}
         placeholder="Explanation shown after answering… (optional)"

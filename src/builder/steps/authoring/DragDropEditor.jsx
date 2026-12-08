@@ -2,7 +2,7 @@
 import { Trash2, Plus, Move } from 'lucide-react'
 import { tokens } from '../../../shared/theme.js'
 import { Button, IconButton, TypeChip } from '../../ui.jsx'
-import { card, field, fieldSm } from '../../uiStyles.js'
+import { card, field, fieldSm, label as labelStyle } from '../../uiStyles.js'
 
 // Brand swatches for category colours. Limestone gets a Dark Blue border.
 const SWATCHES = [
@@ -69,8 +69,9 @@ export function DragDropEditor({ question, onUpdate, onDelete, allProducts = [] 
         </IconButton>
       </div>
 
+      <label htmlFor={`in-${question.id}`} style={labelStyle}>Instruction</label>
       <textarea
-        aria-label="Instruction"
+        id={`in-${question.id}`}
         value={question.instruction}
         onChange={(e) => onUpdate({ instruction: e.target.value })}
         placeholder="Instruction (e.g. Drag each product to the correct category)"
@@ -89,13 +90,14 @@ export function DragDropEditor({ question, onUpdate, onDelete, allProducts = [] 
             style={{ width: 32, height: 32, padding: 0, border: `1px solid ${tokens.darkBlue}`, borderRadius: tokens.radius, cursor: 'pointer', background: tokens.white }}
             aria-label="Category colour"
           />
-          <div role="group" aria-label="Brand colour swatches" style={{ display: 'flex', gap: 4 }}>
+          <div role="group" aria-label="Brand colour swatches" style={{ display: 'flex', gap: 8 }}>
             {SWATCHES.map((sw) => {
-              const selected = cat.color.toLowerCase() === sw.value.toLowerCase()
+              const selected = (cat.color || '').toLowerCase() === sw.value.toLowerCase()
               return (
                 <button
                   key={sw.value}
                   type="button"
+                  className="otc-hit"
                   title={sw.name}
                   aria-label={`${sw.name} swatch`}
                   aria-pressed={selected}
@@ -105,8 +107,8 @@ export function DragDropEditor({ question, onUpdate, onDelete, allProducts = [] 
                     background: sw.value,
                     borderRadius: tokens.radius,
                     border: sw.value === tokens.limestone ? `1px solid ${tokens.darkBlue}` : '1px solid transparent',
-                    outline: selected ? `2px solid ${tokens.brightBlue}` : 'none',
-                    outlineOffset: 2,
+                    // Selected = ring via box-shadow; the outline is left to :focus-visible
+                    boxShadow: selected ? `0 0 0 2px ${tokens.white}, 0 0 0 4px ${tokens.brightBlue}` : 'none',
                   }}
                 />
               )
@@ -138,15 +140,15 @@ export function DragDropEditor({ question, onUpdate, onDelete, allProducts = [] 
           const assignment = question.productAssignments.find((a) => a.productId === product.id)
           const isIncluded = !!assignment
           return (
-            <div key={product.id} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-              <input
-                type="checkbox"
-                checked={isIncluded}
-                onChange={() => toggleProduct(product.id)}
-                id={`dd-${question.id}-${product.id}`}
-                style={{ flexShrink: 0, accentColor: tokens.darkBlue }}
-              />
-              <label htmlFor={`dd-${question.id}-${product.id}`} style={{ fontSize: 13, color: tokens.text, cursor: 'pointer', marginRight: 6 }}>
+            <div key={product.id} style={{ display: 'flex', gap: 8, alignItems: 'center', minHeight: 32 }}>
+              <label htmlFor={`dd-${question.id}-${product.id}`} style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 32, fontSize: 13, color: tokens.text, cursor: 'pointer', marginRight: 6 }}>
+                <input
+                  type="checkbox"
+                  checked={isIncluded}
+                  onChange={() => toggleProduct(product.id)}
+                  id={`dd-${question.id}-${product.id}`}
+                  style={{ flexShrink: 0, width: 18, height: 18, margin: 0, accentColor: tokens.darkBlue }}
+                />
                 {product.name}
               </label>
               {isIncluded && (
@@ -167,13 +169,16 @@ export function DragDropEditor({ question, onUpdate, onDelete, allProducts = [] 
         })}
       </div>
 
+      <label htmlFor={`ex-${question.id}`} style={{ ...labelStyle, marginTop: 12 }}>
+        Explanation <span style={{ fontWeight: 500, color: tokens.textMuted }}>(optional)</span>
+      </label>
       <textarea
-        aria-label="Explanation"
+        id={`ex-${question.id}`}
         value={question.explanation}
         onChange={(e) => onUpdate({ explanation: e.target.value })}
         placeholder="Explanation…"
         rows={2}
-        style={{ ...field, fontSize: 14, resize: 'vertical', marginTop: 12 }}
+        style={{ ...field, fontSize: 14, resize: 'vertical' }}
       />
     </div>
   )

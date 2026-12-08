@@ -5,6 +5,14 @@ import { useBuilder } from '../BuilderContext.jsx'
 import { tokens } from '../../shared/theme.js'
 import { card, hint } from '../uiStyles.js'
 
+// role="button" divs must respond to Enter and Space, like a native button.
+function activateOnKey(e, action) {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault()
+    action()
+  }
+}
+
 export function Step0_Home() {
   const { state, dispatch, clearDraft, importFromFile } = useBuilder()
   const { draftExists, moduleName } = state
@@ -88,7 +96,7 @@ export function Step0_Home() {
               role="button"
               tabIndex={0}
               onClick={handleResumeDraft}
-              onKeyDown={(e) => e.key === 'Enter' && handleResumeDraft()}
+              onKeyDown={(e) => activateOnKey(e, () => handleResumeDraft())}
               style={{ ...cardStyle, borderColor: tokens.brightBlue, background: tokens.limestone }}
             >
               <BookOpen size={28} color={tokens.brightBlue} style={{ flexShrink: 0 }} />
@@ -123,7 +131,7 @@ export function Step0_Home() {
             role="button"
             tabIndex={0}
             onClick={() => fileInputRef.current?.click()}
-            onKeyDown={(e) => e.key === 'Enter' && fileInputRef.current?.click()}
+            onKeyDown={(e) => activateOnKey(e, () => fileInputRef.current?.click())}
             style={cardStyle}
           >
             <Upload size={28} color={tokens.purple} style={{ flexShrink: 0 }} />
@@ -148,7 +156,7 @@ export function Step0_Home() {
             role="button"
             tabIndex={0}
             onClick={handleStartNew}
-            onKeyDown={(e) => e.key === 'Enter' && handleStartNew()}
+            onKeyDown={(e) => activateOnKey(e, () => handleStartNew())}
             style={cardStyle}
           >
             <Plus size={28} color={tokens.darkBlue} style={{ flexShrink: 0 }} />

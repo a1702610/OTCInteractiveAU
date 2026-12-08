@@ -1,5 +1,5 @@
 import React from 'react'
-import { Download, CheckCircle2, AlertTriangle, Check } from 'lucide-react'
+import { Download, CheckCircle2, AlertTriangle, AlertCircle, Check } from 'lucide-react'
 import { collectAssets } from '../services/exportAssets.js'
 import { useBuilder } from '../BuilderContext.jsx'
 import { tokens } from '../../shared/theme.js'
@@ -22,42 +22,82 @@ function buildContentJson(state) {
   }
 }
 
+// UI names for the internal question type ids.
+const TYPE_NAMES = {
+  mcq: 'Multiple choice',
+  truefalse: 'True / false',
+  dragdrop: 'Drag & drop',
+  fillinblanks: 'Fill in the blanks',
+  scenario: 'Scenario',
+}
+
+const GENERAL_GROUP = 'Module'
+const ALL_SHELVES_GROUP = 'All shelves (Drag & drop)'
+
+function shelfName(shelfId) {
+  const shelf = allShelves.find((s) => s.id === shelfId)
+  if (!shelf) return null
+  return `${shelf.label}${shelf.shelfNumber > 1 ? ` ${shelf.shelfNumber}` : ''}`
+}
+
+// Same rules and pass/fail outcomes as before. Each issue is { group, text }:
+// the shelf it belongs to and a message that uses UI names, numbered per shelf and type.
 function validateModule(state) {
   const errors = []
   const { scenarios, quizQuestions, orphanedProductIds, moduleName, selectedShelfIds } = state
+  const add = (group, text) => errors.push({ group, text })
 
-  if (!moduleName.trim()) errors.push('Module name is required')
+  if (!moduleName.trim()) add(GENERAL_GROUP, 'Module name is required')
   const isBrowseOnly = scenarios.length === 0 && quizQuestions.length === 0
-  if (!isBrowseOnly && selectedShelfIds.length === 0) errors.push('At least one shelf must be selected')
-  if (orphanedProductIds.size > 0) errors.push(`${orphanedProductIds.size} question(s) reference removed products`)
+  if (!isBrowseOnly && selectedShelfIds.length === 0) add(GENERAL_GROUP, 'At least one shelf must be selected')
+  if (orphanedProductIds.size > 0) add(GENERAL_GROUP, `${orphanedProductIds.size} question(s) reference removed products`)
 
-  scenarios.forEach((s, i) => {
-    const label = `Scenario ${i + 1}${s.patient?.name ? ` (${s.patient.name})` : ''}`
+  const counters = {}
+  const nextNumber = (shelfId, type) => {
+    const key = `${shelfId}|${type}`
+    counters[key] = (counters[key] || 0) + 1
+    return counters[key]
+  }
+
+  scenarios.forEach((s) => {
+    const group = shelfName(s.shelfId) || GENERAL_GROUP
+    const label = `${TYPE_NAMES.scenario} ${nextNumber(s.shelfId, 'scenario')}${s.patient?.name ? ` (${s.patient.name})` : ''}`
     const hasBest = s.bestChoiceProductIds?.length > 0 || !!s.bestChoiceProductId
-    if (!hasBest) errors.push(`${label}: no best choice product selected`)
-    if (!s.patient?.description?.trim()) errors.push(`${label}: patient description is empty`)
+    if (!hasBest) add(group, `${label}: no best choice product selected`)
+    if (!s.patient?.description?.trim()) add(group, `${label}: patient description is empty`)
     if (s.followUpQuestion) {
       const filledOpts = s.followUpQuestion.options?.filter((o) => o.trim()) || []
-      if (filledOpts.length < 2) errors.push(`${label}: follow-up MCQ needs at least 2 options`)
+      if (filledOpts.length < 2) add(group, `${label}: follow-up MCQ needs at least 2 options`)
     }
   })
 
-  quizQuestions.forEach((q, i) => {
-    const label = `Quiz question ${i + 1} (${q.type})`
+  quizQuestions.forEach((q) => {
+    const group = q.type === 'dragdrop' ? (shelfName(q.shelfId) || ALL_SHELVES_GROUP) : (shelfName(q.shelfId) || GENERAL_GROUP)
+    const label = `${TYPE_NAMES[q.type] || 'Question'} ${nextNumber(q.shelfId, q.type)}`
     if (q.type === 'mcq') {
-      if (!q.question?.trim()) errors.push(`${label}: question text empty`)
+      if (!q.question?.trim()) add(group, `${label}: question text is empty`)
       const filledOpts = q.options?.filter((o) => o.trim()) || []
-      if (filledOpts.length < 2) errors.push(`${label}: needs at least 2 filled options`)
+      if (filledOpts.length < 2) add(group, `${label}: needs at least 2 filled options`)
     } else if (q.type === 'truefalse') {
-      if (!q.statement?.trim()) errors.push(`${label}: statement is empty`)
+      if (!q.statement?.trim()) add(group, `${label}: statement is empty`)
     } else if (q.type === 'dragdrop') {
-      if (q.categories?.length < 2) errors.push(`${label}: needs at least 2 categories`)
+      if (q.categories?.length < 2) add(group, `${label}: needs at least 2 categories`)
       const nonDistractors = q.productAssignments?.filter((a) => a.categoryId !== null) || []
-      if (nonDistractors.length === 0) errors.push(`${label}: no products assigned to categories`)
+      if (nonDistractors.length === 0) add(group, `${label}: no products assigned to categories`)
     }
   })
 
   return errors
+}
+
+function groupIssues(issues) {
+  const groups = []
+  issues.forEach((issue) => {
+    let g = groups.find((x) => x.group === issue.group)
+    if (!g) { g = { group: issue.group, items: [] }; groups.push(g) }
+    g.items.push(issue.text)
+  })
+  return groups
 }
 
 const IMAGE_CDN_BASE = import.meta.env.VITE_IMAGE_BASE_URL || null
@@ -263,13 +303,19 @@ export function Step4_Export() {
               ? <><CheckCircle2 size={20} color={tokens.correct} aria-hidden="true" /> Ready to export</>
               : <><AlertTriangle size={20} color={tokens.incorrect} aria-hidden="true" /> {validationErrors.length} issue{validationErrors.length > 1 ? 's' : ''} to fix</>}
           </h3>
-          {validationErrors.length > 0 && (
-            <ul style={{ margin: 0, padding: '0 0 0 20px' }}>
-              {validationErrors.map((err, i) => (
-                <li key={i} style={{ color: tokens.incorrect, fontSize: 14, marginBottom: 6 }}>{err}</li>
-              ))}
-            </ul>
-          )}
+          {validationErrors.length > 0 && groupIssues(validationErrors).map((g) => (
+            <section key={g.group} aria-label={g.group} style={{ marginBottom: 14 }}>
+              <h4 style={{ margin: '0 0 6px', fontFamily: tokens.fontHeadline, fontSize: 18, color: tokens.darkBlue }}>{g.group}</h4>
+              <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+                {g.items.map((text, i) => (
+                  <li key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', color: tokens.darkBlue, fontSize: 14, marginBottom: 6 }}>
+                    <AlertCircle size={16} color={tokens.incorrect} aria-hidden="true" style={{ flexShrink: 0, marginTop: 3 }} />
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
           {validationErrors.length === 0 && (
             <p style={{ margin: 0, color: tokens.correct, fontSize: 14 }}>All checks passed. Ready to export.</p>
           )}
@@ -317,7 +363,7 @@ export function Step4_Export() {
           style={{ width: '100%', padding: '14px 24px' }}
         >
           <Download size={18} aria-hidden="true" />
-          {isExporting ? 'Exporting…' : 'Export .OTCgame'}
+          {isExporting ? 'Exporting…' : 'Download module (.zip)'}
         </Button>
 
         {exportError && (

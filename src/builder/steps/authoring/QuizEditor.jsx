@@ -11,11 +11,49 @@ import { FillInBlanksEditor } from './FillInBlanksEditor.jsx'
 export function QuizEditor({ shelfId }) {
   const { state, dispatch, generateId } = useBuilder()
   const [addMenuOpen, setAddMenuOpen] = React.useState(false)
+  const menuWrapRef = React.useRef(null)
+  const triggerRef = React.useRef(null)
+  const firstItemRef = React.useRef(null)
+
+  // Close on Escape (focus returns to the trigger) and on outside click.
+  React.useEffect(() => {
+    if (!addMenuOpen) return undefined
+    function onKey(e) {
+      if (e.key === 'Escape') {
+        setAddMenuOpen(false)
+        triggerRef.current?.focus()
+      }
+    }
+    function onPointer(e) {
+      if (menuWrapRef.current && !menuWrapRef.current.contains(e.target)) setAddMenuOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onPointer)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onPointer)
+    }
+  }, [addMenuOpen])
+
+  // Move focus into the menu when it opens.
+  React.useEffect(() => {
+    if (addMenuOpen) firstItemRef.current?.focus()
+  }, [addMenuOpen])
+
+  function onMenuKeyDown(e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
+    e.preventDefault()
+    const items = Array.from(menuWrapRef.current.querySelectorAll('[role="menuitem"]'))
+    const i = items.indexOf(document.activeElement)
+    const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length
+    items[next].focus()
+  }
 
   const shelfQuestions = state.quizQuestions.filter((q) => q.shelfId === shelfId && q.type !== 'dragdrop')
 
   function addQuestion(type) {
     setAddMenuOpen(false)
+    triggerRef.current?.focus()
     const base = { id: generateId(), type, shelfId }
     let question
     if (type === 'mcq') {
@@ -61,12 +99,15 @@ export function QuizEditor({ shelfId }) {
       )}
 
       {/* Add question dropdown */}
-      <div style={{ position: 'relative' }}>
-        <Button variant="secondary" onClick={() => setAddMenuOpen(!addMenuOpen)} aria-expanded={addMenuOpen}>
+      <div ref={menuWrapRef} style={{ position: 'relative' }}>
+        <Button ref={triggerRef} variant="secondary" onClick={() => setAddMenuOpen(!addMenuOpen)} aria-expanded={addMenuOpen} aria-haspopup="menu">
           <Plus size={15} aria-hidden="true" /> Add question <ChevronDown size={14} aria-hidden="true" />
         </Button>
         {addMenuOpen && (
           <div
+            role="menu"
+            aria-label="Question type"
+            onKeyDown={onMenuKeyDown}
             style={{
               position: 'absolute', top: '110%', left: 0, zIndex: 10,
               background: tokens.white,
@@ -80,17 +121,19 @@ export function QuizEditor({ shelfId }) {
               { type: 'mcq', label: 'Multiple choice', icon: ListChecks },
               { type: 'truefalse', label: 'True / false', icon: ToggleLeft },
               { type: 'fillinblanks', label: 'Fill in the blanks', icon: TextCursorInput },
-            ].map((opt) => (
+            ].map((opt, idx) => (
               <button
                 key={opt.type}
+                ref={idx === 0 ? firstItemRef : undefined}
+                type="button"
+                role="menuitem"
+                className="otc-menu-item"
                 onClick={() => addQuestion(opt.type)}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left',
                   padding: '10px 16px', border: 'none', background: 'none',
                   color: tokens.darkBlue, fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 16, cursor: 'pointer',
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.background = tokens.limestone}
-                onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
               >
                 <opt.icon size={16} aria-hidden="true" />
                 {opt.label}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { AlertTriangle } from 'lucide-react'
 import { tokens } from '../shared/theme.js'
+import '../shared/ui.css' // .otc-hit and .otc-sr-only helpers (focus rules for buttons live in builder.html)
 
 // Shared builder styles and controls. Flat colours, tokens only.
 
@@ -70,7 +71,8 @@ export function IconButton({ label, color = tokens.incorrect, children, style, .
       type="button"
       aria-label={label}
       title={label}
-      style={{ background: 'none', border: 'none', cursor: 'pointer', color, padding: 4, display: 'inline-flex', ...style }}
+      className="otc-hit otc-focus-inset"
+      style={{ background: 'none', border: 'none', cursor: 'pointer', color, padding: 4, minWidth: 24, minHeight: 24, alignItems: 'center', justifyContent: 'center', display: 'inline-flex', ...style }}
       {...rest}
     >
       {children}

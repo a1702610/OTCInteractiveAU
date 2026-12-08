@@ -8,6 +8,7 @@ import { Step1_Setup } from './steps/Step1_Setup.jsx'
 import { Step2_Authoring } from './steps/Step2_Authoring.jsx'
 import { Step3_Preview } from './steps/Step3_Preview.jsx'
 import { Step4_Export } from './steps/Step4_Export.jsx'
+import { useMediaQuery } from './useMediaQuery.js'
 
 const STEPS = [Step0_Home, Step1_Setup, Step2_Authoring, Step3_Preview, Step4_Export]
 
@@ -18,10 +19,17 @@ function BuilderInner() {
   // Step 3 embeds the player, which renders its own header and footer.
   const showChrome = state.step !== 3
 
+  // Step 2 fills the viewport on wide screens (editor panes scroll inside it);
+  // on phones the page scrolls as one document.
+  const wide = useMediaQuery('(min-width: 768px)')
+  const fixedHeight = state.step === 2 && wide
+
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={fixedHeight
+      ? { height: '100vh', display: 'flex', flexDirection: 'column' }
+      : { minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       {showChrome && <AppHeader appName="OTC Builder" subtitle={state.moduleName} />}
-      <div style={{ flex: 1 }}>
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
     <AnimatePresence mode="wait">
       <motion.div
         key={state.step}
@@ -29,7 +37,7 @@ function BuilderInner() {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.18 }}
-        style={{ minHeight: '100%' }}
+        style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}
       >
         <StepComponent />
       </motion.div>

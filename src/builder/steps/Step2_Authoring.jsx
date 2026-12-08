@@ -5,6 +5,7 @@ import { tokens } from '../../shared/theme.js'
 import { shelfAccent } from '../../shared/brand.js'
 import { Button, Warning } from '../ui.jsx'
 import { stepBar, stepTitle } from '../uiStyles.js'
+import { useMediaQuery } from '../useMediaQuery.js'
 import { shelves as allShelves, getProductsByShelf, products as allProducts } from '../../data/products.js'
 import { ScenarioEditor } from './authoring/ScenarioEditor.jsx'
 import { QuizEditor } from './authoring/QuizEditor.jsx'
@@ -15,6 +16,7 @@ import { ShelfModal } from '../../shared/components/ShelfModal.jsx'
 export function Step2_Authoring() {
   const { state, dispatch, generateId } = useBuilder()
   const { selectedShelfIds, scenarios, quizQuestions, orphanedProductIds } = state
+  const wide = useMediaQuery('(min-width: 768px)')
 
   const activeShelvesData = allShelves.filter((s) => selectedShelfIds.includes(s.id))
   const [activeShelfId, setActiveShelfId] = React.useState(activeShelvesData[0]?.id || null)
@@ -45,7 +47,7 @@ function addScenario() {
   const shelfQuizCount = quizQuestions.filter((q) => q.shelfId === activeShelfId && q.type !== 'dragdrop').length
 
   return (
-    <div style={{ height: 'calc(100vh - var(--app-header-h, 73px) - 40px)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>
       {/* Step bar */}
       <div style={stepBar}>
         <Button variant="secondary" size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 1 })}>← Setup</Button>
@@ -62,24 +64,25 @@ function addScenario() {
         </Warning>
       )}
 
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      <div style={{ display: 'flex', flexDirection: wide ? 'row' : 'column', flex: 1, minHeight: 0, overflow: wide ? 'hidden' : 'visible' }}>
         {/* Shelf + product sidebar */}
         <div
           style={{
-            width: 240,
+            ...(wide
+              ? { width: 240, borderRight: `1px solid ${tokens.border}`, overflowY: 'auto' }
+              : { width: '100%', borderBottom: `1px solid ${tokens.border}` }),
             background: tokens.white,
-            borderRight: `1px solid ${tokens.border}`,
-            overflowY: 'auto',
             flexShrink: 0,
             display: 'flex',
             flexDirection: 'column',
           }}
         >
-          {/* Shelf list */}
-          <div>
-            <p style={{ fontFamily: tokens.fontHeadline, fontSize: 18, fontWeight: 700, color: tokens.text, margin: 0, padding: '14px 14px 6px' }}>
+          {/* Shelf list: vertical on wide screens, a horizontal strip on phones */}
+          <div role="group" aria-labelledby="s2-shelf-heading">
+            <p id="s2-shelf-heading" style={{ fontFamily: tokens.fontHeadline, fontSize: 18, fontWeight: 700, color: tokens.text, margin: 0, padding: '14px 14px 6px' }}>
               Choose a shelf
             </p>
+            <div style={wide ? undefined : { display: 'flex', gap: 4, overflowX: 'auto', padding: '0 6px 8px' }}>
             {activeShelvesData.map((shelf) => {
               const scCount = scenarios.filter((s) => s.shelfId === shelf.id).length
               const qCount = quizQuestions.filter((q) => q.shelfId === shelf.id).length
@@ -91,7 +94,8 @@ function addScenario() {
                   key={shelf.id}
                   style={{
                     display: 'flex', alignItems: 'center',
-                    margin: '2px 6px',
+                    margin: wide ? '2px 6px' : '2px 0',
+                    flexShrink: wide ? undefined : 0,
                     borderRadius: tokens.radius,
                     border: isActive ? `2px solid ${accent}` : '2px solid transparent',
                     background: isActive ? `${accent}1A` : 'transparent',
@@ -124,11 +128,12 @@ function addScenario() {
                 </div>
               )
             })}
+            </div>
           </div>
         </div>
 
         {/* Main panel */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: 24 }}>
+        <div style={{ flex: 1, minHeight: 0, minWidth: 0, overflowY: wide ? 'auto' : 'visible', padding: wide ? 24 : 16 }}>
           {/* Panel switcher — always visible */}
           <div style={{ display: 'flex', gap: 0, marginBottom: 20, background: tokens.white, borderRadius: tokens.radius, padding: 4, width: 'fit-content', border: `1px solid ${tokens.border}`, flexWrap: 'wrap' }}>
             {[
