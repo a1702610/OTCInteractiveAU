@@ -37,9 +37,8 @@ export function PillTabSwitcher({ tabs, activeTab, onTabChange }) {
               fontFamily: tokens.fontHeadline,
               fontSize: 18,
               fontWeight: 500,
-              color: tokens.darkBlue,
-              opacity: active ? 1 : 0.6,
-              transition: 'opacity 0.2s, border-color 0.2s',
+              color: active ? tokens.darkBlue : tokens.textMuted,
+              transition: 'color 0.2s, border-color 0.2s',
               whiteSpace: 'nowrap',
             }}
           >
