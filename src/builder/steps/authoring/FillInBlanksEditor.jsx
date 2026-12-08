@@ -1,16 +1,15 @@
 ﻿import React from 'react'
-import { Trash2 } from 'lucide-react'
-
-function countBlankMarkers(sentence) {
-  return (sentence.split('_').length - 1)
-}
+import { Trash2, TextCursorInput } from 'lucide-react'
+import { tokens } from '../../../shared/theme.js'
+import { IconButton, TypeChip } from '../../ui.jsx'
+import { card, field, label as labelStyle, hint } from '../../uiStyles.js'
 
 function BlankAnswerInput({ initialAnswers, onCommit, label }) {
   const [text, setText] = React.useState(() => (initialAnswers || []).join(', '))
   return (
     <div style={{ marginBottom: 12 }}>
-      <label style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.60)', display: 'block', marginBottom: 5 }}>
-        {label} <span style={{ fontWeight: 400, color: 'rgba(20,15,80,0.35)' }}>(comma-separated, case-insensitive)</span>
+      <label style={labelStyle}>
+        {label} <span style={{ fontWeight: 500, color: tokens.textMuted }}>(comma-separated, case-insensitive)</span>
       </label>
       <input
         type="text"
@@ -18,7 +17,7 @@ function BlankAnswerInput({ initialAnswers, onCommit, label }) {
         onChange={(e) => setText(e.target.value)}
         onBlur={() => onCommit(text.split(',').map((a) => a.trim()).filter(Boolean))}
         placeholder="e.g. NSAID, non-steroidal anti-inflammatory"
-        style={{ width: '100%', padding: '8px 12px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 14, boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+        style={{ ...field, padding: '8px 12px', fontSize: 14 }}
       />
     </div>
   )
@@ -40,25 +39,25 @@ export function FillInBlanksEditor({ question, onUpdate, onDelete }) {
   }
 
   return (
-    <div style={{ padding: 18, background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(131,107,255,0.20)', borderRadius: 12, backdropFilter: 'blur(20px)' }}>
+    <div style={{ ...card, padding: 18 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
-        <span style={{ fontWeight: 700, fontSize: 13, color: '#5dda8a' }}>Fill in the Blanks</span>
-        <button onClick={onDelete} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(20,15,80,0.28)' }} aria-label="Delete question">
+        <TypeChip icon={TextCursorInput}>Fill in the blanks</TypeChip>
+        <IconButton label="Delete question" onClick={onDelete}>
           <Trash2 size={16} />
-        </button>
+        </IconButton>
       </div>
 
-      <label style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.60)', display: 'block', marginBottom: 6 }}>
-        Sentence <span style={{ fontWeight: 400, color: 'rgba(20,15,80,0.35)' }}>(use _ for each blank)</span>
+      <label style={labelStyle}>
+        Sentence <span style={{ fontWeight: 500, color: tokens.textMuted }}>(use _ for each blank)</span>
       </label>
       <textarea
         value={question.sentence || ''}
         onChange={(e) => handleSentenceChange(e.target.value)}
         placeholder="e.g. Aspirin belongs to the _ drug class and is used for _."
         rows={3}
-        style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, resize: 'vertical', boxSizing: 'border-box', marginBottom: 4, background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+        style={{ ...field, resize: 'vertical', marginBottom: 4 }}
       />
-      <p style={{ margin: '0 0 16px', fontSize: 12, color: 'rgba(20,15,80,0.35)' }}>
+      <p style={{ ...hint, margin: '0 0 16px' }}>
         {blankCount === 0 ? 'No blanks detected — add _ to create blanks.' : `${blankCount} blank${blankCount > 1 ? 's' : ''} detected`}
       </p>
 
@@ -71,13 +70,13 @@ export function FillInBlanksEditor({ question, onUpdate, onDelete }) {
         />
       ))}
 
-      <label style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.60)', display: 'block', marginBottom: 6, marginTop: blankCount > 0 ? 4 : 0 }}>Explanation</label>
+      <label style={{ ...labelStyle, marginTop: blankCount > 0 ? 4 : 0 }}>Explanation</label>
       <textarea
         value={question.explanation || ''}
         onChange={(e) => onUpdate({ explanation: e.target.value })}
         placeholder="Explanation shown after answering… (optional)"
         rows={3}
-        style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, resize: 'vertical', boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+        style={{ ...field, resize: 'vertical' }}
       />
     </div>
   )

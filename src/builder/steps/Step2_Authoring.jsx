@@ -1,5 +1,10 @@
-﻿import React from 'react'
+import React from 'react'
+import { UserRound, ListChecks, Move } from 'lucide-react'
 import { useBuilder } from '../BuilderContext.jsx'
+import { tokens } from '../../shared/theme.js'
+import { shelfAccent } from '../../shared/brand.js'
+import { Button, Warning } from '../ui.jsx'
+import { stepBar, stepTitle } from '../uiStyles.js'
 import { shelves as allShelves, getProductsByShelf, products as allProducts } from '../../data/products.js'
 import { ScenarioEditor } from './authoring/ScenarioEditor.jsx'
 import { QuizEditor } from './authoring/QuizEditor.jsx'
@@ -40,34 +45,21 @@ function addScenario() {
   const shelfQuizCount = quizQuestions.filter((q) => q.shelfId === activeShelfId && q.type !== 'dragdrop').length
 
   return (
-    <div style={{ height: '100vh', overflow: 'hidden', background: 'transparent', display: 'flex', flexDirection: 'column' }}>
-      {/* Header */}
-      <div style={{
-        background: 'rgba(20,15,80,0.96)',
-        borderBottom: '1px solid rgba(131,107,255,0.15)',
-        padding: '14px 24px', display: 'flex', alignItems: 'center', gap: 16,
-        backdropFilter: 'blur(20px)',
-      }}>
-        <button
-          onClick={() => dispatch({ type: 'SET_STEP', step: 1 })}
-          style={{ background: 'rgba(131,107,255,0.22)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: 8, padding: '6px 14px', color: 'rgba(255,255,255,0.85)', cursor: 'pointer', fontSize: 14 }}
-        >
-          ← Setup
-        </button>
-        <h2 style={{ margin: 0, color: '#FFFFFF', fontSize: 18, fontWeight: 700 }}>Question Authoring</h2>
-        <button
-          onClick={() => dispatch({ type: 'SET_STEP', step: 3 })}
-          style={{ marginLeft: 'auto', background: '#1448FF', border: 'none', borderRadius: 8, padding: '8px 18px', color: '#FFFFFF', cursor: 'pointer', fontWeight: 700, fontSize: 14 }}
-        >
+    <div style={{ height: 'calc(100vh - var(--app-header-h, 73px) - 40px)', overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      {/* Step bar */}
+      <div style={stepBar}>
+        <Button variant="secondary" size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 1 })}>← Setup</Button>
+        <h2 style={stepTitle}>Question authoring</h2>
+        <Button size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 3 })} style={{ marginLeft: 'auto' }}>
           Preview →
-        </button>
+        </Button>
       </div>
 
       {/* Orphan warning */}
       {hasOrphans && (
-        <div style={{ background: 'rgba(231,76,60,0.12)', border: '1px solid rgba(231,76,60,0.30)', padding: '10px 24px', fontSize: 13, color: '#f87171' }}>
-          ⚠️ {orphanedProductIds.size} question{orphanedProductIds.size > 1 ? 's reference' : ' references'} products that no longer exist. Please update or delete them before exporting.
-        </div>
+        <Warning style={{ padding: '10px 24px' }}>
+          {orphanedProductIds.size} question{orphanedProductIds.size > 1 ? 's reference' : ' references'} products that no longer exist. Please update or delete them before exporting.
+        </Warning>
       )}
 
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
@@ -75,8 +67,8 @@ function addScenario() {
         <div
           style={{
             width: 240,
-            background: 'rgba(20,15,80,0.60)',
-            borderRight: '1px solid rgba(255,255,255,0.06)',
+            background: tokens.white,
+            borderRight: `1px solid ${tokens.border}`,
             overflowY: 'auto',
             flexShrink: 0,
             display: 'flex',
@@ -85,24 +77,24 @@ function addScenario() {
         >
           {/* Shelf list */}
           <div>
-            <p style={{ fontSize: 11, fontWeight: 800, color: 'rgba(255,255,255,0.45)', textTransform: 'uppercase', letterSpacing: '0.09em', margin: 0, padding: '14px 14px 6px' }}>
-              Choose a Shelf
+            <p style={{ fontFamily: tokens.fontHeadline, fontSize: 18, fontWeight: 700, color: tokens.text, margin: 0, padding: '14px 14px 6px' }}>
+              Choose a shelf
             </p>
             {activeShelvesData.map((shelf) => {
               const scCount = scenarios.filter((s) => s.shelfId === shelf.id).length
               const qCount = quizQuestions.filter((q) => q.shelfId === shelf.id).length
               const isActive = shelf.id === activeShelfId
               const shelfProds = getProductsByShelf(shelf.id)
+              const accent = shelfAccent(shelf)
               return (
                 <div
                   key={shelf.id}
                   style={{
                     display: 'flex', alignItems: 'center',
                     margin: '2px 6px',
-                    borderRadius: 8,
-                    border: isActive ? `2px solid ${shelf.color}` : '2px solid transparent',
-                    background: isActive ? `${shelf.color}25` : 'transparent',
-                    boxShadow: isActive ? `0 0 0 1px ${shelf.color}44` : 'none',
+                    borderRadius: tokens.radius,
+                    border: isActive ? `2px solid ${accent}` : '2px solid transparent',
+                    background: isActive ? `${accent}1A` : 'transparent',
                     transition: 'all 0.15s',
                   }}
                 >
@@ -114,24 +106,20 @@ function addScenario() {
                       border: 'none', background: 'transparent', cursor: 'pointer',
                     }}
                   >
-                    <span style={{ fontSize: 14, display: 'block', color: isActive ? '#FFFFFF' : 'rgba(255,255,255,0.65)', fontWeight: isActive ? 700 : 400 }}>{shelf.emoji} {shelf.label}{shelf.shelfNumber > 1 ? ` ${shelf.shelfNumber}` : ''}</span>
-                    <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.40)' }}>
+                    <span style={{ fontSize: 14, display: 'block', color: tokens.darkBlue, fontWeight: isActive ? 700 : 500 }}>{shelf.label}{shelf.shelfNumber > 1 ? ` ${shelf.shelfNumber}` : ''}</span>
+                    <span style={{ fontSize: 12, color: tokens.textMuted }}>
                       {scCount} scenario{scCount !== 1 ? 's' : ''} · {qCount} question{qCount !== 1 ? 's' : ''}
                     </span>
                   </button>
                   {shelfProds.length > 0 && (
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       onClick={() => setShelfViewOpen(shelf)}
-                      style={{
-                        padding: '4px 8px', marginRight: 8,
-                        background: 'rgba(255,255,255,0.10)',
-                        border: '1px solid rgba(255,255,255,0.20)',
-                        borderRadius: 6, color: 'rgba(255,255,255,0.70)',
-                        fontSize: 11, cursor: 'pointer', whiteSpace: 'nowrap',
-                      }}
+                      style={{ marginRight: 8, padding: '3px 8px', fontSize: 13, whiteSpace: 'nowrap' }}
                     >
-                      View Shelf
-                    </button>
+                      View shelf
+                    </Button>
                   )}
                 </div>
               )
@@ -142,29 +130,31 @@ function addScenario() {
         {/* Main panel */}
         <div style={{ flex: 1, overflowY: 'auto', padding: 24 }}>
           {/* Panel switcher — always visible */}
-          <div style={{ display: 'flex', gap: 0, marginBottom: 20, background: 'rgba(20,15,80,0.07)', borderRadius: 10, padding: 4, width: 'fit-content', border: '1px solid rgba(255,255,255,0.08)', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 0, marginBottom: 20, background: tokens.white, borderRadius: tokens.radius, padding: 4, width: 'fit-content', border: `1px solid ${tokens.border}`, flexWrap: 'wrap' }}>
             {[
-              { id: 'scenarios', label: `🧑‍⚕️ Scenarios (${shelfScenarios.length})` },
-              { id: 'quiz', label: `📝 Quiz (${shelfQuizCount})` },
-              { id: 'dragdrop', label: `🎯 Drag & Drop (${dragDropQuestions.length})` },
-            ].map(({ id, label }) => (
+              { id: 'scenarios', icon: UserRound, label: `Scenarios (${shelfScenarios.length})` },
+              { id: 'quiz', icon: ListChecks, label: `Quiz (${shelfQuizCount})` },
+              { id: 'dragdrop', icon: Move, label: `Drag & drop (${dragDropQuestions.length})` },
+            ].map(({ id, icon, label }) => (
               <button
                 key={id}
                 onClick={() => setActivePanel(id)}
                 style={{
-                  padding: '7px 18px', borderRadius: 7, border: 'none',
-                  background: activePanel === id ? '#1448FF' : 'transparent',
-                  color: activePanel === id ? '#FFFFFF' : 'rgba(20,15,80,0.45)',
-                  fontWeight: 600, fontSize: 13, cursor: 'pointer',
+                  padding: '7px 18px', borderRadius: tokens.radius, border: 'none',
+                  display: 'inline-flex', alignItems: 'center', gap: 6,
+                  background: activePanel === id ? tokens.darkBlue : 'transparent',
+                  color: activePanel === id ? tokens.white : tokens.darkBlue,
+                  fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 16, cursor: 'pointer',
                 }}
               >
+                {React.createElement(icon, { size: 16, 'aria-hidden': true })}
                 {label}
               </button>
             ))}
           </div>
 
           {!activeShelfId ? (
-            <p style={{ color: 'rgba(20,15,80,0.35)' }}>Select a shelf to start authoring.</p>
+            <p style={{ color: tokens.textMuted }}>Select a shelf to start authoring.</p>
           ) : (
             <>
 
@@ -186,18 +176,9 @@ function addScenario() {
                     ))}
                   </div>
                   {shelfScenarios.length === 0 && (
-                    <p style={{ color: 'rgba(20,15,80,0.35)', fontSize: 13 }}>No scenarios yet for this shelf.</p>
+                    <p style={{ color: tokens.textMuted, fontSize: 13 }}>No scenarios yet for this shelf.</p>
                   )}
-                  <button
-                    onClick={addScenario}
-                    style={{
-                      padding: '8px 18px', borderRadius: 8,
-                      background: 'rgba(20,72,255,0.10)', border: '1.5px dashed rgba(20,72,255,0.35)',
-                      color: '#7da5ff', fontWeight: 600, fontSize: 13, cursor: 'pointer',
-                    }}
-                  >
-                    + Add Scenario
-                  </button>
+                  <Button variant="secondary" onClick={addScenario}>+ Add scenario</Button>
                 </div>
               )}
 
@@ -209,8 +190,8 @@ function addScenario() {
               {/* Drag & Drop panel */}
               {activePanel === 'dragdrop' && (
                 <div>
-                  <p style={{ fontSize: 13, color: 'rgba(20,15,80,0.45)', margin: '0 0 12px' }}>
-                    Drag & Drop questions use products from <strong style={{ color: 'rgba(20,15,80,0.70)' }}>all selected shelves</strong>.
+                  <p style={{ fontSize: 13, color: tokens.textMuted, margin: '0 0 12px' }}>
+                    Drag & Drop questions use products from <strong style={{ color: tokens.text }}>all selected shelves</strong>.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 12 }}>
                     {dragDropQuestions.map((q) => (
@@ -228,9 +209,10 @@ function addScenario() {
                     ))}
                   </div>
                   {dragDropQuestions.length === 0 && (
-                    <p style={{ color: 'rgba(20,15,80,0.35)', fontSize: 13, margin: '0 0 12px' }}>No Drag & Drop questions yet.</p>
+                    <p style={{ color: tokens.textMuted, fontSize: 13, margin: '0 0 12px' }}>No Drag & Drop questions yet.</p>
                   )}
-                  <button
+                  <Button
+                    variant="secondary"
                     onClick={() => {
                       const id = `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
                       dispatch({
@@ -238,14 +220,9 @@ function addScenario() {
                         question: { id, type: 'dragdrop', shelfId: null, instruction: '', categories: [], productAssignments: [], explanation: '' },
                       })
                     }}
-                    style={{
-                      padding: '8px 18px', borderRadius: 8,
-                      background: 'rgba(230,126,34,0.10)', border: '1.5px dashed rgba(230,126,34,0.35)',
-                      color: '#E67E22', fontWeight: 600, fontSize: 13, cursor: 'pointer',
-                    }}
                   >
-                    + Add Drag & Drop Question
-                  </button>
+                    + Add drag & drop question
+                  </Button>
                 </div>
               )}
             </>

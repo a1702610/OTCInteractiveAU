@@ -1,10 +1,30 @@
 ﻿import React from 'react'
-import { Trash2 } from 'lucide-react'
+import { Trash2, Star, Check, ChevronUp, ChevronDown, User } from 'lucide-react'
 import { getProductsByShelf } from '../../../data/products.js'
 import { ImageWithFallback } from '../../../shared/utils/imageUtils.jsx'
 import { ProductModal } from '../../../shared/components/ProductModal.jsx'
+import { tokens } from '../../../shared/theme.js'
+import { IconButton } from '../../ui.jsx'
+import { card, field, fieldSm, label as labelStyle } from '../../uiStyles.js'
 
-const AVATAR_OPTIONS = ['👨', '👩', '👴', '👵', '👦', '👧', '🧑', '👨‍⚕️', '👩‍⚕️']
+// The stored value stays the emoji (data shape unchanged); the UI shows text labels only.
+const AVATAR_OPTIONS = [
+  { value: '👨', label: 'Man' },
+  { value: '👩', label: 'Woman' },
+  { value: '👴', label: 'Older man' },
+  { value: '👵', label: 'Older woman' },
+  { value: '👦', label: 'Boy' },
+  { value: '👧', label: 'Girl' },
+  { value: '🧑', label: 'Adult' },
+  { value: '👨‍⚕️', label: 'Male pharmacist' },
+  { value: '👩‍⚕️', label: 'Female pharmacist' },
+]
+
+const tierBtn = {
+  display: 'inline-flex', alignItems: 'center', gap: 4,
+  fontFamily: tokens.fontHeadline, fontSize: 15, padding: '3px 12px',
+  borderRadius: tokens.radius, cursor: 'pointer', whiteSpace: 'nowrap',
+}
 
 export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
   const shelfProducts = getProductsByShelf(scenario.shelfId)
@@ -43,27 +63,31 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
   }
 
   return (
-    <div style={{ background: 'rgba(255,255,255,0.78)', borderRadius: 12, border: '1px solid rgba(131,107,255,0.20)', overflow: 'hidden', backdropFilter: 'blur(20px)' }}>
+    <div style={{ ...card, overflow: 'hidden' }}>
       {/* Header */}
       <div
-        style={{ padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(20,15,80,0.60)', cursor: 'pointer', borderBottom: expanded ? '1px solid rgba(255,255,255,0.06)' : 'none' }}
+        style={{ padding: '12px 16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: tokens.darkBlue, cursor: 'pointer' }}
         onClick={() => setExpanded(!expanded)}
         role="button"
         tabIndex={0}
+        aria-expanded={expanded}
         onKeyDown={(e) => e.key === 'Enter' && setExpanded(!expanded)}
       >
-        <span style={{ fontWeight: 700, fontSize: 14, color: '#FFFFFF' }}>
-          {scenario.patient?.avatarEmoji || '👤'} {scenario.patient?.name || 'Unnamed Scenario'}
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 19, color: tokens.white }}>
+          <User size={17} aria-hidden="true" />
+          {scenario.patient?.name || 'Unnamed scenario'}
         </span>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          <IconButton
+            label="Delete scenario"
+            color={tokens.white}
             onClick={(e) => { e.stopPropagation(); onDelete() }}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(255,255,255,0.40)' }}
-            aria-label="Delete scenario"
           >
             <Trash2 size={15} />
-          </button>
-          <span style={{ fontSize: 18, color: 'rgba(255,255,255,0.55)' }}>{expanded ? '▲' : '▼'}</span>
+          </IconButton>
+          <span style={{ color: tokens.white, display: 'inline-flex' }} aria-hidden="true">
+            {expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+          </span>
         </div>
       </div>
 
@@ -71,55 +95,63 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
         <div style={{ padding: 16 }}>
           {/* Avatar picker */}
           <div style={{ marginBottom: 16 }}>
-            <p style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.50)', margin: '0 0 8px' }}>Patient Avatar</p>
+            <p style={{ ...labelStyle, margin: '0 0 8px' }}>Patient avatar</p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              {AVATAR_OPTIONS.map((emoji) => (
-                <button
-                  key={emoji}
-                  onClick={() => updatePatient('avatarEmoji', emoji)}
-                  style={{
-                    width: 48, height: 48, fontSize: 26,
-                    border: `2px solid ${scenario.patient?.avatarEmoji === emoji ? '#836BFF' : 'rgba(131,107,255,0.22)'}`,
-                    borderRadius: 10,
-                    background: scenario.patient?.avatarEmoji === emoji ? 'rgba(131,107,255,0.15)' : 'rgba(255,255,255,0.04)',
-                    cursor: 'pointer',
-                  }}
-                  aria-label={emoji}
-                >
-                  {emoji}
-                </button>
-              ))}
+              {AVATAR_OPTIONS.map(({ value, label }) => {
+                const selected = scenario.patient?.avatarEmoji === value
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => updatePatient('avatarEmoji', value)}
+                    aria-pressed={selected}
+                    style={{
+                      padding: '6px 12px',
+                      border: `${selected ? 2 : 1}px solid ${selected ? tokens.darkBlue : tokens.textMuted}`,
+                      borderRadius: tokens.radius,
+                      background: selected ? tokens.limestone : tokens.white,
+                      color: tokens.darkBlue,
+                      fontFamily: tokens.fontHeadline, fontWeight: selected ? 700 : 500, fontSize: 15,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {label}
+                  </button>
+                )
+              })}
             </div>
           </div>
 
           {/* Patient name */}
           <div style={{ marginBottom: 14 }}>
-            <label style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.50)', display: 'block', marginBottom: 6 }}>Patient Name</label>
+            <label htmlFor={`pn-${scenario.id}`} style={labelStyle}>Patient name</label>
             <input
+              id={`pn-${scenario.id}`}
               type="text"
               value={scenario.patient?.name || ''}
               onChange={(e) => updatePatient('name', e.target.value)}
               placeholder="e.g. Mrs Chen"
-              style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+              style={field}
             />
           </div>
 
           {/* Patient description */}
           <div style={{ marginBottom: 20 }}>
-            <label style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.50)', display: 'block', marginBottom: 6 }}>Presenting Complaint</label>
+            <label htmlFor={`pd-${scenario.id}`} style={labelStyle}>Presenting complaint</label>
             <textarea
+              id={`pd-${scenario.id}`}
               value={scenario.patient?.description || ''}
               onChange={(e) => updatePatient('description', e.target.value)}
               placeholder="Describe the patient's symptoms and relevant history…"
               rows={4}
-              style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, resize: 'vertical', boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+              style={{ ...field, resize: 'vertical' }}
             />
           </div>
 
           {/* Product selection + tier */}
           <div style={{ marginBottom: 20 }}>
-            <p style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.50)', margin: '0 0 10px' }}>
-              Product Tiers — click image to zoom
+            <p style={{ ...labelStyle, margin: '0 0 10px' }}>
+              Product tiers <span style={{ fontWeight: 500, color: tokens.textMuted }}>(click image to zoom)</span>
             </p>
             {shelfProducts.map((product) => {
               const bestIds = scenario.bestChoiceProductIds || (scenario.bestChoiceProductId ? [scenario.bestChoiceProductId] : [])
@@ -134,13 +166,13 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                     gap: 12,
                     marginBottom: 8,
                     padding: '8px 10px',
-                    borderRadius: 10,
-                    background: isBest
-                      ? 'rgba(39,174,96,0.10)'
+                    borderRadius: tokens.radius,
+                    background: tokens.white,
+                    border: isBest
+                      ? `2px solid ${tokens.correct}`
                       : isAcceptable
-                      ? 'rgba(230,126,34,0.10)'
-                      : 'rgba(20,15,80,0.60)',
-                    border: `1px solid ${isBest ? 'rgba(39,174,96,0.30)' : isAcceptable ? 'rgba(230,126,34,0.30)' : 'rgba(20,15,80,0.07)'}`,
+                      ? `2px solid ${tokens.purple}`
+                      : `1px solid ${tokens.border}`,
                   }}
                 >
                   <button
@@ -149,8 +181,8 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                     aria-label={`View ${product.name}`}
                     style={{
                       flexShrink: 0, width: 64, height: 64,
-                      border: 'none', borderRadius: 9, padding: 4,
-                      background: product.bgColor || '#1448FF',
+                      border: `1px solid ${tokens.border}`, borderRadius: tokens.radius, padding: 4,
+                      background: tokens.white,
                       cursor: 'zoom-in', overflow: 'hidden',
                     }}
                   >
@@ -158,41 +190,42 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                       productId={product.id}
                       side="front"
                       alt={product.name}
-                      bgColor={product.bgColor}
                       style={{ width: '100%', height: '100%' }}
                     />
                   </button>
 
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
-                    <span style={{ fontSize: 14, fontWeight: 600, color: 'rgba(20,15,80,0.80)', wordBreak: 'break-word' }}>
+                    <span style={{ fontSize: 14, fontWeight: 600, color: tokens.text, wordBreak: 'break-word' }}>
                       {product.name}
                     </span>
                     <div style={{ display: 'flex', gap: 6 }}>
                       <button
+                        type="button"
+                        aria-pressed={isBest}
                         onClick={() => toggleProductTier(product.id, 'best')}
                         style={{
-                          fontSize: 12, padding: '4px 12px', borderRadius: 10,
-                          border: `1.5px solid ${isBest ? '#27AE60' : 'rgba(20,15,80,0.14)'}`,
-                          background: isBest ? 'rgba(39,174,96,0.15)' : 'rgba(255,255,255,0.78)',
-                          color: isBest ? '#5dda8a' : 'rgba(20,15,80,0.40)',
-                          cursor: 'pointer', fontWeight: isBest ? 700 : 400,
-                          whiteSpace: 'nowrap',
+                          ...tierBtn,
+                          border: `1px solid ${isBest ? tokens.correct : tokens.textMuted}`,
+                          background: isBest ? tokens.correct : tokens.white,
+                          color: isBest ? tokens.white : tokens.darkBlue,
+                          fontWeight: isBest ? 700 : 500,
                         }}
                       >
-                        ★ Best
+                        <Star size={13} aria-hidden="true" /> Best
                       </button>
                       <button
+                        type="button"
+                        aria-pressed={!!isAcceptable}
                         onClick={() => toggleProductTier(product.id, 'acceptable')}
                         style={{
-                          fontSize: 12, padding: '4px 12px', borderRadius: 10,
-                          border: `1.5px solid ${isAcceptable ? '#E67E22' : 'rgba(20,15,80,0.14)'}`,
-                          background: isAcceptable ? 'rgba(230,126,34,0.15)' : 'rgba(255,255,255,0.78)',
-                          color: isAcceptable ? '#E67E22' : 'rgba(20,15,80,0.40)',
-                          cursor: 'pointer', fontWeight: isAcceptable ? 700 : 400,
-                          whiteSpace: 'nowrap',
+                          ...tierBtn,
+                          border: `1px solid ${isAcceptable ? tokens.purple : tokens.textMuted}`,
+                          background: isAcceptable ? tokens.limestone : tokens.white,
+                          color: tokens.darkBlue,
+                          fontWeight: isAcceptable ? 700 : 500,
                         }}
                       >
-                        ✓ OK
+                        <Check size={13} aria-hidden="true" /> OK
                       </button>
                     </div>
                   </div>
@@ -203,31 +236,33 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
 
           {/* Explanation */}
           <div style={{ marginBottom: 20 }}>
-            <label style={{ fontSize: 13, fontWeight: 700, color: 'rgba(20,15,80,0.50)', display: 'block', marginBottom: 6 }}>Explanation</label>
+            <label htmlFor={`ex-${scenario.id}`} style={labelStyle}>Explanation</label>
             <textarea
+              id={`ex-${scenario.id}`}
               value={scenario.explanation || ''}
               onChange={(e) => onUpdate({ explanation: e.target.value })}
               placeholder="Explain the correct product choice and reasoning…"
               rows={4}
-              style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, resize: 'vertical', boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+              style={{ ...field, resize: 'vertical' }}
             />
           </div>
 
           {/* Follow-up MCQ toggle */}
           <div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, color: 'rgba(20,15,80,0.80)', fontWeight: 600 }}>
-              <input type="checkbox" checked={showFollowUp} onChange={toggleFollowUp} style={{ accentColor: '#836BFF' }} />
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 14, color: tokens.text, fontWeight: 600 }}>
+              <input type="checkbox" checked={showFollowUp} onChange={toggleFollowUp} style={{ accentColor: tokens.darkBlue }} />
               Add follow-up MCQ question
             </label>
 
             {showFollowUp && scenario.followUpQuestion && (
-              <div style={{ marginTop: 12, padding: 12, background: 'rgba(131,107,255,0.08)', borderRadius: 10, border: '1px solid rgba(131,107,255,0.22)' }}>
+              <div style={{ marginTop: 12, padding: 12, background: tokens.limestone, borderRadius: tokens.radius }}>
                 <textarea
+                  aria-label="Follow-up question"
                   value={scenario.followUpQuestion.question || ''}
                   onChange={(e) => updateFollowUp('question', e.target.value)}
                   placeholder="Follow-up question…"
                   rows={2}
-                  style={{ width: '100%', padding: '7px 10px', borderRadius: 7, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 13, resize: 'vertical', boxSizing: 'border-box', marginBottom: 8, background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+                  style={{ ...fieldSm, fontSize: 14, resize: 'vertical', marginBottom: 8 }}
                 />
                 {(scenario.followUpQuestion.options || ['','','','']).map((opt, i) => (
                   <div key={i} style={{ display: 'flex', gap: 6, marginBottom: 6, alignItems: 'center' }}>
@@ -237,7 +272,7 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                       checked={scenario.followUpQuestion.correctIndex === i}
                       onChange={() => updateFollowUp('correctIndex', i)}
                       aria-label={`Mark option ${i + 1} as correct`}
-                      style={{ accentColor: '#836BFF' }}
+                      style={{ accentColor: tokens.darkBlue }}
                     />
                     <input
                       type="text"
@@ -248,16 +283,17 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
                         updateFollowUp('options', opts)
                       }}
                       placeholder={`Option ${i + 1}`}
-                      style={{ flex: 1, padding: '5px 8px', borderRadius: 6, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 12, background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+                      style={{ ...fieldSm, flex: 1, width: 'auto' }}
                     />
                   </div>
                 ))}
                 <textarea
+                  aria-label="Follow-up explanation"
                   value={scenario.followUpQuestion.explanation || ''}
                   onChange={(e) => updateFollowUp('explanation', e.target.value)}
                   placeholder="Follow-up explanation…"
                   rows={2}
-                  style={{ width: '100%', padding: '7px 10px', borderRadius: 7, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 13, resize: 'vertical', boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+                  style={{ ...fieldSm, fontSize: 14, resize: 'vertical' }}
                 />
               </div>
             )}

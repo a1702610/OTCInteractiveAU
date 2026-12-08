@@ -1,5 +1,8 @@
-﻿import React from 'react'
+import React from 'react'
+import { AlertTriangle } from 'lucide-react'
 import { useBuilder } from '../BuilderContext.jsx'
+import { tokens } from '../../shared/theme.js'
+import { Button } from '../ui.jsx'
 import { PlayerApp } from '../../player/PlayerApp.jsx'
 import { shelves as allShelves, products as allProducts } from '../../data/products.js'
 
@@ -24,38 +27,35 @@ export function Step3_Preview() {
 
   return (
     <div style={{ minHeight: '100vh', position: 'relative' }}>
-      {/* Preview banner */}
+      {/* Preview banner. Not sticky, so it never covers the player header and logo. */}
       <div
         style={{
-          position: 'sticky',
-          top: 0,
-          zIndex: 300,
-          background: 'rgba(131,107,255,0.18)',
-          borderBottom: '1px solid rgba(131,107,255,0.30)',
-          backdropFilter: 'blur(20px)',
-          color: '#c4b5fd',
+          background: tokens.limestone,
+          borderLeft: `3px solid ${tokens.purple}`,
+          borderBottom: `1px solid ${tokens.border}`,
+          color: tokens.darkBlue,
           padding: '8px 20px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 8,
+          fontFamily: tokens.fontHeadline,
           fontWeight: 700,
-          fontSize: 13,
+          fontSize: 17,
         }}
       >
-        <span>⚠️ PREVIEW MODE — this is not the student view</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+          <AlertTriangle size={18} aria-hidden="true" />
+          Preview mode: this is not the student view
+        </span>
         <div style={{ display: 'flex', gap: 10 }}>
-          <button
-            onClick={() => dispatch({ type: 'SET_STEP', step: 2 })}
-            style={{ background: 'rgba(131,107,255,0.22)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, padding: '4px 14px', cursor: 'pointer', fontWeight: 700, color: 'rgba(255,255,255,0.85)', fontSize: 13 }}
-          >
-            ← Back to Authoring
-          </button>
-          <button
-            onClick={() => dispatch({ type: 'SET_STEP', step: 4 })}
-            style={{ background: '#1448FF', border: 'none', borderRadius: 6, padding: '4px 14px', cursor: 'pointer', fontWeight: 700, color: '#FFFFFF', fontSize: 13 }}
-          >
+          <Button variant="secondary" size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 2 })}>
+            ← Back to authoring
+          </Button>
+          <Button size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 4 })}>
             Export →
-          </button>
+          </Button>
         </div>
       </div>
       {/* Player rendered inside builder */}

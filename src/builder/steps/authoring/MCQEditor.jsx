@@ -1,22 +1,26 @@
 ﻿import React from 'react'
-import { Trash2 } from 'lucide-react'
+import { Trash2, ListChecks } from 'lucide-react'
+import { tokens } from '../../../shared/theme.js'
+import { IconButton, TypeChip } from '../../ui.jsx'
+import { card, field, hint } from '../../uiStyles.js'
 
 export function MCQEditor({ question, onUpdate, onDelete }) {
   return (
-    <div style={{ padding: 16, background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(131,107,255,0.20)', borderRadius: 12, backdropFilter: 'blur(20px)' }}>
+    <div style={{ ...card, padding: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-        <span style={{ fontWeight: 700, fontSize: 13, color: '#7da5ff' }}>MCQ Question</span>
-        <button onClick={onDelete} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'rgba(20,15,80,0.28)' }} aria-label="Delete question">
+        <TypeChip icon={ListChecks}>Multiple choice</TypeChip>
+        <IconButton label="Delete question" onClick={onDelete}>
           <Trash2 size={16} />
-        </button>
+        </IconButton>
       </div>
 
       <textarea
+        aria-label="Question"
         value={question.question}
         onChange={(e) => onUpdate({ question: e.target.value })}
         placeholder="Enter the question…"
         rows={3}
-        style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, resize: 'vertical', boxSizing: 'border-box', marginBottom: 14, background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+        style={{ ...field, resize: 'vertical', marginBottom: 14 }}
       />
 
       {question.options.map((opt, i) => (
@@ -27,7 +31,7 @@ export function MCQEditor({ question, onUpdate, onDelete }) {
             checked={question.correctIndex === i}
             onChange={() => onUpdate({ correctIndex: i })}
             aria-label={`Mark option ${i + 1} as correct`}
-            style={{ flexShrink: 0, width: 18, height: 18, accentColor: '#836BFF' }}
+            style={{ flexShrink: 0, width: 18, height: 18, accentColor: tokens.darkBlue }}
           />
           <input
             type="text"
@@ -38,18 +42,19 @@ export function MCQEditor({ question, onUpdate, onDelete }) {
               onUpdate({ options: newOpts })
             }}
             placeholder={`Option ${i + 1}`}
-            style={{ flex: 1, padding: '8px 12px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 14, background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+            style={{ ...field, flex: 1, width: 'auto', padding: '8px 12px', fontSize: 14 }}
           />
         </div>
       ))}
-      <p style={{ margin: '2px 0 14px', fontSize: 12, color: 'rgba(20,15,80,0.35)' }}>Select the radio button next to the correct answer</p>
+      <p style={{ ...hint, margin: '2px 0 14px' }}>Select the radio button next to the correct answer</p>
 
       <textarea
+        aria-label="Explanation"
         value={question.explanation}
         onChange={(e) => onUpdate({ explanation: e.target.value })}
         placeholder="Explanation shown after answering…"
         rows={3}
-        style={{ width: '100%', padding: '10px 14px', borderRadius: 8, border: '1.5px solid rgba(20,15,80,0.14)', fontSize: 15, resize: 'vertical', boxSizing: 'border-box', background: 'rgba(20,15,80,0.05)', color: '#140F50' }}
+        style={{ ...field, resize: 'vertical' }}
       />
     </div>
   )

@@ -1,5 +1,8 @@
-﻿import React from 'react'
-import { Plus, ChevronDown } from 'lucide-react'
+import React from 'react'
+import { Plus, ChevronDown, ListChecks, ToggleLeft, TextCursorInput } from 'lucide-react'
+import { tokens } from '../../../shared/theme.js'
+import { Button } from '../../ui.jsx'
+import { hint } from '../../uiStyles.js'
 import { useBuilder } from '../../BuilderContext.jsx'
 import { MCQEditor } from './MCQEditor.jsx'
 import { TrueFalseEditor } from './TrueFalseEditor.jsx'
@@ -42,63 +45,54 @@ export function QuizEditor({ shelfId }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 12 }}>
         {shelfQuestions.map((q) => {
           const props = {
-            key: q.id,
             question: q,
             onUpdate: (updates) => updateQuestion(q.id, updates),
             onDelete: () => deleteQuestion(q.id),
           }
-          if (q.type === 'mcq') return <MCQEditor {...props} />
-          if (q.type === 'truefalse') return <TrueFalseEditor {...props} />
-          if (q.type === 'fillinblanks') return <FillInBlanksEditor {...props} />
+          if (q.type === 'mcq') return <MCQEditor key={q.id} {...props} />
+          if (q.type === 'truefalse') return <TrueFalseEditor key={q.id} {...props} />
+          if (q.type === 'fillinblanks') return <FillInBlanksEditor key={q.id} {...props} />
           return null
         })}
       </div>
 
       {shelfQuestions.length === 0 && (
-        <p style={{ color: 'rgba(20,15,80,0.35)', fontSize: 13, margin: '0 0 12px' }}>No quiz questions yet for this shelf.</p>
+        <p style={{ ...hint, margin: '0 0 12px' }}>No quiz questions yet for this shelf.</p>
       )}
 
       {/* Add question dropdown */}
       <div style={{ position: 'relative' }}>
-        <button
-          onClick={() => setAddMenuOpen(!addMenuOpen)}
-          style={{
-            display: 'flex', alignItems: 'center', gap: 6,
-            padding: '8px 16px', borderRadius: 8,
-            background: 'rgba(255,255,255,0.78)', border: '1.5px dashed rgba(255,255,255,0.15)',
-            color: 'rgba(20,15,80,0.65)', fontWeight: 600, fontSize: 13, cursor: 'pointer',
-          }}
-        >
-          <Plus size={15} /> Add Question <ChevronDown size={14} />
-        </button>
+        <Button variant="secondary" onClick={() => setAddMenuOpen(!addMenuOpen)} aria-expanded={addMenuOpen}>
+          <Plus size={15} aria-hidden="true" /> Add question <ChevronDown size={14} aria-hidden="true" />
+        </Button>
         {addMenuOpen && (
           <div
             style={{
               position: 'absolute', top: '110%', left: 0, zIndex: 10,
-              background: 'rgba(255,255,255,0.98)',
-              border: '1px solid rgba(255,255,255,0.10)',
-              borderRadius: 10,
-              boxShadow: '0 8px 32px rgba(0,0,0,0.50)',
-              minWidth: 180, overflow: 'hidden',
-              backdropFilter: 'blur(20px)',
+              background: tokens.white,
+              border: `1px solid ${tokens.darkBlue}`,
+              borderRadius: tokens.radius,
+              boxShadow: tokens.plankShadow,
+              minWidth: 200, overflow: 'hidden',
             }}
           >
             {[
-              { type: 'mcq', label: 'Multiple Choice', color: '#7da5ff' },
-              { type: 'truefalse', label: 'True / False', color: '#836BFF' },
-              { type: 'fillinblanks', label: 'Fill in the Blanks', color: '#5dda8a' },
+              { type: 'mcq', label: 'Multiple choice', icon: ListChecks },
+              { type: 'truefalse', label: 'True / false', icon: ToggleLeft },
+              { type: 'fillinblanks', label: 'Fill in the blanks', icon: TextCursorInput },
             ].map((opt) => (
               <button
                 key={opt.type}
                 onClick={() => addQuestion(opt.type)}
                 style={{
-                  display: 'block', width: '100%', textAlign: 'left',
+                  display: 'flex', alignItems: 'center', gap: 8, width: '100%', textAlign: 'left',
                   padding: '10px 16px', border: 'none', background: 'none',
-                  color: opt.color, fontWeight: 600, fontSize: 13, cursor: 'pointer',
+                  color: tokens.darkBlue, fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 16, cursor: 'pointer',
                 }}
-                onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(20,15,80,0.07)'}
+                onMouseEnter={(e) => e.currentTarget.style.background = tokens.limestone}
                 onMouseLeave={(e) => e.currentTarget.style.background = 'none'}
               >
+                <opt.icon size={16} aria-hidden="true" />
                 {opt.label}
               </button>
             ))}
