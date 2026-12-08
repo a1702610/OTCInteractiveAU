@@ -3,6 +3,9 @@ import { motion } from 'framer-motion'
 import { Star } from 'lucide-react'
 import { PlayerProvider, usePlayer } from './PlayerContext.jsx'
 import { PillTabSwitcher } from '../shared/components/PillTabSwitcher.jsx'
+import { AppHeader } from '../shared/components/AppHeader.jsx'
+import { AppFooter } from '../shared/components/AppFooter.jsx'
+import { tokens } from '../shared/theme.js'
 import { ScoreFloat } from '../shared/components/ScoreFloat.jsx'
 import { ShelfBrowse } from './tabs/ShelfBrowse.jsx'
 import { Scenarios } from './tabs/Scenarios.jsx'
@@ -42,46 +45,37 @@ function PlayerInner({ isPreviewMode }) {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>
-      {/* Header */}
-      <div
-        style={{
-          background: 'linear-gradient(135deg, #140F50 0%, #1448FF 100%)',
-          padding: '14px 20px',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-          position: 'sticky', top: 0, zIndex: 10,
-          borderBottom: '1px solid rgba(131,107,255,0.15)',
-        }}
-      >
-        <div>
-          <h1 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: '#FFFFFF' }}>
-            {moduleData?.module?.name || 'OTC Training'}
-          </h1>
-          {isDemoMode && (
-            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.6)', fontWeight: 500 }}>Demo Mode</span>
-          )}
-          {isPreviewMode && (
-            <span style={{ fontSize: 11, color: '#FFD700', fontWeight: 600 }}>⚠️ Preview</span>
-          )}
-        </div>
-
-        <div style={{ position: 'relative' }}>
-          <ScoreFloat delta={lastDelta} id={scoreFloatId} />
-          <motion.div
-            style={{
-              background: 'rgba(20,15,80,0.16)',
-              border: '1px solid rgba(255,255,255,0.2)',
-              borderRadius: 20, padding: '6px 14px',
-              display: 'flex', alignItems: 'center', gap: 6,
-              color: '#FFFFFF', fontWeight: 700, fontSize: 15,
-            }}
-            animate={{ scale: lastDelta ? [1, 1.15, 1] : 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            <Star size={14} fill="gold" color="gold" />
-            {score} pts
-          </motion.div>
-        </div>
-      </div>
+      <AppHeader
+        appName="OTC Training"
+        subtitle={moduleData?.module?.name}
+        right={
+          <>
+            {isDemoMode && (
+              <span style={{ fontSize: 12, color: tokens.textMuted, fontFamily: tokens.fontBody }}>Demo Mode</span>
+            )}
+            {isPreviewMode && (
+              <span style={{ fontSize: 12, color: tokens.darkBlue, fontWeight: 700, fontFamily: tokens.fontBody }}>Preview</span>
+            )}
+            <div style={{ position: 'relative' }}>
+              <ScoreFloat delta={lastDelta} id={scoreFloatId} />
+              <motion.div
+                style={{
+                  background: tokens.darkBlue,
+                  borderRadius: tokens.radius, padding: '6px 14px',
+                  display: 'flex', alignItems: 'center', gap: 6,
+                  color: tokens.white, fontWeight: 700, fontSize: 15,
+                  fontFamily: tokens.fontBody,
+                }}
+                animate={{ scale: lastDelta ? [1, 1.15, 1] : 1 }}
+                transition={{ duration: 0.3 }}
+              >
+                <Star size={14} fill={tokens.purple} color={tokens.purple} />
+                {score} pts
+              </motion.div>
+            </div>
+          </>
+        }
+      />
 
       <div aria-live="polite" aria-atomic="true" style={{ position: 'absolute', left: -9999 }}>
         {lastDelta ? `+${lastDelta} point${lastDelta !== 1 ? 's' : ''}` : ''}
@@ -118,17 +112,7 @@ function PlayerInner({ isPreviewMode }) {
         </div>
       </div>
 
-      {/* Footer */}
-      <div
-        style={{
-          background: 'rgba(20,15,80,0.96)',
-          borderTop: '1px solid rgba(131,107,255,0.10)',
-          padding: '10px 20px', textAlign: 'center',
-          color: 'rgba(255,255,255,0.50)', fontSize: 12,
-        }}
-      >
-        OTC Training — Pharmacy Practice
-      </div>
+      <AppFooter />
     </div>
   )
 }

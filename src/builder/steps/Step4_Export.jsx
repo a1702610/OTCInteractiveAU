@@ -1,6 +1,7 @@
 ﻿import React from 'react'
 import { motion } from 'framer-motion'
 import { Download } from 'lucide-react'
+import { collectAssets } from '../services/exportAssets.js'
 import { useBuilder } from '../BuilderContext.jsx'
 import { shelves as allShelves, products as allProducts } from '../../data/products.js'
 
@@ -110,17 +111,6 @@ export function Step4_Export() {
       const playerEntry = manifest['index.html']
       if (!playerEntry) throw new Error('Player entry not found in manifest')
 
-      function collectAssets(manifest, key, visited = new Set()) {
-        if (visited.has(key)) return []
-        visited.add(key)
-        const entry = manifest[key]
-        if (!entry) return []
-        const files = [entry.file, ...(entry.css || [])]
-        for (const importKey of (entry.imports || [])) {
-          files.push(...collectAssets(manifest, importKey, visited))
-        }
-        return files.filter(Boolean)
-      }
       const assetPaths = collectAssets(manifest, 'index.html')
 
       const indexUrl = import.meta.env.DEV ? '/dist-index.html' : (import.meta.env.BASE_URL + 'index.html')
@@ -143,6 +133,13 @@ export function Step4_Export() {
           assetsFolder.file(assetPath.replace('assets/', ''), await resp.blob())
         })
       )
+
+      try {
+        const favResp = await fetch(import.meta.env.BASE_URL + 'favicon.png')
+        if (favResp.ok) zip.file('favicon.png', await favResp.blob())
+      } catch {
+        // favicon is optional; skip silently
+      }
 
       setExportStep('images')
       let imagesIncluded = 0

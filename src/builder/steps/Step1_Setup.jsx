@@ -33,7 +33,7 @@ export function Step1_Setup() {
         background: 'rgba(20,15,80,0.96)',
         borderBottom: '1px solid rgba(131,107,255,0.15)',
         padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 16,
-        position: 'sticky', top: 0, zIndex: 10, backdropFilter: 'blur(20px)',
+        position: 'sticky', top: 73, zIndex: 10, backdropFilter: 'blur(20px)',
       }}>
         <button
           onClick={handleBack}
