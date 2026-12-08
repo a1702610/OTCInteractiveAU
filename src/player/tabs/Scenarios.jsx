@@ -7,6 +7,7 @@ import { ProgressBar } from '../../shared/components/ProgressBar.jsx'
 import { ResultCard } from '../../shared/components/ResultCard.jsx'
 import { btnPrimary, btnSecondary } from '../../shared/components/resultStyles.js'
 import { tokens } from '../../shared/theme.js'
+import '../../shared/ui.css'
 import { shelfAccent } from '../../shared/brand.js'
 import { Check, X, AlertTriangle, User } from 'lucide-react'
 import { formatScore } from '../../shared/utils/scoreUtils.js'
@@ -24,6 +25,12 @@ export function Scenarios({ onNavigateToQuiz }) {
   const [completed, setCompleted] = React.useState(false)
   const [scenarioScore, setScenarioScore] = React.useState(0)
   const [shelfOpen, setShelfOpen] = React.useState(false)
+  // Confirm unmounts both the selection dialog and its trigger, so move focus
+  // to the feedback block (also announces it to screen readers).
+  const feedbackRef = React.useRef(null)
+  React.useEffect(() => {
+    if (phase === 'feedback') feedbackRef.current?.focus()
+  }, [phase])
 
   if (scenarios.length === 0) {
     return <p style={{ color: tokens.textMuted, fontSize: 14 }}>No patient scenarios in this module.</p>
@@ -194,6 +201,10 @@ export function Scenarios({ onNavigateToQuiz }) {
           {/* Feedback */}
           {(phase === 'feedback' || phase === 'followup') && selectionResult && (
             <motion.div
+              ref={feedbackRef}
+              tabIndex={-1}
+              role="status"
+              className="otc-focus"
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               style={{

@@ -195,6 +195,8 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
                 className="otc-dd-zone"
                 onClick={() => handleZoneActivate(cat.id)}
                 disabled={!!submitted}
+                // Inert until a card is selected (clicks are ignored by handleZoneActivate)
+                aria-disabled={!submitted && !selectedId ? true : undefined}
                 aria-label={selectedName ? `Place ${selectedName} in ${label}` : label}
                 style={{
                   display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8,
@@ -346,7 +348,7 @@ function DragCard({ product, dragging, selected, submitted, result, onSelect, on
         </span>
       </button>
 
-      {/* Zoom button: 24px visual, 44px hit area */}
+      {/* Zoom button: 24px visual, about 32px hit area */}
       <button
         type="button"
         className="otc-icon-btn otc-hit"

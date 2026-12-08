@@ -88,6 +88,8 @@ These images are included in the repository, so they download automatically when
 
 The image library is managed by one person (Jimit). When new products are added or images are updated, they run a sync script on their machine and push the changes to GitHub. Everyone else just pulls to get the update (see below).
 
+The Shelf browse tile images in `public/shelf-screenshots/` are captures of each shelf in the app's own style. After a shelf's products change, re-capture them with the dev server running: `node scripts/capture-shelf-tiles.mjs` (needs Playwright and ffmpeg; see the top of that script).
+
 ---
 
 ## Updating — When New Code or Images Are Available
