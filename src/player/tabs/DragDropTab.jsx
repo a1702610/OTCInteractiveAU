@@ -4,6 +4,9 @@ import { usePlayer } from '../PlayerContext.jsx'
 import { DragDropQuestion } from '../../shared/components/DragDropQuestion.jsx'
 import { ProgressBar } from '../../shared/components/ProgressBar.jsx'
 import { formatScore } from '../../shared/utils/scoreUtils.js'
+import { ResultCard } from '../../shared/components/ResultCard.jsx'
+import { btnPrimary, btnSecondary } from '../../shared/components/resultStyles.js'
+import { tokens } from '../../shared/theme.js'
 
 export function DragDropTab({ onRestartFromStart }) {
   const { moduleData, addScore } = usePlayer()
@@ -15,7 +18,7 @@ export function DragDropTab({ onRestartFromStart }) {
   const [restartKey, setRestartKey] = React.useState(0)
 
   if (questions.length === 0) {
-    return <p style={{ color: 'rgba(20,15,80,0.40)', fontSize: 14 }}>No drag &amp; drop questions in this module.</p>
+    return <p style={{ color: tokens.textMuted, fontSize: 14 }}>No drag &amp; drop questions in this module.</p>
   }
 
   if (completed) {
@@ -54,8 +57,8 @@ export function DragDropTab({ onRestartFromStart }) {
 
   return (
     <div>
-      <ProgressBar current={currentIndex} total={questions.length} color="#E67E22" height={6} />
-      <p style={{ fontSize: 12, color: 'rgba(20,15,80,0.45)', margin: '6px 0 16px', textAlign: 'right' }}>
+      <ProgressBar current={currentIndex} total={questions.length} height={6} />
+      <p style={{ fontSize: 13, color: tokens.textMuted, margin: '6px 0 16px', textAlign: 'right' }}>
         Question {currentIndex + 1} of {questions.length}
       </p>
 
@@ -67,7 +70,7 @@ export function DragDropTab({ onRestartFromStart }) {
           exit={{ opacity: 0, x: -20 }}
           transition={{ duration: 0.25 }}
         >
-          <div style={{ borderRadius: 16, overflow: 'hidden' }}>
+          <div style={{ borderRadius: tokens.radius, overflow: 'hidden' }}>
             <DragDropQuestion
               question={question}
               products={moduleData.products}
@@ -80,12 +83,9 @@ export function DragDropTab({ onRestartFromStart }) {
             <div style={{ textAlign: 'right', marginTop: 12 }}>
               <button
                 onClick={handleNext}
-                style={{
-                  background: '#E67E22', color: '#FFFFFF', border: 'none',
-                  borderRadius: 10, padding: '10px 24px', fontWeight: 700, fontSize: 14, cursor: 'pointer',
-                }}
+                style={btnPrimary}
               >
-                {currentIndex + 1 >= questions.length ? 'Finish' : 'Next →'}
+                {currentIndex + 1 >= questions.length ? 'Finish' : 'Next'}
               </button>
             </div>
           )}
@@ -97,53 +97,11 @@ export function DragDropTab({ onRestartFromStart }) {
 
 function CompletionScreen({ result, onRestart, onRestartFromStart }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      style={{
-        textAlign: 'center', padding: 32,
-        background: 'rgba(255,255,255,0.78)',
-        border: '1px solid rgba(131,107,255,0.20)',
-        borderRadius: 20,
-        backdropFilter: 'blur(20px)',
-      }}
-    >
-      <div style={{ fontSize: 48, marginBottom: 12 }}>🎯</div>
-      <h2 style={{ color: '#140F50', margin: '0 0 8px' }}>Drag &amp; Drop Complete!</h2>
-      <div
-        style={{
-          display: 'inline-block', background: result.grade.color, color: '#FFFFFF',
-          borderRadius: 12, padding: '6px 20px', fontWeight: 700, fontSize: 18, marginBottom: 12,
-        }}
-      >
-        {result.grade.label} ({result.grade.code})
-      </div>
-      <p style={{ color: 'rgba(20,15,80,0.60)', fontSize: 15, margin: '0 0 20px' }}>
-        {result.score} / {result.maxScore} points ({result.percentage}%)
-      </p>
-      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <button
-          onClick={onRestart}
-          style={{
-            background: 'rgba(230,126,34,0.12)', color: '#E67E22',
-            border: '2px solid #E67E22',
-            borderRadius: 10, padding: '10px 24px', fontWeight: 700, cursor: 'pointer',
-          }}
-        >
-          Try Again
-        </button>
-        {onRestartFromStart && (
-          <button
-            onClick={onRestartFromStart}
-            style={{
-              background: '#1448FF', color: '#FFFFFF', border: 'none',
-              borderRadius: 10, padding: '10px 24px', fontWeight: 700, cursor: 'pointer',
-            }}
-          >
-            ← Restart from Start
-          </button>
-        )}
-      </div>
-    </motion.div>
+    <ResultCard title="Drag & drop complete" result={result}>
+      <button onClick={onRestart} style={btnSecondary}>Try again</button>
+      {onRestartFromStart && (
+        <button onClick={onRestartFromStart} style={btnPrimary}>Restart from start</button>
+      )}
+    </ResultCard>
   )
 }

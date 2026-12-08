@@ -1,6 +1,8 @@
-﻿import React from 'react'
+import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { Check, X } from 'lucide-react'
 import { ScoreFloat } from './ScoreFloat.jsx'
+import { tokens } from '../theme.js'
 
 export function QuizEngine({ question, onAnswer, answered }) {
   const [floatKey, setFloatKey] = React.useState(0)
@@ -44,40 +46,44 @@ export function QuizEngine({ question, onAnswer, answered }) {
         <ScoreFloat delta={floatDelta} id={`score-${floatKey}`} />
       )}
 
-      <p style={{ fontSize: 16, fontWeight: 600, color: '#140F50', marginBottom: 16 }}>
+      <p style={{ fontSize: 17, fontWeight: 600, color: tokens.darkBlue, marginBottom: 16, lineHeight: 1.5 }}>
         {question.type === 'mcq' ? question.question : question.statement}
       </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {displayOptions.map((opt, i) => {
-          let bg = 'rgba(20,15,80,0.05)'
-          let border = '1.5px solid rgba(20,15,80,0.14)'
-          let color = 'rgba(20,15,80,0.80)'
+          let bg = tokens.white
+          let border = `1.5px solid ${tokens.border}`
+          let mark = null
 
           if (answered) {
             if (i === displayCorrectIndex) {
-              bg = 'rgba(39,174,96,0.15)'; border = '2px solid #27AE60'; color = '#5dda8a'
+              bg = tokens.white; border = `2px solid ${tokens.correct}`
+              mark = <Check size={18} color={tokens.correct} aria-label="Correct answer" />
             } else if (i === answered.selectedIndex && !answered.isCorrect) {
-              bg = 'rgba(231,76,60,0.15)'; border = '2px solid #E74C3C'; color = '#f87171'
+              bg = tokens.white; border = `2px solid ${tokens.incorrect}`
+              mark = <X size={18} color={tokens.incorrect} aria-label="Your answer, incorrect" />
             }
           }
 
           return (
             <motion.button
               key={opt}
-              whileHover={answered ? {} : { scale: 1.01, background: 'rgba(131,107,255,0.22)' }}
+              whileHover={answered ? {} : { scale: 1.01, borderColor: tokens.purple }}
               whileTap={answered ? {} : { scale: 0.99 }}
               onClick={() => handleAnswer(i)}
               disabled={!!answered}
               style={{
-                background: bg, border, color, borderRadius: 10,
+                background: bg, border, color: tokens.darkBlue, borderRadius: tokens.radius,
                 padding: '12px 16px', textAlign: 'left',
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12,
                 cursor: answered ? 'default' : 'pointer',
-                fontSize: 14, fontWeight: 500,
+                fontFamily: tokens.fontBody, fontSize: 15, fontWeight: 400,
                 transition: 'background 0.2s, border 0.2s, color 0.2s',
               }}
             >
-              {opt}
+              <span>{opt}</span>
+              {mark}
             </motion.button>
           )
         })}
@@ -91,14 +97,13 @@ export function QuizEngine({ question, onAnswer, answered }) {
             transition={{ duration: 0.3 }}
             style={{
               marginTop: 16, padding: '12px 16px',
-              backgroundColor: 'rgba(20,15,80,0.04)',
-              border: '1px solid rgba(20,15,80,0.10)',
-              borderRadius: 10, fontSize: 13, color: 'rgba(20,15,80,0.70)', lineHeight: 1.6,
-              borderLeft: `4px solid ${answered.isCorrect ? '#27AE60' : '#E74C3C'}`,
+              backgroundColor: tokens.limestone,
+              border: `1px solid ${tokens.border}`,
+              borderRadius: tokens.radius, fontSize: 14, color: tokens.darkBlue, lineHeight: 1.6,
             }}
           >
-            <strong style={{ color: answered.isCorrect ? '#5dda8a' : '#f87171' }}>
-              {answered.isCorrect ? '✓ Correct!' : '✗ Incorrect.'}
+            <strong style={{ color: answered.isCorrect ? tokens.correct : tokens.incorrect }}>
+              {answered.isCorrect ? 'Correct.' : 'Incorrect.'}
             </strong>
             {question.explanation ? ` ${question.explanation}` : ''}
           </motion.div>

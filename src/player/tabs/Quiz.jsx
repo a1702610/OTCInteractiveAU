@@ -6,6 +6,10 @@ import { FillInBlanksPlayer } from '../../shared/components/FillInBlanksPlayer.j
 import { ShelfModal } from '../../shared/components/ShelfModal.jsx'
 import { ProgressBar } from '../../shared/components/ProgressBar.jsx'
 import { formatScore } from '../../shared/utils/scoreUtils.js'
+import { ResultCard } from '../../shared/components/ResultCard.jsx'
+import { btnPrimary, btnSecondary } from '../../shared/components/resultStyles.js'
+import { tokens } from '../../shared/theme.js'
+import { shelfAccent } from '../../shared/brand.js'
 import { shuffle } from '../../shared/utils/shuffleUtils.js'
 
 export function Quiz({ onMoveToDragDrop }) {
@@ -22,7 +26,7 @@ export function Quiz({ onMoveToDragDrop }) {
   const [activeRefShelf, setActiveRefShelf] = React.useState(null)
 
   if (allQuestions.length === 0) {
-    return <p style={{ color: 'rgba(20,15,80,0.40)', fontSize: 14 }}>No quiz questions in this module.</p>
+    return <p style={{ color: tokens.textMuted, fontSize: 14 }}>No quiz questions in this module.</p>
   }
 
   if (completed) {
@@ -66,8 +70,8 @@ export function Quiz({ onMoveToDragDrop }) {
 
   return (
     <div>
-      <ProgressBar current={currentIndex} total={questions.length} color="#836BFF" height={6} />
-      <p style={{ fontSize: 12, color: 'rgba(20,15,80,0.45)', margin: '6px 0 16px', textAlign: 'right' }}>
+      <ProgressBar current={currentIndex} total={questions.length} height={6} />
+      <p style={{ fontSize: 13, color: tokens.textMuted, margin: '6px 0 16px', textAlign: 'right' }}>
         Question {currentIndex + 1} of {questions.length}
       </p>
 
@@ -82,10 +86,9 @@ export function Quiz({ onMoveToDragDrop }) {
           {/* Question card */}
           <div
             style={{
-              background: 'rgba(255,255,255,0.78)',
-              border: '1px solid rgba(131,107,255,0.20)',
-              borderRadius: 16, padding: 20,
-              backdropFilter: 'blur(20px)',
+              background: tokens.white,
+              border: `1px solid ${tokens.border}`,
+              borderRadius: tokens.radius, padding: 20,
               marginBottom: 12,
             }}
           >
@@ -93,13 +96,13 @@ export function Quiz({ onMoveToDragDrop }) {
               <span
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: 4,
-                  background: `${questionShelf.color}28`, color: questionShelf.color,
-                  border: `1px solid ${questionShelf.color}44`,
-                  borderRadius: 20, padding: '2px 10px',
-                  fontSize: 11, fontWeight: 600, marginBottom: 12,
+                  background: tokens.limestone, color: tokens.darkBlue,
+                  border: `2px solid ${shelfAccent(questionShelf)}`,
+                  borderRadius: tokens.radius, padding: '2px 10px',
+                  fontSize: 12, fontWeight: 600, marginBottom: 12,
                 }}
               >
-                {questionShelf.emoji} {questionShelf.label}
+                {questionShelf.label}
               </span>
             )}
 
@@ -123,13 +126,9 @@ export function Quiz({ onMoveToDragDrop }) {
             <div style={{ textAlign: 'right', marginBottom: 16 }}>
               <button
                 onClick={handleNext}
-                style={{
-                  background: '#836BFF', color: '#FFFFFF', border: 'none',
-                  borderRadius: 10, padding: '10px 24px',
-                  fontWeight: 700, fontSize: 14, cursor: 'pointer',
-                }}
+                style={btnPrimary}
               >
-                {currentIndex + 1 >= questions.length ? 'Finish' : 'Next →'}
+                {currentIndex + 1 >= questions.length ? 'Finish' : 'Next'}
               </button>
             </div>
           )}
@@ -138,9 +137,9 @@ export function Quiz({ onMoveToDragDrop }) {
 
       {/* Reference shelves — always shown, student can browse any shelf */}
       {moduleData.shelves.length > 0 && (
-        <div style={{ marginTop: 28, paddingTop: 20, borderTop: '1px solid rgba(131,107,255,0.15)' }}>
-          <p style={{ fontSize: 11, fontWeight: 700, color: 'rgba(20,15,80,0.40)', textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 12px' }}>
-            Reference Shelves
+        <div style={{ marginTop: 28, paddingTop: 20, borderTop: `1px solid ${tokens.border}` }}>
+          <p style={{ fontSize: 12, fontWeight: 700, color: tokens.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 12px' }}>
+            Reference shelves
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
             {moduleData.shelves.map((s) => {
@@ -149,30 +148,30 @@ export function Quiz({ onMoveToDragDrop }) {
                 <div
                   key={s.id}
                   style={{
-                    background: `linear-gradient(135deg, ${s.color}dd 0%, ${s.color}99 100%)`,
-                    borderRadius: 12,
+                    background: tokens.white,
+                    border: `1px solid ${tokens.border}`,
+                    borderBottom: `3px solid ${shelfAccent(s)}`,
+                    borderRadius: tokens.radius,
                     padding: '12px 14px',
                     display: 'flex', alignItems: 'center', gap: 10,
-                    boxShadow: '0 3px 10px rgba(0,0,0,0.12)',
                   }}
                 >
-                  <span style={{ fontSize: 22 }}>{s.emoji}</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: 13, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.label}</div>
-                    <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.75)' }}>{count} products</div>
+                    <div style={{ fontWeight: 700, color: tokens.darkBlue, fontSize: 14, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.label}</div>
+                    <div style={{ fontSize: 12, color: tokens.textMuted }}>{count} products</div>
                   </div>
                   <button
                     onClick={() => setActiveRefShelf(s)}
                     style={{
                       padding: '6px 12px',
-                      background: 'rgba(255,255,255,0.22)',
-                      border: '1.5px solid rgba(255,255,255,0.40)',
-                      borderRadius: 8, color: '#FFFFFF',
-                      fontWeight: 700, fontSize: 12, cursor: 'pointer',
+                      background: tokens.white,
+                      border: `2px solid ${tokens.darkBlue}`,
+                      borderRadius: tokens.radius, color: tokens.darkBlue,
+                      fontWeight: 700, fontSize: 13, cursor: 'pointer',
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    View →
+                    View
                   </button>
                 </div>
               )
@@ -195,53 +194,11 @@ export function Quiz({ onMoveToDragDrop }) {
 
 function QuizCompletionScreen({ result, onRestart, onMoveToDragDrop }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      style={{
-        textAlign: 'center', padding: 32,
-        background: 'rgba(255,255,255,0.78)',
-        border: '1px solid rgba(131,107,255,0.20)',
-        borderRadius: 20,
-        backdropFilter: 'blur(20px)',
-      }}
-    >
-      <div style={{ fontSize: 48, marginBottom: 12 }}>📝</div>
-      <h2 style={{ color: '#140F50', margin: '0 0 8px' }}>Quiz Complete!</h2>
-      <div
-        style={{
-          display: 'inline-block', background: result.grade.color, color: '#FFFFFF',
-          borderRadius: 12, padding: '6px 20px', fontWeight: 700, fontSize: 18, marginBottom: 12,
-        }}
-      >
-        {result.grade.label} ({result.grade.code})
-      </div>
-      <p style={{ color: 'rgba(20,15,80,0.60)', fontSize: 15, margin: '0 0 20px' }}>
-        {result.score} / {result.maxScore} points ({result.percentage}%)
-      </p>
-      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <button
-          onClick={onRestart}
-          style={{
-            background: 'rgba(20,72,255,0.12)', color: '#1448FF',
-            border: '2px solid #1448FF',
-            borderRadius: 10, padding: '10px 24px', fontWeight: 700, cursor: 'pointer',
-          }}
-        >
-          Try Again
-        </button>
-        {onMoveToDragDrop && (
-          <button
-            onClick={onMoveToDragDrop}
-            style={{
-              background: '#E67E22', color: '#FFFFFF', border: 'none',
-              borderRadius: 10, padding: '10px 24px', fontWeight: 700, cursor: 'pointer',
-            }}
-          >
-            Move to Drag &amp; Drop →
-          </button>
-        )}
-      </div>
-    </motion.div>
+    <ResultCard title="Quiz complete" result={result}>
+      <button onClick={onRestart} style={btnSecondary}>Try again</button>
+      {onMoveToDragDrop && (
+        <button onClick={onMoveToDragDrop} style={btnPrimary}>Move to drag &amp; drop</button>
+      )}
+    </ResultCard>
   )
 }

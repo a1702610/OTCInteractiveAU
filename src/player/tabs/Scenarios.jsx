@@ -4,6 +4,11 @@ import { usePlayer } from '../PlayerContext.jsx'
 import { ShelfModal } from '../../shared/components/ShelfModal.jsx'
 import { QuizEngine } from '../../shared/components/QuizEngine.jsx'
 import { ProgressBar } from '../../shared/components/ProgressBar.jsx'
+import { ResultCard } from '../../shared/components/ResultCard.jsx'
+import { btnPrimary, btnSecondary } from '../../shared/components/resultStyles.js'
+import { tokens } from '../../shared/theme.js'
+import { shelfAccent } from '../../shared/brand.js'
+import { Check, X, AlertTriangle, User } from 'lucide-react'
 import { formatScore } from '../../shared/utils/scoreUtils.js'
 
 export function Scenarios({ onNavigateToQuiz }) {
@@ -21,7 +26,7 @@ export function Scenarios({ onNavigateToQuiz }) {
   const [shelfOpen, setShelfOpen] = React.useState(false)
 
   if (scenarios.length === 0) {
-    return <p style={{ color: 'rgba(20,15,80,0.40)', fontSize: 14 }}>No patient scenarios in this module.</p>
+    return <p style={{ color: tokens.textMuted, fontSize: 14 }}>No patient scenarios in this module.</p>
   }
 
   const scenarioMaxScore = scenarios.reduce((sum, s) => sum + 1 + (s.followUpQuestion ? 1 : 0), 0)
@@ -99,8 +104,9 @@ export function Scenarios({ onNavigateToQuiz }) {
     setFollowupAnswered(result)
   }
 
-  const tierColors = { best: '#27AE60', acceptable: '#E67E22', incorrect: '#E74C3C' }
-  const tierLabels = { best: 'Best Choice (+1)', acceptable: 'Acceptable (+0.5)', incorrect: 'Incorrect (0)' }
+  const tierLabels = { best: 'Best choice (+1)', acceptable: 'Acceptable (+0.5)', incorrect: 'Incorrect (0)' }
+  const tierIcons = { best: Check, acceptable: AlertTriangle, incorrect: X }
+  const tierColors = { best: tokens.correct, acceptable: tokens.darkBlue, incorrect: tokens.incorrect }
 
   const selectedProductName = selectedProductId
     ? moduleData.products.find((p) => p.id === selectedProductId)?.name
@@ -108,8 +114,8 @@ export function Scenarios({ onNavigateToQuiz }) {
 
   return (
     <div>
-      <ProgressBar current={currentIndex} total={scenarios.length} color="#1448FF" height={6} />
-      <p style={{ fontSize: 12, color: 'rgba(20,15,80,0.45)', margin: '6px 0 16px', textAlign: 'right' }}>
+      <ProgressBar current={currentIndex} total={scenarios.length} height={6} />
+      <p style={{ fontSize: 13, color: tokens.textMuted, margin: '6px 0 16px', textAlign: 'right' }}>
         Scenario {currentIndex + 1} of {scenarios.length}
       </p>
 
@@ -124,17 +130,25 @@ export function Scenarios({ onNavigateToQuiz }) {
           {/* Patient card */}
           <div
             style={{
-              background: 'rgba(255,255,255,0.78)',
-              border: '1px solid rgba(131,107,255,0.20)',
-              borderRadius: 16, padding: 20, marginBottom: 16,
-              backdropFilter: 'blur(20px)',
+              background: tokens.white,
+              border: `1px solid ${tokens.border}`,
+              borderRadius: tokens.radius, padding: 20, marginBottom: 16,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
-              <span style={{ fontSize: 40 }}>{scenario.patient.avatarEmoji}</span>
+              <span
+                aria-hidden="true"
+                style={{
+                  flexShrink: 0, width: 44, height: 44, borderRadius: '50%',
+                  background: tokens.limestone, color: tokens.darkBlue,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                }}
+              >
+                <User size={24} />
+              </span>
               <div>
-                <h3 style={{ margin: 0, color: '#140F50', fontSize: 16 }}>{scenario.patient.name}</h3>
-                <p style={{ margin: '6px 0 0', fontSize: 14, color: 'rgba(20,15,80,0.65)', lineHeight: 1.6 }}>
+                <h3 style={{ margin: 0, color: tokens.darkBlue, fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 22 }}>{scenario.patient.name}</h3>
+                <p style={{ margin: '6px 0 0', fontSize: 15, color: tokens.text, lineHeight: 1.6 }}>
                   {scenario.patient.description}
                 </p>
               </div>
@@ -146,13 +160,9 @@ export function Scenarios({ onNavigateToQuiz }) {
             <div style={{ textAlign: 'center', marginBottom: 16 }}>
               <button
                 onClick={() => { setPendingProductId(null); setShelfOpen(true) }}
-                style={{
-                  background: '#1448FF', color: '#FFFFFF', border: 'none',
-                  borderRadius: 10, padding: '12px 28px',
-                  fontWeight: 700, fontSize: 15, cursor: 'pointer',
-                }}
+                style={{ ...btnPrimary, padding: '12px 28px' }}
               >
-                Select a product →
+                Select a product
               </button>
             </div>
           )}
@@ -165,17 +175,17 @@ export function Scenarios({ onNavigateToQuiz }) {
                   <span
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: 4,
-                      background: `${shelfData.color}20`, color: shelfData.color,
-                      border: `1px solid ${shelfData.color}44`,
-                      borderRadius: 20, padding: '3px 12px',
+                      background: tokens.limestone, color: tokens.darkBlue,
+                      border: `2px solid ${shelfAccent(shelfData)}`,
+                      borderRadius: tokens.radius, padding: '3px 12px',
                       fontSize: 12, fontWeight: 600,
                     }}
                   >
-                    {shelfData.emoji} {shelfData.label}
+                    {shelfData.label}
                   </span>
                 )}
-                <span style={{ fontSize: 13, color: 'rgba(20,15,80,0.60)' }}>
-                  You selected: <strong style={{ color: '#140F50' }}>{selectedProductName}</strong>
+                <span style={{ fontSize: 14, color: tokens.textMuted }}>
+                  You selected: <strong style={{ color: tokens.darkBlue }}>{selectedProductName}</strong>
                 </span>
               </div>
             </div>
@@ -187,26 +197,27 @@ export function Scenarios({ onNavigateToQuiz }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               style={{
-                background: 'rgba(255,255,255,0.78)',
-                border: '1px solid rgba(131,107,255,0.20)',
-                borderRadius: 12, padding: 16, marginBottom: 16,
-                borderLeft: `5px solid ${tierColors[selectionResult.tier]}`,
-                backdropFilter: 'blur(20px)',
+                background: selectionResult.tier === 'acceptable' ? tokens.limestone : tokens.white,
+                borderRadius: tokens.radius, padding: 16, marginBottom: 16,
+                ...(selectionResult.tier === 'acceptable'
+                  ? { border: `1px solid ${tokens.border}`, borderLeft: `3px solid ${tokens.purple}` }
+                  : { border: `2px solid ${tierColors[selectionResult.tier]}` }),
               }}
             >
-              <p style={{ margin: 0, fontWeight: 700, color: tierColors[selectionResult.tier], fontSize: 14 }}>
+              <p style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: tierColors[selectionResult.tier], fontSize: 15 }}>
+                {React.createElement(tierIcons[selectionResult.tier], { size: 18, 'aria-hidden': true })}
                 {tierLabels[selectionResult.tier]}
               </p>
               {selectionResult.tier === 'incorrect' && (() => {
                 const bestIds = scenario.bestChoiceProductIds || (scenario.bestChoiceProductId ? [scenario.bestChoiceProductId] : [])
                 const bestNames = bestIds.map((id) => moduleData.products.find((p) => p.id === id)?.name || id).join(', ')
                 return (
-                  <p style={{ margin: '4px 0 0', fontSize: 12, color: 'rgba(20,15,80,0.60)' }}>
-                    Best choice{bestIds.length > 1 ? 's' : ''}: <strong style={{ color: 'rgba(20,15,80,0.80)' }}>{bestNames}</strong>
+                  <p style={{ margin: '4px 0 0', fontSize: 13, color: tokens.textMuted }}>
+                    Best choice{bestIds.length > 1 ? 's' : ''}: <strong style={{ color: tokens.darkBlue }}>{bestNames}</strong>
                   </p>
                 )
               })()}
-              <p style={{ margin: '8px 0 0', fontSize: 13, color: 'rgba(20,15,80,0.70)', lineHeight: 1.6 }}>
+              <p style={{ margin: '8px 0 0', fontSize: 14, color: tokens.darkBlue, lineHeight: 1.6 }}>
                 {scenario.explanation}
               </p>
             </motion.div>
@@ -214,8 +225,8 @@ export function Scenarios({ onNavigateToQuiz }) {
 
           {/* Follow-up MCQ */}
           {phase === 'followup' && scenario.followUpQuestion && (
-            <div style={{ background: 'rgba(255,255,255,0.78)', border: '1px solid rgba(131,107,255,0.20)', borderRadius: 12, padding: 16, marginBottom: 16, backdropFilter: 'blur(20px)' }}>
-              <p style={{ fontSize: 12, fontWeight: 600, color: '#836BFF', marginBottom: 8 }}>Follow-up question:</p>
+            <div style={{ background: tokens.white, border: `1px solid ${tokens.border}`, borderRadius: tokens.radius, padding: 16, marginBottom: 16 }}>
+              <p style={{ fontSize: 12, fontWeight: 700, color: tokens.darkBlue, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>Follow-up question</p>
               <QuizEngine
                 question={{ ...scenario.followUpQuestion, type: 'mcq' }}
                 onAnswer={followupAnswered ? undefined : handleFollowupAnswer}
@@ -229,12 +240,9 @@ export function Scenarios({ onNavigateToQuiz }) {
             <div style={{ textAlign: 'right' }}>
               <button
                 onClick={handleNext}
-                style={{
-                  background: '#1448FF', color: '#FFFFFF', border: 'none',
-                  borderRadius: 10, padding: '10px 24px', fontWeight: 700, fontSize: 14, cursor: 'pointer',
-                }}
+                style={btnPrimary}
               >
-                {currentIndex + 1 >= scenarios.length && !(phase === 'feedback' && scenario.followUpQuestion) ? 'Finish' : 'Next →'}
+                {currentIndex + 1 >= scenarios.length && !(phase === 'feedback' && scenario.followUpQuestion) ? 'Finish' : 'Next'}
               </button>
             </div>
           )}
@@ -261,53 +269,11 @@ export function Scenarios({ onNavigateToQuiz }) {
 
 function CompletionScreen({ result, onRestart, onNavigateToQuiz }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      style={{
-        textAlign: 'center', padding: 32,
-        background: 'rgba(255,255,255,0.78)',
-        border: '1px solid rgba(131,107,255,0.20)',
-        borderRadius: 20,
-        backdropFilter: 'blur(20px)',
-      }}
-    >
-      <div style={{ fontSize: 48, marginBottom: 12 }}>🎉</div>
-      <h2 style={{ color: '#140F50', margin: '0 0 8px' }}>Scenarios Complete!</h2>
-      <div
-        style={{
-          display: 'inline-block', background: result.grade.color, color: '#FFFFFF',
-          borderRadius: 12, padding: '6px 20px', fontWeight: 700, fontSize: 18, marginBottom: 12,
-        }}
-      >
-        {result.grade.label} ({result.grade.code})
-      </div>
-      <p style={{ color: 'rgba(20,15,80,0.60)', fontSize: 15, margin: '0 0 24px' }}>
-        {result.score} / {result.maxScore} points ({result.percentage}%)
-      </p>
-      <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <button
-          onClick={onRestart}
-          style={{
-            background: 'rgba(20,15,80,0.10)', color: '#140F50',
-            border: '1px solid rgba(20,15,80,0.20)', borderRadius: 10,
-            padding: '10px 24px', fontWeight: 700, cursor: 'pointer', fontSize: 14,
-          }}
-        >
-          Try Again
-        </button>
-        {onNavigateToQuiz && (
-          <button
-            onClick={onNavigateToQuiz}
-            style={{
-              background: '#1448FF', color: '#FFFFFF', border: 'none',
-              borderRadius: 10, padding: '10px 24px', fontWeight: 700, cursor: 'pointer', fontSize: 14,
-            }}
-          >
-            Move to Quiz →
-          </button>
-        )}
-      </div>
-    </motion.div>
+    <ResultCard title="Scenarios complete" result={result}>
+      <button onClick={onRestart} style={btnSecondary}>Try again</button>
+      {onNavigateToQuiz && (
+        <button onClick={onNavigateToQuiz} style={btnPrimary}>Move to quiz</button>
+      )}
+    </ResultCard>
   )
 }

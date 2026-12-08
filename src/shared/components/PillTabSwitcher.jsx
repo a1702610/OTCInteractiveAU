@@ -1,60 +1,52 @@
-﻿import { motion, LayoutGroup } from 'framer-motion'
+﻿import { tokens } from '../theme.js'
+
+// Underline tab bar (name kept for existing imports). Keyboard behaviour is the
+// native button behaviour: Tab to focus, Enter or Space to activate.
+const FOCUS_CSS = `.otc-tab:focus-visible{outline:3px solid ${tokens.purple};outline-offset:-3px;border-radius:${tokens.radius}px}`
 
 export function PillTabSwitcher({ tabs, activeTab, onTabChange }) {
   return (
-    <LayoutGroup>
-      <div
-        style={{
-          display: 'flex',
-          gap: 4,
-          backgroundColor: 'rgba(20,15,80,0.80)',
-          border: '1px solid rgba(255,255,255,0.08)',
-          borderRadius: 40,
-          padding: 4,
-          width: 'fit-content',
-          margin: '0 auto',
-        }}
-        role="tablist"
-      >
-        {tabs.map((tab) => (
+    <div
+      style={{
+        display: 'flex',
+        gap: 24,
+        padding: '0 16px',
+        backgroundColor: tokens.white,
+        borderBottom: `1px solid ${tokens.border}`,
+        borderRadius: tokens.radius,
+        overflowX: 'auto',
+      }}
+      role="tablist"
+    >
+      <style>{FOCUS_CSS}</style>
+      {tabs.map((tab) => {
+        const active = activeTab === tab.id
+        return (
           <button
             key={tab.id}
+            className="otc-tab"
             role="tab"
-            aria-selected={activeTab === tab.id}
+            aria-selected={active}
             onClick={() => onTabChange(tab.id)}
             style={{
-              position: 'relative',
-              padding: '8px 20px',
-              borderRadius: 36,
+              padding: '12px 2px 9px',
               border: 'none',
-              cursor: 'pointer',
-              fontSize: 14,
-              fontWeight: 600,
+              borderBottom: `3px solid ${active ? tokens.purple : 'transparent'}`,
               background: 'transparent',
-              color: activeTab === tab.id ? '#836BFF' : 'rgba(255,255,255,0.55)',
-              zIndex: 1,
-              transition: 'color 0.2s',
+              cursor: 'pointer',
+              fontFamily: tokens.fontHeadline,
+              fontSize: 18,
+              fontWeight: 500,
+              color: tokens.darkBlue,
+              opacity: active ? 1 : 0.6,
+              transition: 'opacity 0.2s, border-color 0.2s',
               whiteSpace: 'nowrap',
             }}
           >
-            {activeTab === tab.id && (
-              <motion.div
-                layoutId="pill-active"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  backgroundColor: 'rgba(131,107,255,0.22)',
-                  border: '1px solid rgba(131,107,255,0.30)',
-                  borderRadius: 36,
-                  zIndex: -1,
-                }}
-                transition={{ type: 'spring', stiffness: 400, damping: 35 }}
-              />
-            )}
             {tab.label}
           </button>
-        ))}
-      </div>
-    </LayoutGroup>
+        )
+      })}
+    </div>
   )
 }

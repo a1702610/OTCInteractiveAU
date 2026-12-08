@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
+import { tokens } from '../theme.js'
 
 export function ScoreFloat({ delta, id }) {
   return (
@@ -17,7 +18,8 @@ export function ScoreFloat({ delta, id }) {
             pointerEvents: 'none',
             fontWeight: 700,
             fontSize: 22,
-            color: delta > 0 ? '#27AE60' : '#E74C3C',
+            fontFamily: tokens.fontHeadline,
+            color: tokens.darkBlue,
             zIndex: 100,
             userSelect: 'none',
           }}

@@ -1,6 +1,7 @@
-﻿import React from 'react'
+import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ScoreFloat } from './ScoreFloat.jsx'
+import { tokens } from '../theme.js'
 
 function parseSentence(sentence) {
   return sentence.split('_')
@@ -35,7 +36,7 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
       )}
 
       {/* Sentence with inline inputs */}
-      <div style={{ fontSize: 16, fontWeight: 500, color: '#140F50', lineHeight: 2.2, marginBottom: 20, flexWrap: 'wrap', display: 'flex', alignItems: 'center', gap: '0 4px' }}>
+      <div style={{ fontSize: 16, fontWeight: 400, fontFamily: tokens.fontBody, color: tokens.darkBlue, lineHeight: 2.2, marginBottom: 20, flexWrap: 'wrap', display: 'flex', alignItems: 'center', gap: '0 4px' }}>
         {segments.map((seg, i) => (
           <React.Fragment key={i}>
             <span>{seg}</span>
@@ -55,16 +56,15 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
                   display: 'inline-block',
                   width: 140,
                   padding: '4px 10px',
-                  borderRadius: 8,
+                  borderRadius: tokens.radius,
                   border: answered
-                    ? `2px solid ${answered.results?.[i] ? '#27AE60' : '#E74C3C'}`
-                    : '2px solid rgba(131,107,255,0.50)',
+                    ? `2px solid ${answered.results?.[i] ? tokens.correct : tokens.incorrect}`
+                    : `2px solid ${tokens.purple}`,
                   fontSize: 15,
                   fontWeight: 600,
-                  color: '#140F50',
-                  background: answered
-                    ? (answered.results?.[i] ? 'rgba(39,174,96,0.15)' : 'rgba(231,76,60,0.15)')
-                    : 'rgba(131,107,255,0.10)',
+                  color: tokens.darkBlue,
+                  fontFamily: tokens.fontBody,
+                  background: tokens.white,
                   outline: 'none',
                   verticalAlign: 'middle',
                 }}
@@ -80,17 +80,18 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
           onClick={handleSubmit}
           disabled={inputs.some((v) => !v.trim())}
           style={{
-            background: inputs.some((v) => !v.trim()) ? 'rgba(20,15,80,0.14)' : '#836BFF',
-            color: inputs.some((v) => !v.trim()) ? 'rgba(20,15,80,0.35)' : '#FFFFFF',
+            background: inputs.some((v) => !v.trim()) ? tokens.border : tokens.darkBlue,
+            color: inputs.some((v) => !v.trim()) ? tokens.textMuted : tokens.white,
             border: 'none',
-            borderRadius: 10,
+            borderRadius: tokens.radius,
             padding: '10px 24px',
+            fontFamily: tokens.fontHeadline,
             fontWeight: 700,
-            fontSize: 14,
+            fontSize: 16,
             cursor: inputs.some((v) => !v.trim()) ? 'default' : 'pointer',
           }}
         >
-          Check Answers
+          Check answers
         </button>
       )}
 
@@ -103,17 +104,16 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
             transition={{ duration: 0.3 }}
             style={{
               marginTop: 16, padding: '12px 16px',
-              backgroundColor: 'rgba(20,15,80,0.04)',
-              border: '1px solid rgba(20,15,80,0.10)',
-              borderRadius: 10, fontSize: 13, color: 'rgba(20,15,80,0.70)', lineHeight: 1.6,
-              borderLeft: `4px solid ${answered.isAllCorrect ? '#27AE60' : '#E74C3C'}`,
+              backgroundColor: tokens.limestone,
+              border: `1px solid ${tokens.border}`,
+              borderRadius: tokens.radius, fontSize: 14, color: tokens.darkBlue, lineHeight: 1.6,
             }}
           >
-            <strong style={{ color: answered.isAllCorrect ? '#5dda8a' : '#f87171' }}>
-              {answered.isAllCorrect ? '✓ All correct!' : '✗ Not quite.'}
+            <strong style={{ color: answered.isAllCorrect ? tokens.correct : tokens.incorrect }}>
+              {answered.isAllCorrect ? 'All correct.' : 'Not quite.'}
             </strong>
             {!answered.isAllCorrect && (
-              <div style={{ marginTop: 6, fontSize: 12, color: 'rgba(20,15,80,0.50)' }}>
+              <div style={{ marginTop: 6, fontSize: 13, color: tokens.textMuted }}>
                 {(question.blanks || []).map((blank, i) => (
                   <div key={i}>
                     Blank {i + 1}: accepted — {blank.answers.join(', ')}

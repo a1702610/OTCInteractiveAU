@@ -1,13 +1,14 @@
 import { motion } from 'framer-motion'
+import { tokens } from '../theme.js'
 
-export function ProgressBar({ current, total, color = '#1448FF', height = 6 }) {
+export function ProgressBar({ current, total, color = tokens.darkBlue, height = 6 }) {
   const pct = total > 0 ? (current / total) * 100 : 0
   return (
     <div
       style={{
         width: '100%',
         height,
-        backgroundColor: 'rgba(0,0,0,0.1)',
+        backgroundColor: tokens.limestone,
         borderRadius: height,
         overflow: 'hidden',
       }}

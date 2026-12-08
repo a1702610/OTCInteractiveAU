@@ -1,8 +1,20 @@
-﻿import React from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import { ImageWithFallback } from '../utils/imageUtils.jsx'
 import { ScoreFloat } from './ScoreFloat.jsx'
 import { ProductModal } from './ProductModal.jsx'
+import { Check, X, ZoomIn } from 'lucide-react'
+import { tokens } from '../theme.js'
+import { contrastRatio } from '../brand.js'
+
+// Category colours are author-chosen data: pick whichever of white or Dark Blue reads better.
+function readableOn(bg) {
+  try {
+    return contrastRatio(tokens.white, bg) >= contrastRatio(tokens.darkBlue, bg) ? tokens.white : tokens.darkBlue
+  } catch {
+    return tokens.darkBlue
+  }
+}
 
 export function DragDropQuestion({ question, products, onSubmit, submitted }) {
   const draggableProducts = question.productAssignments
@@ -47,10 +59,10 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
   const unplacedProducts = draggableProducts.filter((p) => placements[p.id] === 'unplaced')
 
   return (
-    <div style={{ position: 'relative', background: 'linear-gradient(180deg, #1a1560 0%, #0e0b3d 100%)', minHeight: 480, padding: 24 }}>
+    <div style={{ position: 'relative', background: tokens.white, border: `1px solid ${tokens.border}`, borderRadius: tokens.radius, minHeight: 480, padding: 24 }}>
       {floatDelta !== null && <ScoreFloat delta={floatDelta} id={`dd-score-${floatKey}`} />}
 
-      <p style={{ fontWeight: 700, fontSize: 16, color: '#FFFFFF', marginBottom: 18, marginTop: 4 }}>
+      <p style={{ fontWeight: 600, fontSize: 17, color: tokens.darkBlue, marginBottom: 18, marginTop: 4 }}>
         {question.instruction || 'Drag each product to the correct shelf'}
       </p>
 
@@ -60,17 +72,17 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
         onDrop={() => handleDrop('unplaced')}
         onDragLeave={() => setDragOverZone(null)}
         style={{
-          background: dragOverZone === 'unplaced' ? 'rgba(20,15,80,0.16)' : 'rgba(20,15,80,0.07)',
-          border: `2px dashed ${dragOverZone === 'unplaced' ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)'}`,
-          borderRadius: 14,
+          background: dragOverZone === 'unplaced' ? tokens.limestone : tokens.pageBg,
+          border: `2px dashed ${dragOverZone === 'unplaced' ? tokens.purple : tokens.border}`,
+          borderRadius: tokens.radius,
           padding: '14px 16px',
           marginBottom: 24,
           minHeight: 130,
           transition: 'background 0.15s, border 0.15s',
         }}
       >
-        <p style={{ fontSize: 11, color: 'rgba(255,255,255,0.60)', margin: '0 0 12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-          Products — drag to a shelf below
+        <p style={{ fontSize: 12, color: tokens.textMuted, margin: '0 0 12px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          Products: drag to a shelf below
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {unplacedProducts.map((p) => (
@@ -86,7 +98,7 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
             />
           ))}
           {unplacedProducts.length === 0 && (
-            <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: 13, margin: 0 }}>All products placed</p>
+            <p style={{ color: tokens.textMuted, fontSize: 13, margin: 0 }}>All products placed</p>
           )}
         </div>
       </div>
@@ -105,18 +117,19 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
               onDragLeave={() => setDragOverZone(null)}
             >
               <div style={{
-                background: `linear-gradient(135deg, ${cat.color}dd, ${cat.color}99)`,
-                borderRadius: '12px 12px 0 0',
+                background: cat.color || tokens.darkBlue,
+                borderRadius: `${tokens.radius}px ${tokens.radius}px 0 0`,
                 padding: '10px 16px',
-                fontWeight: 700, fontSize: 15, color: '#FFFFFF',
+                fontFamily: tokens.fontHeadline,
+                fontWeight: 700, fontSize: 18, color: readableOn(cat.color || tokens.darkBlue),
               }}>
                 {cat.label || '(unnamed)'}
               </div>
               <div style={{
-                background: isOver ? 'rgba(20,15,80,0.16)' : 'rgba(255,255,255,0.04)',
-                border: `2px solid ${isOver ? cat.color : cat.color + '55'}`,
+                background: isOver ? tokens.limestone : tokens.white,
+                border: `2px solid ${isOver ? tokens.purple : (cat.color || tokens.darkBlue)}`,
                 borderTop: 'none',
-                borderRadius: '0 0 12px 12px',
+                borderRadius: `0 0 ${tokens.radius}px ${tokens.radius}px`,
                 padding: '14px 12px 4px',
                 minHeight: 140,
                 transition: 'background 0.15s',
@@ -135,12 +148,13 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
                     />
                   ))}
                 </div>
-                {/* Wood plank */}
+                {/* Limestone shelf plank */}
                 <div style={{
-                  height: 13, margin: '4px 0 2px',
-                  background: 'linear-gradient(180deg, #e8d8a8 0%, #c9ab5a 45%, #8b6914 100%)',
-                  borderRadius: 3,
-                  boxShadow: '0 4px 10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.25)',
+                  height: 10, margin: '4px 0 2px',
+                  background: tokens.limestone,
+                  border: `1px solid ${tokens.border}`,
+                  borderRadius: 2,
+                  boxShadow: tokens.plankShadow,
                 }} />
               </div>
             </div>
@@ -155,9 +169,9 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
             onClick={handleSubmit}
             style={{
               padding: '12px 36px',
-              background: '#1448FF',
-              color: '#FFFFFF',
-              border: 'none', borderRadius: 10, fontWeight: 700, fontSize: 15,
+              background: tokens.darkBlue,
+              color: tokens.white,
+              border: 'none', borderRadius: tokens.radius, fontFamily: tokens.fontHeadline, fontWeight: 700, fontSize: 17,
               cursor: 'pointer',
             }}
           >
@@ -170,12 +184,15 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             style={{
-              padding: '14px 18px', background: 'rgba(131,107,255,0.22)',
-              borderRadius: 12, fontSize: 14, color: '#FFFFFF', lineHeight: 1.6,
-              borderLeft: `4px solid ${submitted.isAllCorrect ? '#27AE60' : '#E74C3C'}`,
+              padding: '14px 18px', background: tokens.limestone,
+              borderRadius: tokens.radius, fontSize: 14, color: tokens.darkBlue, lineHeight: 1.6,
+              border: `2px solid ${submitted.isAllCorrect ? tokens.correct : tokens.incorrect}`,
             }}
           >
-            <strong>{submitted.isAllCorrect ? '✓ All correct!' : '✗ Some incorrect.'}</strong>
+            <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: submitted.isAllCorrect ? tokens.correct : tokens.incorrect }}>
+              {submitted.isAllCorrect ? <Check size={16} /> : <X size={16} />}
+              {submitted.isAllCorrect ? 'All correct.' : 'Some incorrect.'}
+            </strong>
             {question.explanation ? ` ${question.explanation}` : ''}
           </motion.div>
         )}
@@ -188,10 +205,10 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
 }
 
 function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd, onZoom }) {
-  let borderColor = 'rgba(255,255,255,0.2)'
+  let borderColor = tokens.border
   if (submitted) {
-    if (result?.correct === true) borderColor = '#27AE60'
-    else if (result?.correct === false) borderColor = '#E74C3C'
+    if (result?.correct === true) borderColor = tokens.correct
+    else if (result?.correct === false) borderColor = tokens.incorrect
   }
 
   return (
@@ -202,15 +219,15 @@ function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd
         onDragEnd={onDragEnd}
         style={{
           width: 100,
-          background: product.bgColor || '#1448FF',
+          background: tokens.white,
           border: `2.5px solid ${borderColor}`,
-          borderRadius: 14,
+          borderRadius: tokens.radius,
           padding: 10,
           cursor: submitted ? 'default' : 'grab',
           opacity: dragging ? 0.4 : 1,
           userSelect: 'none',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
-          boxShadow: '0 6px 16px rgba(0,0,0,0.35)',
+          boxShadow: tokens.plankShadow,
           transition: 'opacity 0.15s',
         }}
       >
@@ -218,11 +235,10 @@ function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd
           productId={product.id}
           side="front"
           alt={product.name}
-          bgColor={product.bgColor}
-          style={{ width: 76, height: 76, borderRadius: 10 }}
+          style={{ width: 76, height: 76, borderRadius: tokens.radius }}
         />
         <span style={{
-          fontSize: 11, color: product.color || '#FFFFFF', fontWeight: 700,
+          fontSize: 12, color: tokens.darkBlue, fontWeight: 700,
           textAlign: 'center', lineHeight: 1.2,
           overflow: 'hidden', display: '-webkit-box',
           WebkitLineClamp: 2, WebkitBoxOrient: 'vertical',
@@ -239,13 +255,13 @@ function DragCard({ product, dragging, submitted, result, onDragStart, onDragEnd
         style={{
           position: 'absolute', top: 4, right: 4,
           width: 22, height: 22, borderRadius: '50%',
-          border: 'none', background: 'rgba(0,0,0,0.5)',
-          color: '#FFFFFF', cursor: 'pointer',
+          border: 'none', background: tokens.darkBlue,
+          color: tokens.white, cursor: 'pointer',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 10, backdropFilter: 'blur(2px)',
+          padding: 0,
         }}
       >
-        🔍
+        <ZoomIn size={12} />
       </button>
     </div>
   )

@@ -13,10 +13,10 @@ import { Quiz } from './tabs/Quiz.jsx'
 import { DragDropTab } from './tabs/DragDropTab.jsx'
 
 const ALL_TABS = [
-  { id: 'shelf',     label: '🏪 Shelf Browse' },
-  { id: 'scenarios', label: '🧑‍⚕️ Scenarios' },
-  { id: 'quiz',      label: '📝 Quiz' },
-  { id: 'dragdrop',  label: '🎯 Drag & Drop' },
+  { id: 'shelf',     label: 'Shelf browse' },
+  { id: 'scenarios', label: 'Scenarios' },
+  { id: 'quiz',      label: 'Quiz' },
+  { id: 'dragdrop',  label: 'Drag & drop' },
 ]
 
 function PlayerInner({ isPreviewMode }) {
