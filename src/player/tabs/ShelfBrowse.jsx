@@ -2,6 +2,9 @@ import React from 'react'
 import { shelves as ALL_SHELVES, products as ALL_PRODUCTS } from '../../data/products.js'
 import { ProductModal } from '../../shared/components/ProductModal.jsx'
 import { ProductCard } from '../../shared/components/ProductCard.jsx'
+import { X } from 'lucide-react'
+import { tokens } from '../../shared/theme.js'
+import { shelfAccent } from '../../shared/brand.js'
 
 // Same CDN base as medication images — VITE_IMAGE_BASE_URL set by GitHub Pages workflow
 const SCREENSHOT_BASE = import.meta.env.VITE_IMAGE_BASE_URL || '.'
@@ -57,40 +60,36 @@ export function ShelfBrowse() {
               key={screen.file}
               onClick={clickable ? () => setActiveScreen(screen) : undefined}
               style={{
-                borderRadius: 10,
+                borderRadius: tokens.radius,
                 overflow: 'hidden',
                 cursor: clickable ? 'pointer' : 'default',
-                border: '2px solid rgba(131,107,255,0.15)',
-                background: 'rgba(20,15,80,0.06)',
+                border: `1px solid ${tokens.border}`,
+                background: tokens.white,
                 position: 'relative',
-                transition: 'transform 0.14s, border-color 0.14s, box-shadow 0.14s',
+                transition: 'transform 0.14s, border-color 0.14s',
               }}
               onMouseEnter={(e) => {
                 if (!clickable) return
-                e.currentTarget.style.transform = 'scale(1.03)'
-                e.currentTarget.style.borderColor = 'rgba(131,107,255,0.70)'
-                e.currentTarget.style.boxShadow = '0 4px 18px rgba(131,107,255,0.30)'
+                e.currentTarget.style.transform = 'translateY(-2px)'
+                e.currentTarget.style.borderColor = tokens.purple
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = ''
-                e.currentTarget.style.borderColor = 'rgba(131,107,255,0.15)'
-                e.currentTarget.style.boxShadow = ''
+                e.currentTarget.style.borderColor = tokens.border
               }}
             >
-              {/* Label overlay at the top */}
+              {/* Label bar above the screenshot */}
               <div
                 style={{
-                  position: 'absolute',
-                  top: 0, left: 0, right: 0,
                   padding: '6px 6px 5px',
-                  background: 'rgba(10,8,40,0.72)',
-                  backdropFilter: 'blur(4px)',
+                  background: tokens.white,
+                  borderBottom: `1px solid ${tokens.border}`,
                   textAlign: 'center',
-                  fontSize: 13,
-                  fontWeight: 800,
-                  color: clickable ? '#FFFFFF' : 'rgba(255,255,255,0.40)',
+                  fontFamily: tokens.fontHeadline,
+                  fontSize: 15,
+                  fontWeight: 700,
+                  color: clickable ? tokens.text : tokens.textMuted,
                   lineHeight: 1.2,
-                  zIndex: 1,
                 }}
               >
                 {screen.label}
@@ -138,7 +137,7 @@ function ShelfModal({ screen, onClose, onProductClick }) {
     <div
       style={{
         position: 'fixed', inset: 0, zIndex: 200,
-        background: 'rgba(10,8,40,0.82)',
+        background: 'rgba(20,15,80,0.5)',
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
         padding: '24px 16px',
         overflowY: 'auto',
@@ -147,67 +146,54 @@ function ShelfModal({ screen, onClose, onProductClick }) {
     >
       <div
         style={{
-          background: 'rgba(20,15,80,0.97)',
-          borderRadius: 20,
+          background: tokens.white,
+          borderRadius: tokens.radius,
           overflow: 'hidden',
           width: '100%',
           maxWidth: 860,
-          border: `2px solid ${shelf?.color ?? '#836BFF'}55`,
-          boxShadow: '0 24px 80px rgba(0,0,0,0.70)',
+          border: `1px solid ${tokens.border}`,
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div
           style={{
-            background: `linear-gradient(135deg, ${shelf?.color ?? '#836BFF'}dd 0%, ${shelf?.color ?? '#836BFF'}99 100%)`,
             padding: '18px 24px',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-            <span style={{ fontSize: 30 }}>{shelf?.emoji ?? '📦'}</span>
-            <div>
-              <div style={{ fontWeight: 800, color: '#FFFFFF', fontSize: 20 }}>
-                {shelf?.shelfName ?? screen.label}
-              </div>
-              <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.70)', marginTop: 2 }}>
-                {shelfProducts.length} product{shelfProducts.length !== 1 ? 's' : ''}
-              </div>
+          <div style={{ borderLeft: `3px solid ${shelfAccent(shelf)}`, paddingLeft: 12 }}>
+            <div style={{ fontFamily: tokens.fontHeadline, fontWeight: 700, color: tokens.text, fontSize: 26, lineHeight: 1.15 }}>
+              {shelf?.shelfName ?? screen.label}
+            </div>
+            <div style={{ fontFamily: tokens.fontBody, fontSize: 13, color: tokens.textMuted, marginTop: 2 }}>
+              {shelfProducts.length} product{shelfProducts.length !== 1 ? 's' : ''}
             </div>
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             style={{
-              background: 'rgba(0,0,0,0.30)', border: 'none',
+              background: tokens.darkBlue, border: 'none',
               borderRadius: '50%', width: 36, height: 36,
-              cursor: 'pointer', color: '#FFFFFF', fontSize: 18,
+              cursor: 'pointer', color: tokens.white,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
           >
-            ✕
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
 
         {/* Products by row */}
-        <div style={{ padding: '20px 20px 24px' }}>
+        <div style={{ padding: '0 20px 24px' }}>
+          <div style={{ background: tokens.limestone, borderRadius: tokens.radius, padding: '12px 12px 4px' }}>
           {rows.length === 0 ? (
-            <p style={{ color: 'rgba(255,255,255,0.40)', fontSize: 14, textAlign: 'center', padding: '24px 0' }}>
+            <p style={{ color: tokens.textMuted, fontSize: 14, textAlign: 'center', padding: '24px 0' }}>
               Products for this shelf are coming soon.
             </p>
           ) : (
-            rows.map(([row, rowProducts], idx) => (
+            rows.map(([row, rowProducts]) => (
               <div key={row}>
-                {idx > 0 && (
-                  <div
-                    style={{
-                      height: 3,
-                      background: 'linear-gradient(90deg, #C9A227 0%, #F0C848 50%, #C9A227 100%)',
-                      borderRadius: 2,
-                      margin: '18px 0',
-                    }}
-                  />
-                )}
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                   {rowProducts.map((product) => (
                     <ProductCard
@@ -218,9 +204,11 @@ function ShelfModal({ screen, onClose, onProductClick }) {
                     />
                   ))}
                 </div>
+                <div style={{ height: 6, margin: '4px 0 8px', background: tokens.white, boxShadow: tokens.plankShadow }} />
               </div>
             ))
           )}
+          </div>
         </div>
       </div>
     </div>

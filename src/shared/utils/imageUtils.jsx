@@ -1,5 +1,7 @@
 import React from 'react'
+import { Package } from 'lucide-react'
 import { getProductById } from '../../data/products.js'
+import { tokens } from '../theme.js'
 
 // Build-time base (GitHub Pages workflow sets VITE_IMAGE_BASE_URL).
 // setImageBase() overrides this at runtime when content.json supplies imageBaseUrl.
@@ -25,7 +27,7 @@ export function getImageUrl(productId, side = 'front') {
 }
 
 // Component that renders a product image with a styled fallback placeholder
-export function ImageWithFallback({ productId, side = 'front', alt, bgColor = '#1448FF', style = {}, onLoad }) {
+export function ImageWithFallback({ productId, side = 'front', alt, style = {}, onLoad }) {
   const [failed, setFailed] = React.useState(false)
   const src = getImageUrl(productId, side)
 
@@ -38,17 +40,21 @@ export function ImageWithFallback({ productId, side = 'front', alt, bgColor = '#
     return (
       <div
         style={{
-          backgroundColor: bgColor,
+          backgroundColor: tokens.white,
+          border: `1px dashed ${tokens.border}`,
+          boxSizing: 'border-box',
+          color: tokens.textMuted,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           borderRadius: 8,
           ...style,
+          mixBlendMode: 'normal',
         }}
         aria-label={alt || `${productId} placeholder`}
         role="img"
       >
-        <span style={{ fontSize: '2rem', opacity: 0.5 }}>📦</span>
+        <Package size={32} aria-hidden="true" />
       </div>
     )
   }

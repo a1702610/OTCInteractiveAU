@@ -1,7 +1,9 @@
-﻿import React from 'react'
+import React from 'react'
 import { motion } from 'framer-motion'
 import { ProductCard } from './ProductCard.jsx'
 import { ProductModal } from './ProductModal.jsx'
+import { tokens } from '../theme.js'
+import { shelfAccent } from '../brand.js'
 
 const PRODUCTS_PER_ROW = 4
 
@@ -46,43 +48,54 @@ export function ShelfDisplay({ shelf, products, mode = 'browse', selectedProduct
       {/* Shelf header */}
       <div
         style={{
-          background: `linear-gradient(135deg, ${shelf.color}dd 0%, ${shelf.color}99 100%)`,
-          borderRadius: '14px 14px 0 0',
-          padding: '10px 16px',
           display: 'flex',
-          alignItems: 'center',
-          gap: 8,
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          gap: 12,
+          marginBottom: 8,
         }}
       >
-        <span style={{ fontSize: 22 }}>{shelf.emoji}</span>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ fontWeight: 700, color: '#FFFFFF', fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {shelf.label}{shelf.shelfNumber > 1 && ` (${shelf.shelfNumber})`}
-          </div>
-          <div style={{ fontSize: 11, color: 'rgba(20,15,80,0.70)' }}>{products.length} products</div>
-        </div>
+        <h3
+          style={{
+            margin: 0,
+            minWidth: 0,
+            fontFamily: tokens.fontHeadline,
+            fontWeight: 700,
+            fontSize: 22,
+            lineHeight: 1.15,
+            color: tokens.text,
+            borderLeft: `3px solid ${shelfAccent(shelf)}`,
+            paddingLeft: 10,
+            whiteSpace: 'nowrap',
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+          }}
+        >
+          {shelf.label}{shelf.shelfNumber > 1 ? ` · Bay ${shelf.shelfNumber}` : ''}
+        </h3>
+        <small style={{ fontFamily: tokens.fontBody, fontSize: 12, color: tokens.textMuted, flexShrink: 0 }}>
+          {products.length} products
+        </small>
       </div>
 
-      {/* Shelf unit — dark pharmacy look */}
+      {/* Shelf unit */}
       <div
         style={{
-          background: 'linear-gradient(180deg, #1a1560 0%, #0e0b3d 100%)',
-          borderRadius: '0 0 12px 12px',
-          padding: '10px 8px 4px',
+          background: tokens.limestone,
+          borderRadius: tokens.radius,
+          padding: '4px 0',
           minHeight: 80,
-          border: `2px solid ${shelf.color}44`,
-          borderTop: 'none',
         }}
       >
         {products.length === 0 ? (
-          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12, margin: '8px 0', textAlign: 'center' }}>
+          <p style={{ color: tokens.textMuted, fontSize: 12, margin: '8px 0', textAlign: 'center' }}>
             Empty shelf.
           </p>
         ) : (
           rows.map((rowProducts, rowIndex) => (
             <div key={rowIndex}>
               {/* Product row */}
-              <div style={{ display: 'flex', gap: 6, padding: '6px 4px 0', justifyContent: 'flex-start', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: 6, padding: '10px 12px 0', justifyContent: 'flex-start', alignItems: 'flex-end', flexWrap: 'wrap' }}>
                 {rowProducts.map((product) => {
                   const isDragging = dragState?.draggingId === product.id
                   const isSelected = mode === 'select' && selectedProductId === product.id
@@ -120,11 +133,10 @@ export function ShelfDisplay({ shelf, products, mode = 'browse', selectedProduct
               {/* Shelf plank */}
               <div
                 style={{
-                  height: 12,
-                  margin: '5px 0 2px',
-                  background: 'linear-gradient(180deg, #e8d8a8 0%, #c9ab5a 45%, #8b6914 100%)',
-                  borderRadius: 3,
-                  boxShadow: '0 4px 10px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.25)',
+                  height: 6,
+                  margin: '4px 8px 6px',
+                  background: tokens.white,
+                  boxShadow: tokens.plankShadow,
                 }}
               />
             </div>

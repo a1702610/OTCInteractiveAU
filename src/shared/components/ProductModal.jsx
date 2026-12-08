@@ -2,6 +2,7 @@ import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { ImageWithFallback, getImageUrl } from '../utils/imageUtils.jsx'
+import { tokens } from '../theme.js'
 
 const SIDES_ALL = ['front', 'back', 'side']
 const ZOOM = 2
@@ -101,15 +102,15 @@ export function ProductModal({ product, onClose }) {
       top: panelTop,
       width: PANEL,
       height: PANEL,
-      borderRadius: 16,
-      border: '2px solid #836BFF',
+      borderRadius: tokens.radius,
+      border: `2px solid ${tokens.purple}`,
       // background-size matches the rendered image size * zoom
       backgroundImage: `url("${imageUrl}")`,
       backgroundSize: `${rW * ZOOM}px ${rH * ZOOM}px`,
       backgroundPosition: `${-(lensX * ZOOM)}px ${-(lensY * ZOOM)}px`,
       backgroundRepeat: 'no-repeat',
-      backgroundColor: '#f8f8fc',
-      boxShadow: '0 20px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(131,107,255,0.3)',
+      backgroundColor: tokens.white,
+      boxShadow: '0 8px 24px rgba(20,15,80,0.25)',
       pointerEvents: 'none',
       zIndex: 9999,
     }
@@ -126,10 +127,9 @@ export function ProductModal({ product, onClose }) {
           onClick={onClose}
           style={{
             position: 'fixed', inset: 0,
-            backgroundColor: 'rgba(8,6,32,0.92)',
+            backgroundColor: 'rgba(20,15,80,0.5)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             zIndex: 200,
-            backdropFilter: 'blur(12px)',
             padding: 20,
           }}
           role="dialog"
@@ -143,9 +143,9 @@ export function ProductModal({ product, onClose }) {
             exit={{ scale: 0.92, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
             style={{
-              background: 'rgba(255,255,255,0.97)',
-              border: '1px solid rgba(131,107,255,0.25)',
-              borderRadius: 24,
+              background: tokens.white,
+              border: `1px solid ${tokens.border}`,
+              borderRadius: tokens.radius,
               padding: 28,
               maxWidth: 560,
               width: '100%',
@@ -153,7 +153,6 @@ export function ProductModal({ product, onClose }) {
               maxHeight: '92vh',
               display: 'flex',
               flexDirection: 'column',
-              backdropFilter: 'blur(20px)',
             }}
           >
             {/* Close button */}
@@ -162,11 +161,11 @@ export function ProductModal({ product, onClose }) {
               aria-label="Close"
               style={{
                 position: 'absolute', top: 14, right: 14, zIndex: 2,
-                background: 'rgba(131,107,255,0.22)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                borderRadius: 20, width: 36, height: 36,
+                background: tokens.darkBlue,
+                border: 'none',
+                borderRadius: '50%', width: 36, height: 36,
                 cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: 'rgba(20,15,80,0.70)',
+                color: tokens.white,
               }}
             >
               <X size={20} />
@@ -188,8 +187,7 @@ export function ProductModal({ product, onClose }) {
                 productId={product.id}
                 side={side}
                 alt={`${product.name} ${side}`}
-                bgColor={product.bgColor}
-                style={{ width: '100%', height: '60vh', borderRadius: 12 }}
+                style={{ width: '100%', height: '60vh', borderRadius: 0, mixBlendMode: 'normal' }}
                 onLoad={(e) => setNaturalSize({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
               />
               {/* Lens rectangle on top of the image */}
@@ -200,9 +198,9 @@ export function ProductModal({ product, onClose }) {
                   top: lensRect.top,
                   width: lensRect.width,
                   height: lensRect.height,
-                  border: '2px solid #836BFF',
+                  border: `2px solid ${tokens.purple}`,
                   background: 'rgba(131,107,255,0.10)',
-                  borderRadius: 4,
+                  borderRadius: tokens.radius,
                   pointerEvents: 'none',
                   boxSizing: 'border-box',
                 }} />
@@ -211,9 +209,9 @@ export function ProductModal({ product, onClose }) {
 
             <p style={{
               margin: '8px 0 0', textAlign: 'center',
-              fontSize: 11,
-              color: hover ? '#836BFF' : 'rgba(131,107,255,0.50)',
-              fontWeight: hover ? 600 : 500,
+              fontSize: 12,
+              color: tokens.textMuted,
+              fontWeight: hover ? 600 : 400,
               transition: 'color 0.2s',
             }}>
               {hover ? 'Zoom active — move slowly to read' : imageUrl ? 'Hover over the image to zoom' : ''}
@@ -225,7 +223,7 @@ export function ProductModal({ product, onClose }) {
                 <button
                   onClick={() => setSideIndex((i) => (i - 1 + availableSides.length) % availableSides.length)}
                   aria-label="Previous image"
-                  style={{ background: 'rgba(131,107,255,0.22)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: 50, width: 36, height: 36, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(20,15,80,0.80)' }}
+                  style={{ background: tokens.darkBlue, border: 'none', borderRadius: '50%', width: 36, height: 36, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: tokens.white }}
                 >
                   <ChevronLeft size={22} />
                 </button>
@@ -237,7 +235,7 @@ export function ProductModal({ product, onClose }) {
                   aria-label={s}
                   style={{
                     width: 10, height: 10, borderRadius: 5,
-                    background: i === sideIndex ? '#836BFF' : 'rgba(20,15,80,0.22)',
+                    background: i === sideIndex ? tokens.purple : tokens.border,
                     border: 'none', cursor: availableSides.length > 1 ? 'pointer' : 'default', padding: 0,
                     transition: 'background 0.2s',
                   }}
@@ -247,7 +245,7 @@ export function ProductModal({ product, onClose }) {
                 <button
                   onClick={() => setSideIndex((i) => (i + 1) % availableSides.length)}
                   aria-label="Next image"
-                  style={{ background: 'rgba(131,107,255,0.22)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: 50, width: 36, height: 36, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(20,15,80,0.80)' }}
+                  style={{ background: tokens.darkBlue, border: 'none', borderRadius: '50%', width: 36, height: 36, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: tokens.white }}
                 >
                   <ChevronRight size={22} />
                 </button>
@@ -256,8 +254,8 @@ export function ProductModal({ product, onClose }) {
 
             {/* Product info */}
             <div style={{ marginTop: 14, textAlign: 'center' }}>
-              <h2 style={{ margin: 0, fontSize: 20, color: '#140F50', fontWeight: 700 }}>{product.name}</h2>
-              <p style={{ margin: '4px 0 0', fontSize: 14, color: '#836BFF', fontWeight: 600 }}>{product.brand}</p>
+              <h2 style={{ margin: 0, fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>{product.name}</h2>
+              <p style={{ margin: '4px 0 0', fontFamily: tokens.fontBody, fontSize: 14, color: tokens.textMuted, fontWeight: 600 }}>{product.brand}</p>
             </div>
           </motion.div>
 

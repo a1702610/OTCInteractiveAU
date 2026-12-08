@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
+import { ZoomIn } from 'lucide-react'
 import { ImageWithFallback } from '../utils/imageUtils.jsx'
+import { tokens } from '../theme.js'
 
 export function ProductCard({ product, onClick, isSelected, isDisabled, size = 'md', onZoom }) {
   const dim = size === 'xl' ? 180 : size === 'sm' ? 80 : size === 'lg' ? 140 : 110
@@ -8,42 +10,41 @@ export function ProductCard({ product, onClick, isSelected, isDisabled, size = '
   return (
     <div style={{ position: 'relative', display: 'inline-flex' }}>
       <motion.button
-        whileHover={isDisabled ? {} : { scale: 1.04, y: -2 }}
+        whileHover={isDisabled ? {} : { y: -4 }}
         whileTap={isDisabled ? {} : { scale: 0.97 }}
         onClick={isDisabled ? undefined : onClick}
         aria-pressed={isSelected}
         aria-label={product.name}
         style={{
           width: dim,
-          background: product.bgColor || '#1448FF',
-          border: isSelected ? '3px solid #1448FF' : '3px solid transparent',
-          borderRadius: 12,
+          background: 'transparent',
+          border: 'none',
+          borderRadius: tokens.radius,
           padding: 8,
           cursor: isDisabled ? 'default' : 'pointer',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           gap: 6,
-          boxShadow: isSelected
-            ? `0 0 0 4px rgba(20,72,255,0.3), 0 4px 20px rgba(20,72,255,0.25)`
-            : `0 4px 16px rgba(0,0,0,0.15)`,
           opacity: isDisabled ? 0.45 : 1,
-          transition: 'box-shadow 0.2s, opacity 0.2s',
-          outline: 'none',
+          transition: 'opacity 0.2s',
+          outline: isSelected ? `2px solid ${tokens.brightBlue}` : 'none',
+          outlineOffset: 2,
         }}
       >
+        {/* Multiply drops the photo's white background so it sits on the Limestone shelf */}
         <ImageWithFallback
           productId={product.id}
           side="front"
           alt={product.name}
-          bgColor={product.bgColor}
-          style={{ width: dim - 16, height: dim - 16 }}
+          style={{ width: dim - 16, height: dim - 16, borderRadius: 0, mixBlendMode: 'multiply' }}
         />
         <span
           style={{
+            fontFamily: tokens.fontBody,
             fontSize,
-            fontWeight: 700,
-            color: product.color || '#FFFFFF',
+            fontWeight: 600,
+            color: tokens.text,
             textAlign: 'center',
             lineHeight: 1.2,
             maxWidth: dim - 16,
@@ -67,22 +68,20 @@ export function ProductCard({ product, onClick, isSelected, isDisabled, size = '
             position: 'absolute',
             top: 4,
             right: 4,
-            width: 22,
-            height: 22,
+            width: 24,
+            height: 24,
             borderRadius: '50%',
             border: 'none',
-            background: 'rgba(0,0,0,0.45)',
-            color: '#FFFFFF',
+            background: tokens.darkBlue,
+            color: tokens.white,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: 10,
-            backdropFilter: 'blur(2px)',
-            lineHeight: 1,
+            padding: 0,
           }}
         >
-          🔍
+          <ZoomIn size={14} aria-hidden="true" />
         </button>
       )}
     </div>
