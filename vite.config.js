@@ -100,7 +100,7 @@ function imageLibraryPlugin() {
 }
 
 export default defineConfig({
-  base: process.env.GITHUB_PAGES ? '/OTCgames/' : '/',
+  base: process.env.GITHUB_PAGES ? '/OTCInteractiveAU/' : '/',
   plugins: [react(), autoExportPlugin(), imageLibraryPlugin()],
   build: {
     manifest: 'vite-manifest.json',

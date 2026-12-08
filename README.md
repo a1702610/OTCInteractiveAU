@@ -1,5 +1,7 @@
 # OTC Training Game — Setup Guide
 
+**V2: Adelaide University branded edition.** V2 is the Adelaide University branded edition of the OTC training player and builder, forked from the V1 tool. Training flow, scoring and export format are unchanged; only the brand styling is new.
+
 <img width="1694" height="1128" alt="image" src="https://github.com/user-attachments/assets/bd047e2b-1153-45b6-b102-7674dd7ef72c" />
 
 
@@ -38,11 +40,11 @@ Node.js is what runs the app on your computer.
 3. Copy and paste the following command, then press **Enter**:
 
 ```
-git clone https://github.com/a1702610/OTCgames.git
+git clone https://github.com/a1702610/OTCInteractiveAU.git
 ```
 
 4. Wait for it to finish — it will download the app and all medication images (~1.4 GB, may take a few minutes depending on your internet)
-5. When done, you will see a new folder called `OTCgames` has appeared
+5. When done, you will see a new folder called `OTCInteractiveAU` has appeared
 
 ---
 
@@ -50,7 +52,7 @@ git clone https://github.com/a1702610/OTCgames.git
 
 This downloads the small code packages the app needs to run. You only need to do this once after cloning.
 
-1. Open the `OTCgames` folder
+1. Open the `OTCInteractiveAU` folder
 2. Click on the address bar at the top of File Explorer, type `cmd`, and press **Enter**
 3. Type the following and press **Enter**:
 
@@ -66,7 +68,7 @@ npm install
 
 From now on, this is all you need to do to start the app:
 
-1. Open the `OTCgames` folder
+1. Open the `OTCInteractiveAU` folder
 2. Double-click **start.bat**
 3. A terminal window will open — wait until you see a message saying the server is running
 4. Your browser will open automatically with the app
@@ -79,7 +81,7 @@ To stop the app, just close the terminal window.
 
 All medication images are stored inside the project folder at:
 ```
-OTCgames\public\medications\
+OTCInteractiveAU\public\medications\
 ```
 
 These images are included in the repository, so they download automatically when you clone. You do not need to set anything up separately.
@@ -92,7 +94,7 @@ The image library is managed by one person (Jimit). When new products are added 
 
 If you are told that the app or image library has been updated, you do not need to re-clone the whole project. Just pull the latest changes:
 
-1. Open the `OTCgames` folder
+1. Open the `OTCInteractiveAU` folder
 2. Click on the address bar at the top of File Explorer, type `cmd`, and press **Enter**
 3. Type the following and press **Enter**:
 
