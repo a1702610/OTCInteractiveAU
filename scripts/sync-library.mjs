@@ -26,15 +26,15 @@ const OUT_DATA  = path.join(ROOT, 'src', 'data', 'products.js')
 
 // ── Shelf/category metadata ──────────────────────────────────────────────────
 const CATEGORY_META = {
-  'Cold and Flu':      { emoji: '🤧', color: '#4A90D9' },
-  'ENT':               { emoji: '👂', color: '#9B59B6' },
-  'Eyes':              { emoji: '👁️',  color: '#1ABC9C' },
-  'Gastrointestinal':  { emoji: '🧴', color: '#E67E22' },
-  'Hayfever':          { emoji: '🌿', color: '#27AE60' },
-  'Pain Management':   { emoji: '💊', color: '#E74C3C' },
-  'S3 shelves':        { emoji: '🔒', color: '#2C3E50' },
-  'Skin':              { emoji: '🧴', color: '#F39C12' },
-  'Smoking Cessation': { emoji: '🚭', color: '#8E44AD' },
+  'Cold and Flu':      { emoji: '🤧', color: '#140F50' },
+  'ENT':               { emoji: '👂', color: '#140F50' },
+  'Eyes':              { emoji: '👁️',  color: '#140F50' },
+  'Gastrointestinal':  { emoji: '🧴', color: '#140F50' },
+  'Hayfever':          { emoji: '🌿', color: '#140F50' },
+  'Pain Management':   { emoji: '💊', color: '#140F50' },
+  'S3 shelves':        { emoji: '🔒', color: '#836BFF' },
+  'Skin':              { emoji: '🧴', color: '#140F50' },
+  'Smoking Cessation': { emoji: '🚭', color: '#140F50' },
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -153,7 +153,7 @@ function run() {
 
   for (const catName of listDirs(MEDS_DIR).sort()) {
     const catPath = path.join(MEDS_DIR, catName)
-    const meta    = CATEGORY_META[catName] || { emoji: '💊', color: '#95A5A6' }
+    const meta    = CATEGORY_META[catName] || { emoji: '💊', color: '#140F50' }
     const catId   = toKebab(catName)
 
     const firstLevel = listDirs(catPath)

@@ -9,7 +9,7 @@ export const shelves = [
     "shelfName": "Cold and Flu 1",
     "shelfNumber": 1,
     "emoji": "🤧",
-    "color": "#4A90D9"
+    "color": "#140F50"
   },
   {
     "id": "cold-and-flu-2",
@@ -18,7 +18,7 @@ export const shelves = [
     "shelfName": "Cold and Flu 2",
     "shelfNumber": 2,
     "emoji": "🤧",
-    "color": "#4A90D9"
+    "color": "#140F50"
   },
   {
     "id": "ent",
@@ -27,7 +27,7 @@ export const shelves = [
     "shelfName": "ENT",
     "shelfNumber": 1,
     "emoji": "👂",
-    "color": "#9B59B6"
+    "color": "#140F50"
   },
   {
     "id": "eyes",
@@ -36,7 +36,7 @@ export const shelves = [
     "shelfName": "Eyes",
     "shelfNumber": 1,
     "emoji": "👁️",
-    "color": "#1ABC9C"
+    "color": "#140F50"
   },
   {
     "id": "gastrointestinal-1",
@@ -45,7 +45,7 @@ export const shelves = [
     "shelfName": "Gastrointestinal 1",
     "shelfNumber": 1,
     "emoji": "🧴",
-    "color": "#E67E22"
+    "color": "#140F50"
   },
   {
     "id": "gastrointestinal-2",
@@ -54,7 +54,7 @@ export const shelves = [
     "shelfName": "Gastrointestinal 2",
     "shelfNumber": 2,
     "emoji": "🧴",
-    "color": "#E67E22"
+    "color": "#140F50"
   },
   {
     "id": "gastrointestinal-3",
@@ -63,7 +63,7 @@ export const shelves = [
     "shelfName": "Gastrointestinal 3",
     "shelfNumber": 3,
     "emoji": "🧴",
-    "color": "#E67E22"
+    "color": "#140F50"
   },
   {
     "id": "hayfever",
@@ -72,7 +72,7 @@ export const shelves = [
     "shelfName": "Hayfever",
     "shelfNumber": 1,
     "emoji": "🌿",
-    "color": "#27AE60"
+    "color": "#140F50"
   },
   {
     "id": "pain-management-1",
@@ -81,7 +81,7 @@ export const shelves = [
     "shelfName": "Pain Management 1",
     "shelfNumber": 1,
     "emoji": "💊",
-    "color": "#E74C3C"
+    "color": "#140F50"
   },
   {
     "id": "pain-management-2",
@@ -90,7 +90,7 @@ export const shelves = [
     "shelfName": "Pain Management 2",
     "shelfNumber": 2,
     "emoji": "💊",
-    "color": "#E74C3C"
+    "color": "#140F50"
   },
   {
     "id": "fridge",
@@ -99,7 +99,7 @@ export const shelves = [
     "shelfName": "Fridge",
     "shelfNumber": 1,
     "emoji": "🔒",
-    "color": "#2C3E50"
+    "color": "#836BFF"
   },
   {
     "id": "s3-a",
@@ -108,7 +108,7 @@ export const shelves = [
     "shelfName": "S3 - a",
     "shelfNumber": 2,
     "emoji": "🔒",
-    "color": "#2C3E50"
+    "color": "#836BFF"
   },
   {
     "id": "s3-b",
@@ -117,7 +117,7 @@ export const shelves = [
     "shelfName": "S3 - b",
     "shelfNumber": 3,
     "emoji": "🔒",
-    "color": "#2C3E50"
+    "color": "#836BFF"
   },
   {
     "id": "s3-c",
@@ -126,7 +126,7 @@ export const shelves = [
     "shelfName": "S3 - c",
     "shelfNumber": 4,
     "emoji": "🔒",
-    "color": "#2C3E50"
+    "color": "#836BFF"
   },
   {
     "id": "s3-d",
@@ -135,7 +135,7 @@ export const shelves = [
     "shelfName": "S3 - d",
     "shelfNumber": 5,
     "emoji": "🔒",
-    "color": "#2C3E50"
+    "color": "#836BFF"
   },
   {
     "id": "skin-1",
@@ -144,7 +144,7 @@ export const shelves = [
     "shelfName": "Skin 1",
     "shelfNumber": 1,
     "emoji": "🧴",
-    "color": "#F39C12"
+    "color": "#140F50"
   },
   {
     "id": "skin-2",
@@ -153,7 +153,7 @@ export const shelves = [
     "shelfName": "Skin 2",
     "shelfNumber": 2,
     "emoji": "🧴",
-    "color": "#F39C12"
+    "color": "#140F50"
   },
   {
     "id": "smoking-cessation",
@@ -162,7 +162,7 @@ export const shelves = [
     "shelfName": "Smoking Cessation",
     "shelfNumber": 1,
     "emoji": "🚭",
-    "color": "#8E44AD"
+    "color": "#140F50"
   }
 ]
 
@@ -179,7 +179,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -194,7 +194,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -211,7 +211,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -229,7 +229,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -244,7 +244,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -260,7 +260,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -276,7 +276,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -292,7 +292,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -310,7 +310,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -328,7 +328,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -346,7 +346,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -364,7 +364,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -382,7 +382,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -398,7 +398,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -416,7 +416,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -432,7 +432,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -450,7 +450,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -464,7 +464,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -479,7 +479,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -493,7 +493,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -508,7 +508,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -526,7 +526,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 5,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -544,7 +544,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 5,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -562,7 +562,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 5,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -576,7 +576,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 5,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -594,7 +594,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -611,7 +611,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -629,7 +629,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -645,7 +645,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -662,7 +662,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -678,7 +678,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -693,7 +693,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -709,7 +709,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -725,7 +725,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -741,7 +741,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -757,7 +757,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -774,7 +774,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -792,7 +792,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -810,7 +810,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#4A90D9",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -826,7 +826,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -844,7 +844,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -860,7 +860,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -874,7 +874,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -889,7 +889,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -907,7 +907,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -921,7 +921,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -939,7 +939,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#9B59B6",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -954,7 +954,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -972,7 +972,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -988,7 +988,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1006,7 +1006,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1024,7 +1024,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 2,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1042,7 +1042,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 2,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1058,7 +1058,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1074,7 +1074,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1090,7 +1090,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1107,7 +1107,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1124,7 +1124,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1140,7 +1140,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1156,7 +1156,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1172,7 +1172,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1189,7 +1189,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 4,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1205,7 +1205,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1223,7 +1223,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1239,7 +1239,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1257,7 +1257,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#1ABC9C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1273,7 +1273,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1287,7 +1287,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1301,7 +1301,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1317,7 +1317,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1333,7 +1333,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1349,7 +1349,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1366,7 +1366,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1382,7 +1382,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1396,7 +1396,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1410,7 +1410,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1424,7 +1424,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1438,7 +1438,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1456,7 +1456,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1472,7 +1472,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1488,7 +1488,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1506,7 +1506,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1524,7 +1524,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1542,7 +1542,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1560,7 +1560,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1575,7 +1575,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1592,7 +1592,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1608,7 +1608,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1624,7 +1624,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1642,7 +1642,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1658,7 +1658,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1674,7 +1674,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1690,7 +1690,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1706,7 +1706,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1722,7 +1722,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1737,7 +1737,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1753,7 +1753,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1770,7 +1770,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1787,7 +1787,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1801,7 +1801,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1815,7 +1815,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1829,7 +1829,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1845,7 +1845,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1861,7 +1861,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1877,7 +1877,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1893,7 +1893,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1909,7 +1909,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1925,7 +1925,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1941,7 +1941,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1957,7 +1957,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1973,7 +1973,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 5,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -1989,7 +1989,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 6,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2005,7 +2005,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 6,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2021,7 +2021,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 6,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2037,7 +2037,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 6,
-    "bgColor": "#E67E22",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2055,7 +2055,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2073,7 +2073,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2089,7 +2089,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2105,7 +2105,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2122,7 +2122,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2136,7 +2136,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2152,7 +2152,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2168,7 +2168,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2184,7 +2184,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2200,7 +2200,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2216,7 +2216,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2231,7 +2231,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2245,7 +2245,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2261,7 +2261,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2275,7 +2275,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2291,7 +2291,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2309,7 +2309,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2325,7 +2325,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2341,7 +2341,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2354,7 +2354,7 @@ export const products = [
       "front.jpg"
     ],
     "row": 4,
-    "bgColor": "#27AE60",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2369,7 +2369,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2387,7 +2387,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2404,7 +2404,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2420,7 +2420,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2438,7 +2438,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2456,7 +2456,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2473,7 +2473,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2491,7 +2491,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2509,7 +2509,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2524,7 +2524,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2539,7 +2539,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2557,7 +2557,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2574,7 +2574,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2590,7 +2590,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2608,7 +2608,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2625,7 +2625,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2642,7 +2642,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2656,7 +2656,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2670,7 +2670,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2684,7 +2684,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2699,7 +2699,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2713,7 +2713,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2731,7 +2731,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2749,7 +2749,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2766,7 +2766,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2784,7 +2784,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2802,7 +2802,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2820,7 +2820,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2833,7 +2833,7 @@ export const products = [
       "front.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2849,7 +2849,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2865,7 +2865,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2883,7 +2883,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 5,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2901,7 +2901,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 5,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2919,7 +2919,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 5,
-    "bgColor": "#E74C3C",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -2935,7 +2935,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": null,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -2952,7 +2952,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": null,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -2969,7 +2969,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -2984,7 +2984,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -2998,7 +2998,7 @@ export const products = [
       "view_1.png"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3014,7 +3014,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3028,7 +3028,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3044,7 +3044,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3060,7 +3060,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3075,7 +3075,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3091,7 +3091,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3107,7 +3107,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3123,7 +3123,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3139,7 +3139,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3157,7 +3157,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3172,7 +3172,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3190,7 +3190,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3206,7 +3206,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3222,7 +3222,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3236,7 +3236,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 5,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3250,7 +3250,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3268,7 +3268,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3283,7 +3283,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3300,7 +3300,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3314,7 +3314,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3331,7 +3331,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3344,7 +3344,7 @@ export const products = [
       "front.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3359,7 +3359,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3373,7 +3373,7 @@ export const products = [
       "view_1.png"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3389,7 +3389,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3405,7 +3405,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3419,7 +3419,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3436,7 +3436,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3454,7 +3454,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3470,7 +3470,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3486,7 +3486,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3503,7 +3503,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 5,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3517,7 +3517,7 @@ export const products = [
       "view_1.png"
     ],
     "row": 5,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3532,7 +3532,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 5,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3548,7 +3548,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3564,7 +3564,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3580,7 +3580,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3596,7 +3596,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3612,7 +3612,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3628,7 +3628,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3644,7 +3644,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3660,7 +3660,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3678,7 +3678,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3694,7 +3694,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3710,7 +3710,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3728,7 +3728,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3746,7 +3746,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3761,7 +3761,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3777,7 +3777,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3792,7 +3792,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3808,7 +3808,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3825,7 +3825,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3841,7 +3841,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3858,7 +3858,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3874,7 +3874,7 @@ export const products = [
       "view_3.png"
     ],
     "row": 3,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3890,7 +3890,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3904,7 +3904,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3918,7 +3918,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3934,7 +3934,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#2C3E50",
+    "bgColor": "#836BFF",
     "color": "#FFFFFF"
   },
   {
@@ -3950,7 +3950,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -3966,7 +3966,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -3982,7 +3982,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -3998,7 +3998,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4016,7 +4016,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4032,7 +4032,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4046,7 +4046,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4062,7 +4062,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4078,7 +4078,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4094,7 +4094,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4110,7 +4110,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4126,7 +4126,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4142,7 +4142,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4156,7 +4156,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4172,7 +4172,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4186,7 +4186,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4204,7 +4204,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4218,7 +4218,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4235,7 +4235,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4250,7 +4250,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4266,7 +4266,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4282,7 +4282,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4298,7 +4298,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4314,7 +4314,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4330,7 +4330,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4348,7 +4348,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4361,7 +4361,7 @@ export const products = [
       "front.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4375,7 +4375,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4391,7 +4391,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4405,7 +4405,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4421,7 +4421,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4435,7 +4435,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4451,7 +4451,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 3,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4466,7 +4466,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4482,7 +4482,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4500,7 +4500,7 @@ export const products = [
       "view_5.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4516,7 +4516,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4530,7 +4530,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 4,
-    "bgColor": "#F39C12",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4547,7 +4547,7 @@ export const products = [
       "view_4.jpg"
     ],
     "row": 1,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4563,7 +4563,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 1,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4579,7 +4579,7 @@ export const products = [
       "view_3.jpg"
     ],
     "row": 1,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4593,7 +4593,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 1,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4607,7 +4607,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4621,7 +4621,7 @@ export const products = [
       "view_1.jpg"
     ],
     "row": 2,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4637,7 +4637,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4653,7 +4653,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4669,7 +4669,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 3,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4685,7 +4685,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4701,7 +4701,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   },
   {
@@ -4717,7 +4717,7 @@ export const products = [
       "view_2.jpg"
     ],
     "row": 4,
-    "bgColor": "#8E44AD",
+    "bgColor": "#140F50",
     "color": "#FFFFFF"
   }
 ]

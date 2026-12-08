@@ -13,8 +13,8 @@ export const demoModule = {
     selectedShelfIds: ['cold-flu-1', 'hayfever'],
   },
   shelves: [
-    { id: 'cold-flu-1', label: 'Cold & Flu', shelfNumber: 1, emoji: '🤧', color: '#4A90D9' },
-    { id: 'hayfever',   label: 'Hayfever',   shelfNumber: 1, emoji: '🌿', color: '#27AE60' },
+    { id: 'cold-flu-1', label: 'Cold & Flu', shelfNumber: 1, emoji: '🤧', color: '#140F50' },
+    { id: 'hayfever',   label: 'Hayfever',   shelfNumber: 1, emoji: '🌿', color: '#140F50' },
   ],
   products: [
     // Cold & Flu Shelf 1 — selected subset
@@ -25,7 +25,7 @@ export const demoModule = {
       category: 'cold-flu-1',
       activeIngredient: '',
       color: '#FFFFFF',
-      bgColor: '#4A90D9',
+      bgColor: '#140F50',
     },
     {
       id: 'otrivin-adult',
@@ -34,7 +34,7 @@ export const demoModule = {
       category: 'cold-flu-1',
       activeIngredient: '',
       color: '#FFFFFF',
-      bgColor: '#4A90D9',
+      bgColor: '#140F50',
     },
     {
       id: 'demazin',
@@ -43,7 +43,7 @@ export const demoModule = {
       category: 'cold-flu-1',
       activeIngredient: '',
       color: '#FFFFFF',
-      bgColor: '#4A90D9',
+      bgColor: '#140F50',
     },
 
     // Hayfever Shelf 1 — selected subset
@@ -54,7 +54,7 @@ export const demoModule = {
       category: 'hayfever',
       activeIngredient: '',
       color: '#FFFFFF',
-      bgColor: '#27AE60',
+      bgColor: '#140F50',
     },
     {
       id: 'rhinocort',
@@ -63,7 +63,7 @@ export const demoModule = {
       category: 'hayfever',
       activeIngredient: '',
       color: '#FFFFFF',
-      bgColor: '#27AE60',
+      bgColor: '#140F50',
     },
     {
       id: 'nasonex',
@@ -72,7 +72,7 @@ export const demoModule = {
       category: 'hayfever',
       activeIngredient: '',
       color: '#FFFFFF',
-      bgColor: '#27AE60',
+      bgColor: '#140F50',
     },
   ],
 
