@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/mockup-a1-a2.html"
+        ],
+        "createdAt": "2026-12-08T07:46:42.727Z",
+        "reason": "controller: reference mockup in docs/, not shipped UI"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "docs/superpowers/specs/assets/mockup-a1-a2.html"
+        ],
+        "createdAt": "2026-12-08T07:46:42.801Z",
+        "reason": "controller: reference mockup in docs/, not shipped UI"
+      }
+    ]
+  }
+}
