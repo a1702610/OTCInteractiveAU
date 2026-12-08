@@ -11,15 +11,7 @@ describe('calculateGrade colours', () => {
     const c = g.color.toLowerCase()
     expect(ALLOWED).toContain(c)
     expect(BANNED).not.toContain(c)
-    if (!g.outline) {
-      // Purple (Credit) is 3.81:1 with white text, so allow Dark Blue text as the AA-passing alternative.
-      const best = Math.max(contrastRatio('#FFFFFF', g.color), contrastRatio('#140F50', g.color))
-      expect(best).toBeGreaterThanOrEqual(4.5)
-    }
-  })
-  it.each([95, 80, 55, 10])('pct %i passes AA with white text (non-outline)', pct => {
-    const g = calculateGrade(pct)
-    if (!g.outline) expect(contrastRatio('#FFFFFF', g.color)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio(g.textColor, g.color)).toBeGreaterThanOrEqual(4.5)
   })
   it('Pass is outlined', () => {
     expect(calculateGrade(55).outline).toBe(true)
