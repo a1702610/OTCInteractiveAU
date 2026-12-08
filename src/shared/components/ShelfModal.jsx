@@ -71,7 +71,7 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
             {isMulti ? (
               <>
                 <h2 id={titleId} style={{ margin: '0 0 4px', fontFamily: tokens.fontHeadline, fontSize: 26, lineHeight: 1.15, color: tokens.text, fontWeight: 700 }}>
-                  All Products
+                  All products
                 </h2>
                 <p style={{ margin: '0 0 20px', fontFamily: tokens.fontBody, fontSize: 12, color: tokens.textMuted }}>
                   {mode === 'select' ? 'Click a product to select it' : 'Click a product to zoom'}

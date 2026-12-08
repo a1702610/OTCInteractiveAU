@@ -240,7 +240,7 @@ export function Step4_Export() {
         <div style={{ ...card, maxWidth: 600, margin: '0 auto', padding: 32 }}>
           <div style={{ textAlign: 'center', marginBottom: 24 }}>
             <CheckCircle2 size={44} color={tokens.correct} aria-hidden="true" />
-            <h2 style={{ color: tokens.text, margin: '8px 0', fontSize: 30 }}>Module exported</h2>
+            <h1 style={{ color: tokens.text, margin: '8px 0', fontSize: 30 }}>Module exported</h1>
             <p style={{ color: tokens.textMuted, fontSize: 14 }}>
               {IMAGE_CDN_BASE
                 ? `${success.imagesIncluded} product image${success.imagesIncluded !== 1 ? 's' : ''} linked via CDN`
@@ -281,7 +281,7 @@ export function Step4_Export() {
     <div style={{ minHeight: '60vh' }}>
       <div style={stepBar}>
         <Button variant="secondary" size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 3 })}>← Preview</Button>
-        <h2 style={stepTitle}>Export module</h2>
+        <h1 style={stepTitle}>Export module</h1>
       </div>
 
       <div style={{ maxWidth: 600, margin: '0 auto', padding: '32px 24px' }}>

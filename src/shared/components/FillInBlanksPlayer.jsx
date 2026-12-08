@@ -1,6 +1,7 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ScoreFloat } from './ScoreFloat.jsx'
+import { Check, X } from 'lucide-react'
 import { tokens } from '../theme.js'
 
 function parseSentence(sentence) {
@@ -70,6 +71,11 @@ export function FillInBlanksPlayer({ question, onAnswer, answered }) {
                   verticalAlign: 'middle',
                 }}
               />
+            )}
+            {i < blankCount && answered && (
+              answered.results?.[i]
+                ? <Check size={16} aria-hidden="true" style={{ color: tokens.correct, flexShrink: 0 }} />
+                : <X size={16} aria-hidden="true" style={{ color: tokens.incorrect, flexShrink: 0 }} />
             )}
           </React.Fragment>
         ))}

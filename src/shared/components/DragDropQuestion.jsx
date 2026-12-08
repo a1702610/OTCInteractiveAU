@@ -5,17 +5,8 @@ import { ScoreFloat } from './ScoreFloat.jsx'
 import { ProductModal } from './ProductModal.jsx'
 import { Check, X, ZoomIn } from 'lucide-react'
 import { tokens } from '../theme.js'
-import { contrastRatio } from '../brand.js'
+import { ddCategoryColor, ddHeaderText } from '../brand.js'
 import '../ui.css'
-
-// Category colours are author-chosen data: pick whichever of white or Dark Blue reads better.
-function readableOn(bg) {
-  try {
-    return contrastRatio(tokens.white, bg) >= contrastRatio(tokens.darkBlue, bg) ? tokens.white : tokens.darkBlue
-  } catch {
-    return tokens.darkBlue
-  }
-}
 
 const TRAY = 'unplaced'
 
@@ -179,7 +170,8 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
         {question.categories.map((cat) => {
           const placedHere = draggableProducts.filter((p) => placements[p.id] === cat.id)
           const isOver = dragOverZone === cat.id
-          const catColor = cat.color || tokens.darkBlue
+          const catColor = ddCategoryColor(cat)
+          const headText = ddHeaderText(catColor)
           const label = cat.label || '(unnamed)'
           return (
             <div
@@ -207,7 +199,7 @@ export function DragDropQuestion({ question, products, onSubmit, submitted }) {
                   borderRadius: `${tokens.radius}px ${tokens.radius}px 0 0`,
                   padding: '8px 14px',
                   fontFamily: tokens.fontHeadline,
-                  fontWeight: 700, fontSize: 18, color: readableOn(catColor),
+                  fontWeight: 700, fontSize: headText.large ? 19 : 18, color: headText.color,
                   cursor: submitted ? 'default' : (selectedId ? 'pointer' : 'default'),
                 }}
               >
@@ -334,7 +326,6 @@ function DragCard({ product, dragging, selected, submitted, result, onSelect, on
           productId={product.id}
           side="front"
           alt=""
-          sizes="76px"
           style={{ width: 76, height: 76, borderRadius: tokens.radius }}
         />
         <span style={{
@@ -365,6 +356,23 @@ function DragCard({ product, dragging, selected, submitted, result, onSelect, on
       >
         <ZoomIn size={14} aria-hidden="true" />
       </button>
+
+      {/* Result badge so correct/incorrect is not colour alone (the aria-label already says it) */}
+      {submitted && result && typeof result.correct === 'boolean' && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute', bottom: 4, left: 4,
+            width: 16, height: 16, borderRadius: '50%',
+            background: result.correct ? tokens.correct : tokens.incorrect,
+            color: tokens.white,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            pointerEvents: 'none',
+          }}
+        >
+          {result.correct ? <Check size={12} strokeWidth={3} /> : <X size={12} strokeWidth={3} />}
+        </span>
+      )}
     </div>
   )
 }

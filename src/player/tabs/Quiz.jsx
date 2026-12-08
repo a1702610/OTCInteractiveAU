@@ -158,7 +158,7 @@ export function Quiz({ onMoveToDragDrop }) {
                 >
                   <div style={{ flex: '1 1 120px', minWidth: 0 }}>
                     <div style={{ fontWeight: 700, color: tokens.darkBlue, fontSize: 14, lineHeight: 1.2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.label}</div>
-                    <div style={{ fontSize: 12, color: tokens.textMuted }}>{count} products</div>
+                    <div style={{ fontSize: 12, color: tokens.textMuted }}>{count} {count === 1 ? 'product' : 'products'}</div>
                   </div>
                   <button
                     type="button"

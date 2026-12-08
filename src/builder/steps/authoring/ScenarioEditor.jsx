@@ -99,7 +99,8 @@ export function ScenarioEditor({ scenario, onUpdate, onDelete }) {
         <div style={{ padding: 16 }}>
           {/* Avatar picker */}
           <div style={{ marginBottom: 16 }}>
-            <p style={{ ...labelStyle, margin: '0 0 8px' }}>Patient avatar</p>
+            <p style={{ ...labelStyle, margin: '0 0 2px' }}>Patient avatar</p>
+            <p style={{ margin: '0 0 8px', fontSize: 13, color: tokens.textMuted }}>Stored with the module; not shown to students</p>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {AVATAR_OPTIONS.map(({ value, label }) => {
                 const selected = scenario.patient?.avatarEmoji === value

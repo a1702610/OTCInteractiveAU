@@ -29,7 +29,7 @@ export function getImageUrl(productId, side = 'front') {
 // Component that renders a product image with a styled fallback placeholder.
 // Packshots load lazily by default; pass loading="eager" for the one image a
 // view is about (the ProductModal main image).
-export function ImageWithFallback({ productId, side = 'front', alt, style = {}, onLoad, loading = 'lazy', sizes }) {
+export function ImageWithFallback({ productId, side = 'front', alt, style = {}, onLoad, loading = 'lazy' }) {
   const [failed, setFailed] = React.useState(false)
   const src = getImageUrl(productId, side)
 
@@ -70,7 +70,6 @@ export function ImageWithFallback({ productId, side = 'front', alt, style = {}, 
       onLoad={onLoad}
       loading={loading}
       decoding="async"
-      sizes={sizes || (typeof style.width === 'number' ? `${style.width}px` : '(max-width: 600px) 100vw, 560px')}
       style={{ objectFit: 'contain', borderRadius: 8, ...style }}
     />
   )

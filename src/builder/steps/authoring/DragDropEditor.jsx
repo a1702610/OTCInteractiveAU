@@ -1,6 +1,7 @@
 ﻿import React from 'react'
 import { Trash2, Plus, Move } from 'lucide-react'
 import { tokens } from '../../../shared/theme.js'
+import { ddCategoryColor } from '../../../shared/brand.js'
 import { Button, IconButton, TypeChip } from '../../ui.jsx'
 import { card, field, fieldSm, label as labelStyle } from '../../uiStyles.js'
 
@@ -85,14 +86,14 @@ export function DragDropEditor({ question, onUpdate, onDelete, allProducts = [] 
         <div key={cat.id} style={{ display: 'flex', gap: 8, marginBottom: 8, alignItems: 'center', flexWrap: 'wrap' }}>
           <input
             type="color"
-            value={cat.color}
+            value={ddCategoryColor(cat)}
             onChange={(e) => updateCategory(cat.id, { color: e.target.value })}
             style={{ width: 32, height: 32, padding: 0, border: `1px solid ${tokens.darkBlue}`, borderRadius: tokens.radius, cursor: 'pointer', background: tokens.white }}
             aria-label="Category colour"
           />
           <div role="group" aria-label="Brand colour swatches" style={{ display: 'flex', gap: 8 }}>
             {SWATCHES.map((sw) => {
-              const selected = (cat.color || '').toLowerCase() === sw.value.toLowerCase()
+              const selected = ddCategoryColor(cat).toLowerCase() === sw.value.toLowerCase()
               return (
                 <button
                   key={sw.value}

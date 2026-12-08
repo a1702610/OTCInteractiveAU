@@ -8,7 +8,7 @@ import { Step1_Setup } from './steps/Step1_Setup.jsx'
 import { Step2_Authoring } from './steps/Step2_Authoring.jsx'
 import { Step3_Preview } from './steps/Step3_Preview.jsx'
 import { Step4_Export } from './steps/Step4_Export.jsx'
-import { useMediaQuery } from './useMediaQuery.js'
+import { useMediaQuery } from '../shared/hooks.js'
 
 const STEPS = [Step0_Home, Step1_Setup, Step2_Authoring, Step3_Preview, Step4_Export]
 

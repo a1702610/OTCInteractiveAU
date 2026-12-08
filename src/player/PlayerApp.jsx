@@ -52,8 +52,8 @@ function PlayerInner({ isPreviewMode }) {
   const panelProps = (id) => (showTabs && visibleTabs.some((t) => t.id === id)
     ? { id: panelId(id), role: 'tabpanel', 'aria-labelledby': tabId(id) }
     : {})
-  // Inside the builder preview the host page already owns the h1
-  const Heading = isPreviewMode ? 'h2' : 'h1'
+  // The module heading is the page h1 (the builder preview page has no other h1)
+  const Heading = 'h1'
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'transparent' }}>

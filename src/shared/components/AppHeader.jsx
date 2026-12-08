@@ -2,6 +2,16 @@ import React from 'react'
 import logoDark from '../assets/brand/logo-dark.png'
 import { tokens } from '../theme.js'
 
+// Mounted header elements, oldest first. Builder + embedded player (Step 3) can overlap
+// briefly, and the surviving header must keep --app-header-h published.
+const mountedHeaders = []
+
+function publishHeight(root) {
+  const el = mountedHeaders[mountedHeaders.length - 1]
+  if (el) root.style.setProperty('--app-header-h', `${el.getBoundingClientRect().height}px`)
+  else root.style.removeProperty('--app-header-h')
+}
+
 export function AppHeader({ appName, subtitle, right }) {
   const ref = React.useRef(null)
 
@@ -10,13 +20,16 @@ export function AppHeader({ appName, subtitle, right }) {
     const el = ref.current
     if (!el) return undefined
     const root = document.documentElement
-    const update = () => root.style.setProperty('--app-header-h', `${el.getBoundingClientRect().height}px`)
+    mountedHeaders.push(el)
+    const update = () => publishHeight(root)
     update()
     const ro = new ResizeObserver(update)
     ro.observe(el)
     return () => {
       ro.disconnect()
-      root.style.removeProperty('--app-header-h')
+      const i = mountedHeaders.indexOf(el)
+      if (i !== -1) mountedHeaders.splice(i, 1)
+      publishHeight(root)
     }
   }, [])
 

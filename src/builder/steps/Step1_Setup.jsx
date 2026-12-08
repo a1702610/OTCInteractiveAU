@@ -40,7 +40,7 @@ export function Step1_Setup() {
         position: 'sticky', top: 'var(--app-header-h, 73px)', zIndex: 10,
       }}>
         <Button variant="secondary" size="sm" onClick={handleBack}>← Back</Button>
-        <h2 style={stepTitle}>Module setup</h2>
+        <h1 style={stepTitle}>Module setup</h1>
         <span style={{ marginLeft: 'auto', color: tokens.textMuted, fontSize: 14 }}>Step 1 of 4</span>
       </div>
 

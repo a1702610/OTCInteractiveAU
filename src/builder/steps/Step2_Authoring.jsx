@@ -5,7 +5,7 @@ import { tokens } from '../../shared/theme.js'
 import { shelfAccent } from '../../shared/brand.js'
 import { Button, Warning } from '../ui.jsx'
 import { stepBar, stepTitle } from '../uiStyles.js'
-import { useMediaQuery } from '../useMediaQuery.js'
+import { useMediaQuery } from '../../shared/hooks.js'
 import { shelves as allShelves, getProductsByShelf, products as allProducts } from '../../data/products.js'
 import { ScenarioEditor } from './authoring/ScenarioEditor.jsx'
 import { QuizEditor } from './authoring/QuizEditor.jsx'
@@ -51,7 +51,7 @@ function addScenario() {
       {/* Step bar */}
       <div style={stepBar}>
         <Button variant="secondary" size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 1 })}>← Setup</Button>
-        <h2 style={stepTitle}>Question authoring</h2>
+        <h1 style={stepTitle}>Question authoring</h1>
         <Button size="sm" onClick={() => dispatch({ type: 'SET_STEP', step: 3 })} style={{ marginLeft: 'auto' }}>
           Preview →
         </Button>
@@ -192,11 +192,11 @@ function addScenario() {
                 <QuizEditor shelfId={activeShelfId} />
               )}
 
-              {/* Drag & Drop panel */}
+              {/* Drag & drop panel */}
               {activePanel === 'dragdrop' && (
                 <div>
                   <p style={{ fontSize: 13, color: tokens.textMuted, margin: '0 0 12px' }}>
-                    Drag & Drop questions use products from <strong style={{ color: tokens.text }}>all selected shelves</strong>.
+                    Drag & drop questions use products from <strong style={{ color: tokens.text }}>all selected shelves</strong>.
                   </p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 12 }}>
                     {dragDropQuestions.map((q) => (
@@ -206,7 +206,7 @@ function addScenario() {
                         allProducts={allSelectedProducts}
                         onUpdate={(updates) => dispatch({ type: 'UPDATE_QUIZ_QUESTION', id: q.id, updates })}
                         onDelete={() => {
-                          if (window.confirm('Delete this Drag & Drop question?')) {
+                          if (window.confirm('Delete this drag & drop question?')) {
                             dispatch({ type: 'DELETE_QUIZ_QUESTION', id: q.id })
                           }
                         }}
@@ -214,7 +214,7 @@ function addScenario() {
                     ))}
                   </div>
                   {dragDropQuestions.length === 0 && (
-                    <p style={{ color: tokens.textMuted, fontSize: 13, margin: '0 0 12px' }}>No Drag & Drop questions yet.</p>
+                    <p style={{ color: tokens.textMuted, fontSize: 13, margin: '0 0 12px' }}>No drag & drop questions yet.</p>
                   )}
                   <Button
                     variant="secondary"

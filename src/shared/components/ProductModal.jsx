@@ -198,7 +198,6 @@ export function ProductModal({ product, onClose }) {
                 side={side}
                 alt={`${product.name} ${side}`}
                 loading="eager"
-                sizes="(max-width: 600px) 100vw, 504px"
                 style={{ width: '100%', height: '60vh', borderRadius: 0, mixBlendMode: 'normal' }}
                 onLoad={(e) => setNaturalSize({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
               />

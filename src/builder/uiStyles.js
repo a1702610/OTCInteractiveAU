@@ -33,7 +33,6 @@ export const card = {
   boxShadow: tokens.plankShadow,
 }
 
-export const errorText = { color: tokens.incorrect }
 
 // Page-level step bar (below the AppHeader).
 export const stepBar = {
