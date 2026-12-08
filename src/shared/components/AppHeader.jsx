@@ -2,11 +2,27 @@ import React from 'react'
 import logoDark from '../assets/brand/logo-dark.png'
 import { tokens } from '../theme.js'
 
-export const HEADER_HEIGHT = 73 // 48px logo + 2 x 12px padding + 1px border
-
 export function AppHeader({ appName, subtitle, right }) {
+  const ref = React.useRef(null)
+
+  // Publish the rendered height so sticky bars below can sit under the header.
+  React.useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    const root = document.documentElement
+    const update = () => root.style.setProperty('--app-header-h', `${el.getBoundingClientRect().height}px`)
+    update()
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => {
+      ro.disconnect()
+      root.style.removeProperty('--app-header-h')
+    }
+  }, [])
+
   return (
     <header
+      ref={ref}
       style={{
         background: tokens.white,
         borderBottom: `1px solid ${tokens.border}`,

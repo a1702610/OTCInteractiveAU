@@ -1,7 +1,6 @@
 ﻿import React from 'react'
 import { motion } from 'framer-motion'
 import { shelves } from '../../data/products.js'
-import { HEADER_HEIGHT } from '../../shared/components/AppHeader.jsx'
 import { useBuilder } from '../BuilderContext.jsx'
 
 // Group shelves by category label
@@ -34,7 +33,7 @@ export function Step1_Setup() {
         background: 'rgba(20,15,80,0.96)',
         borderBottom: '1px solid rgba(131,107,255,0.15)',
         padding: '16px 24px', display: 'flex', alignItems: 'center', gap: 16,
-        position: 'sticky', top: HEADER_HEIGHT, zIndex: 10, backdropFilter: 'blur(20px)',
+        position: 'sticky', top: 'var(--app-header-h, 73px)', zIndex: 10, backdropFilter: 'blur(20px)',
       }}>
         <button
           onClick={handleBack}
