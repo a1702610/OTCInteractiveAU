@@ -15,14 +15,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@google/genai": "^1.48.0",
     "framer-motion": "^12.38.0",
     "jszip": "^3.10.1",
     "lucide-react": "^0.577.0",
-    "pdfjs-dist": "^5.6.205",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "reactflow": "^11.11.4"
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",

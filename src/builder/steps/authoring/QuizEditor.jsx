@@ -41,6 +41,7 @@ export function QuizEditor({ shelfId }) {
   }, [addMenuOpen])
 
   function onMenuKeyDown(e) {
+    if (e.key === 'Tab') { setAddMenuOpen(false); return }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return
     e.preventDefault()
     const items = Array.from(menuWrapRef.current.querySelectorAll('[role="menuitem"]'))
@@ -99,7 +100,11 @@ export function QuizEditor({ shelfId }) {
       )}
 
       {/* Add question dropdown */}
-      <div ref={menuWrapRef} style={{ position: 'relative' }}>
+      <div
+        ref={menuWrapRef}
+        style={{ position: 'relative' }}
+        onBlur={(e) => { if (addMenuOpen && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setAddMenuOpen(false) }}
+      >
         <Button ref={triggerRef} variant="secondary" onClick={() => setAddMenuOpen(!addMenuOpen)} aria-expanded={addMenuOpen} aria-haspopup="menu">
           <Plus size={15} aria-hidden="true" /> Add question <ChevronDown size={14} aria-hidden="true" />
         </Button>

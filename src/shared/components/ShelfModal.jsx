@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { ShelfDisplay } from './ShelfDisplay.jsx'
 import { tokens } from '../theme.js'
 import { useDialog } from '../hooks.js'
+import { btnPrimary } from './resultStyles.js'
 import '../ui.css'
 
 // Supports two modes:
@@ -117,16 +118,14 @@ export function ShelfModal({ shelf, shelves, products, allProducts, mode = 'brow
                   className="otc-focus"
                   onClick={onConfirm}
                   disabled={!selectedProductId}
-                  style={{
-                    background: selectedProductId ? tokens.brightBlue : tokens.pageBg,
-                    color: selectedProductId ? tokens.white : tokens.textMuted,
-                    border: 'none', borderRadius: tokens.radius, fontFamily: tokens.fontBody, padding: '13px 40px',
-                    fontWeight: 700, fontSize: 15,
-                    cursor: selectedProductId ? 'pointer' : 'not-allowed',
-                    transition: 'background 0.2s, color 0.2s',
+                  onMouseEnter={(e) => { if (selectedProductId) e.currentTarget.style.background = tokens.brightBlue }}
+                  onMouseLeave={(e) => { e.currentTarget.style.background = selectedProductId ? tokens.darkBlue : tokens.pageBg }}
+                  style={selectedProductId ? { ...btnPrimary, padding: '13px 40px' } : {
+                    ...btnPrimary, padding: '13px 40px', background: tokens.pageBg, color: tokens.textMuted,
+                    borderColor: tokens.border, cursor: 'not-allowed',
                   }}
                 >
-                  {selectedProductId ? 'Confirm Selection →' : 'Select a product first'}
+                  {selectedProductId ? 'Confirm selection' : 'Select a product first'}
                 </button>
               </div>
             )}

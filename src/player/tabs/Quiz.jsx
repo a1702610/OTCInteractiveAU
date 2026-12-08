@@ -138,7 +138,7 @@ export function Quiz({ onMoveToDragDrop }) {
       {/* Reference shelves — always shown, student can browse any shelf */}
       {moduleData.shelves.length > 0 && (
         <div style={{ marginTop: 28, paddingTop: 20, borderTop: `1px solid ${tokens.border}` }}>
-          <p style={{ fontSize: 12, fontWeight: 700, color: tokens.textMuted, textTransform: 'uppercase', letterSpacing: '0.06em', margin: '0 0 12px' }}>
+          <p style={{ fontFamily: tokens.fontHeadline, fontSize: 16, fontWeight: 500, color: tokens.darkBlue, margin: '0 0 12px' }}>
             Reference shelves
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: 10 }}>

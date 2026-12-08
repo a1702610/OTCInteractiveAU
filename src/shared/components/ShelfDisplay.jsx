@@ -74,7 +74,7 @@ export function ShelfDisplay({ shelf, products, mode = 'browse', selectedProduct
           {shelf.label}{shelf.shelfNumber > 1 ? ` · Bay ${shelf.shelfNumber}` : ''}
         </h3>
         <small style={{ fontFamily: tokens.fontBody, fontSize: 12, color: tokens.textMuted, flexShrink: 0 }}>
-          {products.length} products
+          {products.length} {products.length === 1 ? 'product' : 'products'}
         </small>
       </div>
 

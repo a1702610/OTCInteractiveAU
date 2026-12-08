@@ -63,7 +63,7 @@ function PlayerInner({ isPreviewMode }) {
         right={
           <>
             {isDemoMode && (
-              <span style={{ fontSize: 12, color: tokens.textMuted, fontFamily: tokens.fontBody }}>Demo Mode</span>
+              <span style={{ fontSize: 12, color: tokens.textMuted, fontFamily: tokens.fontBody }}>Demo mode</span>
             )}
             {isPreviewMode && (
               <span style={{ fontSize: 12, color: tokens.darkBlue, fontWeight: 700, fontFamily: tokens.fontBody }}>Preview</span>
@@ -82,7 +82,7 @@ function PlayerInner({ isPreviewMode }) {
                 transition={{ duration: 0.3 }}
               >
                 <Star size={14} fill={tokens.purple} color={tokens.purple} />
-                {score} pts
+                {score} {Math.abs(score) === 1 ? 'pt' : 'pts'}
               </motion.div>
             </div>
           </>

@@ -237,7 +237,7 @@ export function Scenarios({ onNavigateToQuiz }) {
           {/* Follow-up MCQ */}
           {phase === 'followup' && scenario.followUpQuestion && (
             <div style={{ background: tokens.white, border: `1px solid ${tokens.border}`, borderRadius: tokens.radius, padding: 16, marginBottom: 16 }}>
-              <p style={{ fontSize: 12, fontWeight: 700, color: tokens.darkBlue, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>Follow-up question</p>
+              <p style={{ fontFamily: tokens.fontHeadline, fontSize: 16, fontWeight: 500, color: tokens.darkBlue, marginBottom: 8 }}>Follow-up question</p>
               <QuizEngine
                 question={{ ...scenario.followUpQuestion, type: 'mcq' }}
                 onAnswer={followupAnswered ? undefined : handleFollowupAnswer}

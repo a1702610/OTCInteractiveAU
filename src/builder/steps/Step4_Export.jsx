@@ -3,7 +3,7 @@ import { Download, CheckCircle2, AlertTriangle, AlertCircle, Check } from 'lucid
 import { collectAssets } from '../services/exportAssets.js'
 import { useBuilder } from '../BuilderContext.jsx'
 import { tokens } from '../../shared/theme.js'
-import { Button, Warning } from '../ui.jsx'
+import { Button } from '../ui.jsx'
 import { card, stepBar, stepTitle } from '../uiStyles.js'
 import { shelves as allShelves, products as allProducts } from '../../data/products.js'
 
@@ -303,9 +303,9 @@ export function Step4_Export() {
               ? <><CheckCircle2 size={20} color={tokens.correct} aria-hidden="true" /> Ready to export</>
               : <><AlertTriangle size={20} color={tokens.incorrect} aria-hidden="true" /> {validationErrors.length} issue{validationErrors.length > 1 ? 's' : ''} to fix</>}
           </h3>
-          {validationErrors.length > 0 && groupIssues(validationErrors).map((g) => (
-            <section key={g.group} aria-label={g.group} style={{ marginBottom: 14 }}>
-              <h4 style={{ margin: '0 0 6px', fontFamily: tokens.fontHeadline, fontSize: 18, color: tokens.darkBlue }}>{g.group}</h4>
+          {validationErrors.length > 0 && groupIssues(validationErrors).map((g, gi) => (
+            <section key={g.group} aria-labelledby={`issues-${gi}`} style={{ marginBottom: 14 }}>
+              <h4 id={`issues-${gi}`} style={{ margin: '0 0 6px', fontFamily: tokens.fontHeadline, fontSize: 18, color: tokens.darkBlue }}>{g.group}</h4>
               <ul style={{ margin: 0, padding: 0, listStyle: 'none' }}>
                 {g.items.map((text, i) => (
                   <li key={i} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', color: tokens.darkBlue, fontSize: 14, marginBottom: 6 }}>
@@ -367,9 +367,12 @@ export function Step4_Export() {
         </Button>
 
         {exportError && (
-          <Warning style={{ marginTop: 12 }}>
-            <span style={{ color: tokens.incorrect, fontWeight: 700 }}>Export failed:</span> {exportError}
-          </Warning>
+          <div role="alert" style={{ ...card, borderColor: tokens.incorrect, padding: 16, marginTop: 12 }}>
+            <p style={{ margin: 0, color: tokens.incorrect, fontWeight: 700, fontSize: 15, display: 'flex', alignItems: 'center', gap: 8 }}>
+              <AlertTriangle size={18} aria-hidden="true" /> Export failed
+            </p>
+            <p style={{ margin: '6px 0 0', color: tokens.incorrect, fontSize: 14 }}>{exportError}</p>
+          </div>
         )}
       </div>
     </div>
