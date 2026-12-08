@@ -20,6 +20,9 @@ function autoExportPlugin() {
         '.woff2': 'font/woff2',
         '.woff':  'font/woff',
         '.ttf':   'font/ttf',
+        '.png':   'image/png',
+        '.jpg':   'image/jpeg',
+        '.svg':   'image/svg+xml',
       }
 
       // Serve built assets from dist/ (manifest + JS/CSS chunks + built index.html)
@@ -32,7 +35,7 @@ function autoExportPlugin() {
 
         if (fromDist) {
           const distRelPath = req.url === '/dist-index.html' ? '/index.html'
-            : req.url === '/vite-manifest.json' ? '/.vite/manifest.json'
+            : req.url === '/vite-manifest.json' ? '/vite-manifest.json'
             : req.url
           const filePath = join(__dirname, 'dist', distRelPath)
           if (existsSync(filePath)) {
