@@ -21,6 +21,16 @@ function ShelvesApp() {
   )
 }
 
+// Installable: register the shelves-only service worker in production builds.
+// Scope './shelves' means it controls shelves.html and nothing else.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./shelves-sw.js', { scope: './shelves' }).catch(() => {
+      // Not fatal: the page still works online without the worker.
+    })
+  })
+}
+
 createRoot(document.getElementById('root')).render(
   <MotionConfig reducedMotion="user">
     <ShelvesApp />
