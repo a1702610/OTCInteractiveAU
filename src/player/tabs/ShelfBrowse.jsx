@@ -41,6 +41,23 @@ const tileFrame = {
   background: tokens.white,
 }
 
+// Every tile body takes the promo artwork's proportions (603 × 1079), so all
+// shelves are the same size. Short shelves continue the Limestone panel below
+// their last row; taller shelves scale down to fit, top-aligned.
+const TILE_ASPECT = '603 / 1079'
+const tileBody = {
+  aspectRatio: TILE_ASPECT,
+  background: tokens.limestone,
+  overflow: 'hidden',
+}
+const tileImage = {
+  width: '100%',
+  height: '100%',
+  display: 'block',
+  objectFit: 'contain',
+  objectPosition: 'top center',
+}
+
 export function ShelfBrowse() {
   const [activeScreen, setActiveScreen] = React.useState(null)
   const [activeProduct, setActiveProduct] = React.useState(null)
@@ -48,7 +65,7 @@ export function ShelfBrowse() {
   return (
     <>
       {/* V1 arrangement: 5 columns on desktop, fewer on narrower screens (ui.css),
-          each tile at its natural height, top-aligned */}
+          every tile the same size as the promo panel */}
       <div className="otc-shelf-grid">
         {SCREENS.map((screen) => {
           // The university promo tile keeps its sanctioned artwork and is not interactive.
@@ -56,12 +73,14 @@ export function ShelfBrowse() {
             return (
               <div key={screen.file} style={{ ...tileFrame, position: 'relative' }}>
                 <div style={tileHeaderStyle(true)}>{screen.label}</div>
-                <img
-                  src={screenshotUrl(screen.file)}
-                  alt={screen.label}
-                  style={{ width: '100%', display: 'block', objectFit: 'cover' }}
-                  loading="lazy"
-                />
+                <div style={{ ...tileBody, background: tokens.white }}>
+                  <img
+                    src={screenshotUrl(screen.file)}
+                    alt={screen.label}
+                    style={{ ...tileImage, objectFit: 'cover' }}
+                    loading="lazy"
+                  />
+                </div>
               </div>
             )
           }
@@ -72,10 +91,8 @@ export function ShelfBrowse() {
                 <div style={tileHeaderStyle(true)}>{screen.label}</div>
                 <div
                   style={{
-                    margin: 8,
+                    aspectRatio: TILE_ASPECT,
                     background: tokens.pageBg,
-                    borderRadius: tokens.radius,
-                    aspectRatio: '4 / 3',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -101,15 +118,17 @@ export function ShelfBrowse() {
               style={{ ...tileFrame, padding: 0, display: 'block', width: '100%', cursor: 'pointer', textAlign: 'center' }}
             >
               <span style={tileHeaderStyle(false)}>{screen.label}</span>
-              <img
-                src={screenshotUrl(screen.file)}
-                alt=""
-                width={size?.width}
-                height={size?.height}
-                loading="lazy"
-                decoding="async"
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-              />
+              <span style={{ ...tileBody, display: 'block' }}>
+                <img
+                  src={screenshotUrl(screen.file)}
+                  alt=""
+                  width={size?.width}
+                  height={size?.height}
+                  loading="lazy"
+                  decoding="async"
+                  style={tileImage}
+                />
+              </span>
             </button>
           )
         })}
