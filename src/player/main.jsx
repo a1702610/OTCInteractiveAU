@@ -23,6 +23,14 @@ async function startup() {
   }
 
   if (!moduleData) {
+    // Hosted GitHub Pages site: the root is the builder's front door, so send
+    // visitors to builder.html. Exported module zips always ship content.json
+    // and are hosted elsewhere (Netlify), so they never redirect. Local dev and
+    // the demo player elsewhere are unchanged.
+    if (window.location.hostname.endsWith('github.io')) {
+      window.location.replace('./builder.html')
+      return
+    }
     moduleData = demoModule
     isDemoMode = true
   }
