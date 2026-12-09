@@ -111,6 +111,7 @@ export default defineConfig({
       input: {
         main:    resolve(__dirname, 'index.html'),
         builder: resolve(__dirname, 'builder.html'),
+        shelves: resolve(__dirname, 'shelves.html'),
       },
       output: {
         entryFileNames: 'assets/[name]-[hash].js',

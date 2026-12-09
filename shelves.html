@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTC Shelves</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Roboto+Serif:opsz,wght@8..144,400;8..144,600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; font-family: 'Roboto Serif', Georgia, serif; background: #F4F3F7; min-height: 100vh; color: #140F50; }
+      h1, h2, h3, h4 { font-family: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif; }
+      ::-webkit-scrollbar { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #D9D6E6; border-radius: 99px; }
+      ::-webkit-scrollbar-thumb:hover { background: #5A5780; }
+      input, textarea, select { font-family: inherit; }
+      input::placeholder, textarea::placeholder { color: #5A5780; }
+      input[type="text"], input[type="email"], textarea, select {
+        background: #FFFFFF;
+        border: 1px solid #5A5780;
+        color: #140F50;
+        border-radius: 4px;
+      }
+      input[type="text"]:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: #836BFF;
+        box-shadow: 0 0 0 2px #836BFF;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/shelves/main.jsx"></script>
+  </body>
+</html>
