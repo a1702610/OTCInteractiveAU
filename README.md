@@ -7,6 +7,17 @@
 
 
 
+## Shelf browse on your phone (for students)
+
+Open **https://a1702610.github.io/OTCInteractiveAU/shelves.html** and add it to your home screen:
+
+- **Android:** open the link in Chrome, tap the ⋮ menu, then **Install app** (or **Add to Home screen**).
+- **iPhone:** open the link in Safari, tap **Share**, then **Add to Home Screen**.
+
+It opens full screen as "OTC Shelves". It needs an internet connection; shelves and products you've already viewed are kept on your phone, so they load faster next time.
+
+---
+
 This guide will walk you through getting the app running on your computer for the first time.
 
 ---
