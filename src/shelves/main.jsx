@@ -28,6 +28,17 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register('./shelves-sw.js', { scope: './shelves' }).catch(() => {
       // Not fatal: the page still works online without the worker.
     })
+    // Hand the worker everything this visit loads outside its control (page,
+    // code, tiles still arriving when it activates) so the first launch is
+    // available offline too. Already-stored URLs are skipped by the worker.
+    navigator.serviceWorker.ready.then((reg) => {
+      const send = (urls) => reg.active?.postMessage({ type: 'warm', urls })
+      send([location.href, ...performance.getEntriesByType('resource').map((e) => e.name)])
+      if ('PerformanceObserver' in window) {
+        new PerformanceObserver((list) => send(list.getEntries().map((e) => e.name)))
+          .observe({ type: 'resource' })
+      }
+    })
   })
 }
 
