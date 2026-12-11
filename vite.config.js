@@ -105,6 +105,15 @@ function imageLibraryPlugin() {
 export default defineConfig({
   base: process.env.GITHUB_PAGES ? '/OTCInteractiveAU/' : '/',
   plugins: [react(), autoExportPlugin(), imageLibraryPlugin()],
+  // Asset URLs inside JS (e.g. the logo) are resolved relative to the script
+  // file, not baked in as /OTCInteractiveAU/assets/... — so exported modules
+  // work when hosted at any path (Netlify site root), not only on Pages.
+  experimental: {
+    renderBuiltUrl(_filename, { hostType }) {
+      if (hostType === 'js') return { relative: true }
+      return undefined
+    },
+  },
   build: {
     manifest: 'vite-manifest.json',
     rollupOptions: {
